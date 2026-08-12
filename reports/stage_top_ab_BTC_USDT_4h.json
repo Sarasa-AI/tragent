@@ -1,0 +1,502 @@
+{
+  "symbol": "BTC/USDT",
+  "timeframe": "4h",
+  "bars": 18050,
+  "identical_ordered_top10": true,
+  "identical_set_top10": true,
+  "stage_top_200": {
+    "elapsed_s": 719.5140308749997,
+    "fingerprints": [
+      "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+      "(40, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+      "(40, 14, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+      "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+      "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+      "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+      "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+      "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+      "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+      "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)"
+    ],
+    "candidates": [
+      {
+        "rank": 1,
+        "fingerprint": "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.706295468997854,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 30,
+          "atr_period": 10,
+          "atr_mult_sl": 2.0,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 2,
+        "fingerprint": "(40, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6663584957669275,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 40,
+          "atr_period": 20,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 3,
+        "fingerprint": "(40, 14, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6539838229452746,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 40,
+          "atr_period": 14,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 4,
+        "fingerprint": "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6316800494368241,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 30,
+          "atr_period": 20,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 5,
+        "fingerprint": "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6203622429771833,
+        "stability_frac": 1.0,
+        "params": {
+          "donchian_period": 40,
+          "atr_period": 14,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 20.0,
+          "vol_percentile_min": 0.7,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 6,
+        "fingerprint": "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6191283994039012,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 20,
+          "atr_period": 10,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 7,
+        "fingerprint": "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6090306799713957,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 20,
+          "atr_period": 10,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.5,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 8,
+        "fingerprint": "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6009982387277815,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 30,
+          "atr_period": 10,
+          "atr_mult_sl": 2.0,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.5,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 9,
+        "fingerprint": "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.5906303804378491,
+        "stability_frac": 1.0,
+        "params": {
+          "donchian_period": 40,
+          "atr_period": 10,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 20.0,
+          "vol_percentile_min": 0.7,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 10,
+        "fingerprint": "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.573805716230535,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 30,
+          "atr_period": 20,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.5,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      }
+    ],
+    "per_arch_top": {
+      "baseline_no_regime_fixed_rr": [
+        "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.3, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.5, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 25.0, 0.3, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 25.0, 0.5, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 25.0, 0.7, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 30.0, 0.7, 'fixed_rr', None)",
+        "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.3, 'fixed_rr', None)"
+      ],
+      "regime_fixed_rr": [
+        "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(40, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(40, 14, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+        "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+        "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)"
+      ],
+      "regime_chandelier": [
+        "(20, 10, 1.5, 1.5, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(20, 10, 1.5, 2.0, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(20, 10, 1.5, 2.5, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 10, 1.5, 1.5, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 10, 1.5, 2.0, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 10, 1.5, 2.5, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 14, 1.5, 1.5, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 14, 1.5, 2.0, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 14, 1.5, 2.5, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 14, 1.5, 1.5, 'long_only', 20.0, 0.5, 'chandelier', 3.0)"
+      ],
+      "regime_partial_tp": [
+        "(40, 10, 2.5, None, 'long_only', 30.0, 0.7, 'partial_tp', 1.5)",
+        "(30, 10, 2.5, None, 'long_only', 30.0, 0.7, 'partial_tp', 1.5)",
+        "(30, 14, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 3.0)",
+        "(40, 10, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 3.0)",
+        "(40, 10, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 1.5)",
+        "(40, 10, 2.5, None, 'long_only', 25.0, 0.7, 'partial_tp', 1.5)",
+        "(40, 14, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 1.5)",
+        "(40, 14, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 2.0)",
+        "(40, 10, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 2.5)",
+        "(20, 14, 2.5, None, 'long_only', 30.0, 0.7, 'partial_tp', 2.0)"
+      ]
+    }
+  },
+  "stage_top_100": {
+    "elapsed_s": 571.2139853329991,
+    "fingerprints": [
+      "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+      "(40, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+      "(40, 14, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+      "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+      "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+      "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+      "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+      "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+      "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+      "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)"
+    ],
+    "candidates": [
+      {
+        "rank": 1,
+        "fingerprint": "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.706295468997854,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 30,
+          "atr_period": 10,
+          "atr_mult_sl": 2.0,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 2,
+        "fingerprint": "(40, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6663584957669275,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 40,
+          "atr_period": 20,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 3,
+        "fingerprint": "(40, 14, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6539838229452746,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 40,
+          "atr_period": 14,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 4,
+        "fingerprint": "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6316800494368241,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 30,
+          "atr_period": 20,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 5,
+        "fingerprint": "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6203622429771833,
+        "stability_frac": 1.0,
+        "params": {
+          "donchian_period": 40,
+          "atr_period": 14,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 20.0,
+          "vol_percentile_min": 0.7,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 6,
+        "fingerprint": "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6191283994039012,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 20,
+          "atr_period": 10,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 7,
+        "fingerprint": "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6090306799713957,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 20,
+          "atr_period": 10,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.5,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 8,
+        "fingerprint": "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.6009982387277815,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 30,
+          "atr_period": 10,
+          "atr_mult_sl": 2.0,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.5,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 9,
+        "fingerprint": "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.5906303804378491,
+        "stability_frac": 1.0,
+        "params": {
+          "donchian_period": 40,
+          "atr_period": 10,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 20.0,
+          "vol_percentile_min": 0.7,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      {
+        "rank": 10,
+        "fingerprint": "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "architecture": "regime_fixed_rr",
+        "flag": "ROBUST",
+        "oos_expectancy_r": 0.573805716230535,
+        "stability_frac": 0.8,
+        "params": {
+          "donchian_period": 30,
+          "atr_period": 20,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "adx_threshold": 30.0,
+          "vol_percentile_min": 0.5,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      }
+    ],
+    "per_arch_top": {
+      "baseline_no_regime_fixed_rr": [
+        "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.3, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.5, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 25.0, 0.3, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 25.0, 0.5, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 25.0, 0.7, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 30.0, 0.7, 'fixed_rr', None)",
+        "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.3, 'fixed_rr', None)"
+      ],
+      "regime_fixed_rr": [
+        "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(40, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(40, 14, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+        "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)",
+        "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)",
+        "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)",
+        "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)"
+      ],
+      "regime_chandelier": [
+        "(30, 10, 1.5, 1.5, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 10, 1.5, 2.0, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 10, 1.5, 2.5, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 14, 1.5, 1.5, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 14, 1.5, 2.0, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 14, 1.5, 2.5, 'long_only', 30.0, 0.3, 'chandelier', 3.0)",
+        "(30, 14, 1.5, 1.5, 'long_only', 20.0, 0.5, 'chandelier', 3.0)",
+        "(30, 14, 1.5, 2.0, 'long_only', 20.0, 0.5, 'chandelier', 3.0)",
+        "(30, 14, 1.5, 2.5, 'long_only', 20.0, 0.5, 'chandelier', 3.0)",
+        "(40, 14, 1.5, 1.5, 'long_only', 20.0, 0.3, 'chandelier', 3.0)"
+      ],
+      "regime_partial_tp": [
+        "(40, 10, 2.5, None, 'long_only', 30.0, 0.7, 'partial_tp', 1.5)",
+        "(30, 14, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 3.0)",
+        "(40, 10, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 3.0)",
+        "(40, 10, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 1.5)",
+        "(40, 10, 2.5, None, 'long_only', 25.0, 0.7, 'partial_tp', 1.5)",
+        "(40, 14, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 1.5)",
+        "(40, 14, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 2.0)",
+        "(40, 10, 2.5, None, 'long_only', 20.0, 0.7, 'partial_tp', 2.5)",
+        "(20, 14, 2.5, None, 'long_only', 30.0, 0.7, 'partial_tp', 2.0)",
+        "(40, 14, 2.5, None, 'long_only', 25.0, 0.7, 'partial_tp', 2.0)"
+      ]
+    }
+  },
+  "recommendation": "change DEFAULT_STAGE_TOP to 100"
+}

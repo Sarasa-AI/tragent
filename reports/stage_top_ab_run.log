@@ -1,0 +1,1014 @@
+Loaded BTC/USDT 4h: 18050 bars
+
+========== stage_top=200 ==========
+
+######## Architecture: a) Baseline Donchian ATR (no regime, fixed_rr) ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=200) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=972 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 48/972 (5%) elapsed=4s eta=72s
+  eval progress: 96/972 (10%) elapsed=4s eta=37s
+  eval progress: 144/972 (15%) elapsed=4s eta=26s
+  eval progress: 192/972 (20%) elapsed=5s eta=20s
+  eval progress: 240/972 (25%) elapsed=5s eta=16s
+  eval progress: 288/972 (30%) elapsed=6s eta=15s
+  eval progress: 336/972 (35%) elapsed=7s eta=13s
+  eval progress: 384/972 (40%) elapsed=7s eta=11s
+  eval progress: 432/972 (44%) elapsed=7s eta=9s
+  eval progress: 480/972 (49%) elapsed=8s eta=8s
+  eval progress: 528/972 (54%) elapsed=9s eta=8s
+  eval progress: 576/972 (59%) elapsed=9s eta=6s
+  eval progress: 624/972 (64%) elapsed=10s eta=5s
+  eval progress: 672/972 (69%) elapsed=10s eta=4s
+  eval progress: 720/972 (74%) elapsed=10s eta=4s
+  eval progress: 768/972 (79%) elapsed=12s eta=3s
+  eval progress: 816/972 (84%) elapsed=12s eta=2s
+  eval progress: 864/972 (89%) elapsed=12s eta=2s
+  eval progress: 912/972 (94%) elapsed=13s eta=1s
+  eval progress: 960/972 (99%) elapsed=13s eta=0s
+  eval progress: 972/972 (100%) elapsed=13s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 972
+Train Trades Range: [Min: 126 | Max: 441 | Median: 219.0 | Mean: 236.3]
+Candidates Passing Filter (>= 15 trades): 972
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 200 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=200) train_bars=12274 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 10/200 (5%) elapsed=2s eta=40s
+  eval progress: 20/200 (10%) elapsed=2s eta=19s
+  eval progress: 30/200 (15%) elapsed=2s eta=12s
+  eval progress: 40/200 (20%) elapsed=2s eta=9s
+  eval progress: 50/200 (25%) elapsed=2s eta=7s
+  eval progress: 60/200 (30%) elapsed=3s eta=6s
+  eval progress: 70/200 (35%) elapsed=3s eta=5s
+  eval progress: 80/200 (40%) elapsed=3s eta=4s
+  eval progress: 90/200 (45%) elapsed=3s eta=4s
+  eval progress: 100/200 (50%) elapsed=3s eta=3s
+  eval progress: 110/200 (55%) elapsed=3s eta=3s
+  eval progress: 120/200 (60%) elapsed=3s eta=2s
+  eval progress: 130/200 (65%) elapsed=3s eta=2s
+  eva=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 972
+Train Trades Range: [Min: 41 | Max: 204 | Median: 86.0 | Mean: 91.2]
+Candidates Passing Filter (>= 15 trades): 972
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 200 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=200) train_bars=12274 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=2 (staged n=200) train_bars=13718 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=3 (staged n=200) train_bars=15162 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=4 (staged n=200) train_bars=16606 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 200
+Train Trades Range: [Min: 263 | Max: 591 | Median: 405.0 | Mean: 413.1]
+Candidates Passing Filter (>= 15 trades): 200
+Candidates Filtered Out (< 15 trades): 0
+=================================
+
+######## Architecture: c) Donchian ATR + Regime + Chandelier ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=200) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=3888 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 3888
+Train Trades Range: [Min: 52 | Max: 252 | Median: 106.5 | Mean: 113.0]
+Candidates Passing Filter (>= 15 trades): 3888
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 200 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=200) train_bars=12274 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=2 (staged n=200) train_bars=13718 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=3 (staged n=200) train_bars=15162 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=4 (staged n=200) train_bars=16606 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 200
+Train Trades Range: [Min: 452 | Max: 882 | Median: 634.0 | Mean: 644.2]
+Candidates Passing Filter (>= 15 trades): 200
+Candidates Filtered Out (< 15 trades): 0
+=================================
+
+######## Architecture: d) Donchian ATR + Regime + Partial TP ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=200) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=1296 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 1296
+Train Trades Range: [Min: 47 | Max: 222 | Median: 99.0 | Mean: 104.2]
+Candidates Passing Filter (>= 15 trades): 1296
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 200 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=200) train_bars=12274 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=2 (staged n=200) train_bars=13718 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=3 (staged n=200) train_bars=15162 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=4 (staged n=200) train_bars=16606 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 200
+Train Trades Range: [Min: 290 | Max: 761 | Median: 491.5 | Mean: 498.2]
+Candidates Passing Filter (>= 15 trades): 200
+Candidates Filtered Out (< 15 trades): 0
+=================================
+stage_top=200 done in 719.5s; top-10 fps=["(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 14, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)", "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)", "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)", "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)", "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)"]
+
+========== stage_top=100 ==========
+
+######## Architecture: a) Baseline Donchian ATR (no regime, fixed_rr) ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=100) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=972 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 972
+Train Trades Range: [Min: 126 | Max: 441 | Median: 219.0 | Mean: 236.3]
+Candidates Passing Filter (>= 15 trades): 972
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 100 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=100) train_bars=12274 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=2 (staged n=100) train_bars=13718 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=3 (staged n=100) train_bars=15162 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=4 (staged n=100) train_bars=16606 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 100
+Train Trades Range: [Min: 805 | Max: 1310 | Median: 1098.0 | Mean: 1053.0]
+Candidates Passing Filter (>= 15 trades): 100
+Candidates Filtered Out (< 15 trades): 0
+=================================
+
+######## Architecture: b) Donchian ATR + Regime (fixed_rr) ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=100) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=972 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 972
+Train Trades Range: [Min: 41 | Max: 204 | Median: 86.0 | Mean: 91.2]
+Candidates Passing Filter (>= 15 trades): 972
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 100 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=100) train_bars=12274 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=2 (staged n=100) train_bars=13718 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=3 (staged n=100) train_bars=15162 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=4 (staged n=100) train_bars=16606 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 100
+Train Trades Range: [Min: 263 | Max: 525 | Median: 377.5 | Mean: 381.2]
+Candidates Passing Filter (>= 15 trades): 100
+Candidates Filtered Out (< 15 trades): 0
+=================================
+
+######## Architecture: c) Donchian ATR + Regime + Chandelier ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=100) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=3888 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 3888
+Train Trades Range: [Min: 52 | Max: 252 | Median: 106.5 | Mean: 113.0]
+Candidates Passing Filter (>= 15 trades): 3888
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 100 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=100) train_bars=12274 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=2 (staged n=100) train_bars=13718 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=3 (staged n=100) train_bars=15162 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=4 (staged n=100) train_bars=16606 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 100
+Train Trades Range: [Min: 452 | Max: 882 | Median: 634.0 | Mean: 638.4]
+Candidates Passing Filter (>= 15 trades): 100
+Candidates Filtered Out (< 15 trades): 0
+=================================
+
+######## Architecture: d) Donchian ATR + Regime + Partial TP ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=100) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=1296 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 1296
+Train Trades Range: [Min: 47 | Max: 222 | Median: 99.0 | Mean: 104.2]
+Candidates Passing Filter (>= 15 trades): 1296
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 100 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=100) train_bars=12274 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=2 (staged n=100) train_bars=13718 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=3 (staged n=100) train_bars=15162 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+--- IS grid fold=4 (staged n=100) train_bars=16606 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+warning: ProcessPoolExecutor unavailable ([Errno 1] Operation not permitted); falling back to serial
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 100
+Train Trades Range: [Min: 290 | Max: 636 | Median: 446.0 | Mean: 452.7]
+Candidates Passing Filter (>= 15 trades): 100
+Candidates Filtered Out (< 15 trades): 0
+=================================
+stage_top=100 done in 571.2s; top-10 fps=["(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 14, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)", "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)", "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)", "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)", "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)"]
+
+identical_ordered_top10=True
+identical_set_top10=True
+recommendation: change DEFAULT_STAGE_TOP to 100
+Wrote reports/stage_top_ab_BTC_USDT_4h.json
+ elapsed=4s eta=4s
+  eval progress: 110/200 (55%) elapsed=4s eta=3s
+  eval progress: 120/200 (60%) elapsed=4s eta=2s
+  eval progress: 130/200 (65%) elapsed=4s eta=2s
+  eval progress: 140/200 (70%) elapsed=4s eta=2s
+  eval progress: 150/200 (75%) elapsed=4s eta=1s
+  eval progress: 160/200 (80%) elapsed=4s eta=1s
+  eval progress: 170/200 (85%) elapsed=5s eta=1s
+  eval progress: 180/200 (90%) elapsed=5s eta=1s
+  eval progress: 190/200 (95%) elapsed=5s eta=0s
+  eval progress: 200/200 (100%) elapsed=5s eta=0s
+--- IS grid fold=4 (staged n=200) train_bars=16606 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 10/200 (5%) elapsed=2s eta=43s
+  eval progress: 20/200 (10%) elapsed=2s eta=22s
+  eval progress: 30/200 (15%) elapsed=2s eta=14s
+  eval progress: 40/200 (20%) elapsed=3s eta=11s
+  eval progress: 50/200 (25%) elapsed=3s eta=10s
+  eval progress: 60/200 (30%) elapsed=3s eta=7s
+  eval progress: 70/200 (35%) elapsed=3s eta=6s
+  eval progress: 80/200 (40%) elapsed=4s eta=5s
+  eval progress: 90/200 (45%) elapsed=4s eta=4s
+  eval progress: 100/200 (50%) elapsed=4s eta=4s
+  eval progress: 110/200 (55%) elapsed=4s eta=3s
+  eval progress: 120/200 (60%) elapsed=4s eta=3s
+  eval progress: 130/200 (65%) elapsed=4s eta=2s
+  eval progress: 140/200 (70%) elapsed=4s eta=2s
+  eval progress: 150/200 (75%) elapsed=5s eta=2s
+  eval progress: 160/200 (80%) elapsed=5s eta=1s
+  eval progress: 170/200 (85%) elapsed=5s eta=1s
+  eval progress: 180/200 (90%) elapsed=5s eta=1s
+  eval progress: 190/200 (95%) elapsed=5s eta=0s
+  eval progress: 200/200 (100%) elapsed=5s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 200
+Train Trades Range: [Min: 452 | Max: 882 | Median: 634.0 | Mean: 644.2]
+Candidates Passing Filter (>= 15 trades): 200
+Candidates Filtered Out (< 15 trades): 0
+=================================
+
+######## Architecture: d) Donchian ATR + Regime + Partial TP ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=200) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=1296 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 64/1296 (5%) elapsed=5s eta=89s
+  eval progress: 128/1296 (10%) elapsed=5s eta=46s
+  eval progress: 192/1296 (15%) elapsed=5s eta=31s
+  eval progress: 256/1296 (20%) elapsed=6s eta=23s
+  eval progress: 320/1296 (25%) elapsed=6s eta=19s
+  eval progress: 384/1296 (30%) elapsed=8s eta=19s
+  eval progress: 448/1296 (35%) elapsed=8s eta=16s
+  eval progress: 512/1296 (40%) elapsed=9s eta=14s
+  eval progress: 576/1296 (44%) elapsed=9s eta=12s
+  eval progress: 640/1296 (49%) elapsed=10s eta=10s
+  eval progress: 704/1296 (54%) elapsed=12s eta=10s
+  eval progress: 768/1296 (59%) elapsed=12s eta=8s
+  eval progress: 832/1296 (64%) elapsed=13s eta=7s
+  eval progress: 896/1296 (69%) elapsed=13s eta=6s
+  eval progress: 960/1296 (74%) elapsed=13s eta=5s
+  eval progress: 1024/1296 (79%) elapsed=15s eta=4s
+  eval progress: 1088/1296 (84%) elapsed=15s eta=3s
+  eval progress: 1152/1296 (89%) elapsed=16s eta=2s
+  eval progress: 1216/1296 (94%) elapsed=16s eta=1s
+  eval progress: 1280/1296 (99%) elapsed=17s eta=0s
+  eval progress: 1296/1296 (100%) elapsed=17s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 1296
+Train Trades Range: [Min: 47 | Max: 222 | Median: 99.0 | Mean: 104.2]
+Candidates Passing Filter (>= 15 trades): 1296
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 200 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=200) train_bars=12274 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 10/200 (5%) elapsed=2s eta=40s
+  eval progress: 20/200 (10%) elapsed=2s eta=19s
+  eval progress: 30/200 (15%) elapsed=2s eta=12s
+  eval progress: 40/200 (20%) elapsed=2s eta=9s
+  eval progress: 50/200 (25%) elapsed=2s eta=7s
+  eval progress: 60/200 (30%) elapsed=3s eta=6s
+  eval progress: 70/200 (35%) elapsed=3s eta=5s
+  eval progress: 80/200 (40%) elapsed=3s eta=4s
+  eval progress: 90/200 (45%) elapsed=3s eta=4s
+  eval progress: 100/200 (50%) elapsed=3s eta=3s
+  eval progress: 110/200 (55%) elapsed=3s eta=3s
+  eval progress: 120/200 (60%) elapsed=3s eta=2s
+  eval progress: 130/200 (65%) elapsed=3s eta=2s
+  eval progress: 140/200 (70%) elapsed=4s eta=2s
+  eval progress: 150/200 (75%) elapsed=4s eta=1s
+  eval progress: 160/200 (80%) elapsed=4s eta=1s
+  eval progress: 170/200 (85%) elapsed=4s eta=1s
+  eval progress: 180/200 (90%) elapsed=4s eta=0s
+  eval progress: 190/200 (95%) elapsed=4s eta=0s
+  eval progress: 200/200 (100%) elapsed=4s eta=0s
+--- IS grid fold=2 (staged n=200) train_bars=13718 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 10/200 (5%) elapsed=2s eta=41s
+  eval progress: 20/200 (10%) elapsed=2s eta=19s
+  eval progress: 30/200 (15%) elapsed=2s eta=12s
+  eval progress: 40/200 (20%) elapsed=2s eta=9s
+  eval progress: 50/200 (25%) elapsed=3s eta=8s
+  eval progress: 60/200 (30%) elapsed=3s eta=6s
+  eval progress: 70/200 (35%) elapsed=3s eta=5s
+  eval progress: 80/200 (40%) elapsed=3s eta=5s
+  eval progress: 90/200 (45%) elapsed=3s eta=4s
+  eval progress: 100/200 (50%) elapsed=3s eta=3s
+  eval progress: 110/200 (55%) elapsed=3s eta=3s
+  eval progress: 120/200 (60%) elapsed=3s eta=2s
+  eval progress: 130/200 (65%) elapsed=4s eta=2s
+  eval progress: 140/200 (70%) elapsed=4s eta=2s
+  eval progress: 150/200 (75%) elapsed=4s eta=1s
+  eval progress: 160/200 (80%) elapsed=4s eta=1s
+  eval progress: 170/200 (85%) elapsed=4s eta=1s
+  eval progress: 180/200 (90%) elapsed=4s eta=0s
+  eval progress: 190/200 (95%) elapsed=4s eta=0s
+  eval progress: 200/200 (100%) elapsed=5s eta=0s
+--- IS grid fold=3 (staged n=200) train_bars=15162 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 10/200 (5%) elapsed=2s eta=41s
+  eval progress: 20/200 (10%) elapsed=2s eta=19s
+  eval progress: 30/200 (15%) elapsed=2s eta=12s
+  eval progress: 40/200 (20%) elapsed=2s eta=10s
+  eval progress: 50/200 (25%) elapsed=3s eta=8s
+  eval progress: 60/200 (30%) elapsed=3s eta=7s
+  eval progress: 70/200 (35%) elapsed=3s eta=5s
+  eval progress: 80/200 (40%) elapsed=3s eta=5s
+  eval progress: 90/200 (45%) elapsed=3s eta=4s
+  eval progress: 100/200 (50%) elapsed=3s eta=3s
+  eval progress: 110/200 (55%) elapsed=4s eta=3s
+  eval progress: 120/200 (60%) elapsed=4s eta=2s
+  eval progress: 130/200 (65%) elapsed=4s eta=2s
+  eval progress: 140/200 (70%) elapsed=4s eta=2s
+  eval progress: 150/200 (75%) elapsed=4s eta=1s
+  eval progress: 160/200 (80%) elapsed=4s eta=1s
+  eval progress: 170/200 (85%) elapsed=5s eta=1s
+  eval progress: 180/200 (90%) elapsed=5s eta=1s
+  eval progress: 190/200 (95%) elapsed=5s eta=0s
+  eval progress: 200/200 (100%) elapsed=5s eta=0s
+--- IS grid fold=4 (staged n=200) train_bars=16606 ---
+parallel eval: n_params=200 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 10/200 (5%) elapsed=2s eta=41s
+  eval progress: 20/200 (10%) elapsed=2s eta=20s
+  eval progress: 30/200 (15%) elapsed=2s eta=12s
+  eval progress: 40/200 (20%) elapsed=3s eta=10s
+  eval progress: 50/200 (25%) elapsed=3s eta=9s
+  eval progress: 60/200 (30%) elapsed=3s eta=7s
+  eval progress: 70/200 (35%) elapsed=3s eta=5s
+  eval progress: 80/200 (40%) elapsed=3s eta=5s
+  eval progress: 90/200 (45%) elapsed=3s eta=4s
+  eval progress: 100/200 (50%) elapsed=4s eta=4s
+  eval progress: 110/200 (55%) elapsed=4s eta=3s
+  eval progress: 120/200 (60%) elapsed=4s eta=2s
+  eval progress: 130/200 (65%) elapsed=4s eta=2s
+  eval progress: 140/200 (70%) elapsed=4s eta=2s
+  eval progress: 150/200 (75%) elapsed=5s eta=2s
+  eval progress: 160/200 (80%) elapsed=5s eta=1s
+  eval progress: 170/200 (85%) elapsed=5s eta=1s
+  eval progress: 180/200 (90%) elapsed=5s eta=1s
+  eval progress: 190/200 (95%) elapsed=5s eta=0s
+  eval progress: 200/200 (100%) elapsed=5s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 200
+Train Trades Range: [Min: 290 | Max: 761 | Median: 491.5 | Mean: 498.2]
+Candidates Passing Filter (>= 15 trades): 200
+Candidates Filtered Out (< 15 trades): 0
+=================================
+stage_top=200 done in 180.5s; top-10 fps=["(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 14, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)", "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)", "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)", "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)", "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)"]
+
+========== stage_top=100 ==========
+
+######## Architecture: a) Baseline Donchian ATR (no regime, fixed_rr) ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=100) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=972 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 48/972 (5%) elapsed=4s eta=72s
+  eval progress: 96/972 (10%) elapsed=4s eta=38s
+  eval progress: 144/972 (15%) elapsed=4s eta=26s
+  eval progress: 192/972 (20%) elapsed=5s eta=20s
+  eval progress: 240/972 (25%) elapsed=5s eta=16s
+  eval progress: 288/972 (30%) elapsed=6s eta=15s
+  eval progress: 336/972 (35%) elapsed=7s eta=13s
+  eval progress: 384/972 (40%) elapsed=7s eta=11s
+  eval progress: 432/972 (44%) elapsed=7s eta=9s
+  eval progress: 480/972 (49%) elapsed=8s eta=8s
+  eval progress: 528/972 (54%) elapsed=9s eta=8s
+  eval progress: 576/972 (59%) elapsed=9s eta=7s
+  eval progress: 624/972 (64%) elapsed=10s eta=5s
+  eval progress: 672/972 (69%) elapsed=10s eta=5s
+  eval progress: 720/972 (74%) elapsed=10s eta=4s
+  eval progress: 768/972 (79%) elapsed=12s eta=3s
+  eval progress: 816/972 (84%) elapsed=12s eta=2s
+  eval progress: 864/972 (89%) elapsed=12s eta=2s
+  eval progress: 912/972 (94%) elapsed=13s eta=1s
+  eval progress: 960/972 (99%) elapsed=13s eta=0s
+  eval progress: 972/972 (100%) elapsed=13s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 972
+Train Trades Range: [Min: 126 | Max: 441 | Median: 219.0 | Mean: 236.3]
+Candidates Passing Filter (>= 15 trades): 972
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 100 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=100) train_bars=12274 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=40s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=8s
+  eval progress: 25/100 (25%) elapsed=2s eta=6s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=3s
+  eval progress: 45/100 (45%) elapsed=2s eta=3s
+  eval progress: 50/100 (50%) elapsed=2s eta=2s
+  eval progress: 55/100 (55%) elapsed=2s eta=2s
+  eval progress: 60/100 (60%) elapsed=2s eta=2s
+  eval progress: 65/100 (65%) elapsed=2s eta=1s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=0s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=2 (staged n=100) train_bars=13718 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=40s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=8s
+  eval progress: 25/100 (25%) elapsed=2s eta=6s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=3s
+  eval progress: 45/100 (45%) elapsed=2s eta=3s
+  eval progress: 50/100 (50%) elapsed=2s eta=2s
+  eval progress: 55/100 (55%) elapsed=2s eta=2s
+  eval progress: 60/100 (60%) elapsed=2s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=1s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=3 (staged n=100) train_bars=15162 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=42s
+  eval progress: 10/100 (10%) elapsed=2s eta=20s
+  eval progress: 15/100 (15%) elapsed=2s eta=13s
+  eval progress: 20/100 (20%) elapsed=2s eta=9s
+  eval progress: 25/100 (25%) elapsed=2s eta=7s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=3s
+  eval progress: 45/100 (45%) elapsed=3s eta=3s
+  eval progress: 50/100 (50%) elapsed=3s eta=3s
+  eval progress: 55/100 (55%) elapsed=3s eta=2s
+  eval progress: 60/100 (60%) elapsed=3s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=2s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=4 (staged n=100) train_bars=16606 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=40s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=8s
+  eval progress: 25/100 (25%) elapsed=2s eta=6s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=4s
+  eval progress: 45/100 (45%) elapsed=3s eta=3s
+  eval progress: 50/100 (50%) elapsed=3s eta=3s
+  eval progress: 55/100 (55%) elapsed=3s eta=2s
+  eval progress: 60/100 (60%) elapsed=3s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=2s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 100
+Train Trades Range: [Min: 805 | Max: 1310 | Median: 1098.0 | Mean: 1053.0]
+Candidates Passing Filter (>= 15 trades): 100
+Candidates Filtered Out (< 15 trades): 0
+=================================
+
+######## Architecture: b) Donchian ATR + Regime (fixed_rr) ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=100) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=972 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 48/972 (5%) elapsed=4s eta=69s
+  eval progress: 96/972 (10%) elapsed=4s eta=36s
+  eval progress: 144/972 (15%) elapsed=4s eta=25s
+  eval progress: 192/972 (20%) elapsed=5s eta=19s
+  eval progress: 240/972 (25%) elapsed=5s eta=15s
+  eval progress: 288/972 (30%) elapsed=6s eta=15s
+  eval progress: 336/972 (35%) elapsed=7s eta=12s
+  eval progress: 384/972 (40%) elapsed=7s eta=11s
+  eval progress: 432/972 (44%) elapsed=7s eta=9s
+  eval progress: 480/972 (49%) elapsed=8s eta=8s
+  eval progress: 528/972 (54%) elapsed=9s eta=7s
+  eval progress: 576/972 (59%) elapsed=9s eta=6s
+  eval progress: 624/972 (64%) elapsed=10s eta=5s
+  eval progress: 672/972 (69%) elapsed=10s eta=4s
+  eval progress: 720/972 (74%) elapsed=10s eta=4s
+  eval progress: 768/972 (79%) elapsed=11s eta=3s
+  eval progress: 816/972 (84%) elapsed=12s eta=2s
+  eval progress: 864/972 (89%) elapsed=12s eta=2s
+  eval progress: 912/972 (94%) elapsed=12s eta=1s
+  eval progress: 960/972 (99%) elapsed=13s eta=0s
+  eval progress: 972/972 (100%) elapsed=13s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 972
+Train Trades Range: [Min: 41 | Max: 204 | Median: 86.0 | Mean: 91.2]
+Candidates Passing Filter (>= 15 trades): 972
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 100 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=100) train_bars=12274 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=39s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=8s
+  eval progress: 25/100 (25%) elapsed=2s eta=6s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=3s
+  eval progress: 45/100 (45%) elapsed=2s eta=3s
+  eval progress: 50/100 (50%) elapsed=2s eta=2s
+  eval progress: 55/100 (55%) elapsed=2s eta=2s
+  eval progress: 60/100 (60%) elapsed=2s eta=2s
+  eval progress: 65/100 (65%) elapsed=2s eta=1s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=0s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=2 (staged n=100) train_bars=13718 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=41s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=9s
+  eval progress: 25/100 (25%) elapsed=2s eta=6s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=3s
+  eval progress: 45/100 (45%) elapsed=2s eta=3s
+  eval progress: 50/100 (50%) elapsed=2s eta=2s
+  eval progress: 55/100 (55%) elapsed=2s eta=2s
+  eval progress: 60/100 (60%) elapsed=2s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=1s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=3 (staged n=100) train_bars=15162 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=41s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=9s
+  eval progress: 25/100 (25%) elapsed=2s eta=6s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=3s
+  eval progress: 45/100 (45%) elapsed=2s eta=3s
+  eval progress: 50/100 (50%) elapsed=3s eta=3s
+  eval progress: 55/100 (55%) elapsed=3s eta=2s
+  eval progress: 60/100 (60%) elapsed=3s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=1s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=4 (staged n=100) train_bars=16606 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=41s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=9s
+  eval progress: 25/100 (25%) elapsed=2s eta=6s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=3s eta=4s
+  eval progress: 45/100 (45%) elapsed=3s eta=3s
+  eval progress: 50/100 (50%) elapsed=3s eta=3s
+  eval progress: 55/100 (55%) elapsed=3s eta=2s
+  eval progress: 60/100 (60%) elapsed=3s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=2s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 100
+Train Trades Range: [Min: 263 | Max: 525 | Median: 377.5 | Mean: 381.2]
+Candidates Passing Filter (>= 15 trades): 100
+Candidates Filtered Out (< 15 trades): 0
+=================================
+
+######## Architecture: c) Donchian ATR + Regime + Chandelier ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=100) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=3888 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 194/3888 (5%) elapsed=12s eta=224s
+  eval progress: 388/3888 (10%) elapsed=12s eta=110s
+  eval progress: 582/3888 (15%) elapsed=13s eta=71s
+  eval progress: 776/3888 (20%) elapsed=13s eta=51s
+  eval progress: 970/3888 (25%) elapsed=13s eta=40s
+  eval progress: 1164/3888 (30%) elapsed=23s eta=53s
+  eval progress: 1358/3888 (35%) elapsed=23s eta=43s
+  eval progress: 1552/3888 (40%) elapsed=23s eta=35s
+  eval progress: 1746/3888 (45%) elapsed=23s eta=29s
+  eval progress: 1940/3888 (50%) elapsed=24s eta=24s
+  eval progress: 2134/3888 (55%) elapsed=33s eta=27s
+  eval progress: 2328/3888 (60%) elapsed=33s eta=22s
+  eval progress: 2522/3888 (65%) elapsed=34s eta=18s
+  eval progress: 2716/3888 (70%) elapsed=34s eta=15s
+  eval progress: 2910/3888 (75%) elapsed=34s eta=12s
+  eval progress: 3104/3888 (80%) elapsed=44s eta=11s
+  eval progress: 3298/3888 (85%) elapsed=44s eta=8s
+  eval progress: 3492/3888 (90%) elapsed=44s eta=5s
+  eval progress: 3686/3888 (95%) elapsed=44s eta=2s
+  eval progress: 3880/3888 (100%) elapsed=45s eta=0s
+  eval progress: 3888/3888 (100%) elapsed=45s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 3888
+Train Trades Range: [Min: 52 | Max: 252 | Median: 106.5 | Mean: 113.0]
+Candidates Passing Filter (>= 15 trades): 3888
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 100 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=100) train_bars=12274 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=41s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=9s
+  eval progress: 25/100 (25%) elapsed=2s eta=6s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=3s
+  eval progress: 45/100 (45%) elapsed=2s eta=3s
+  eval progress: 50/100 (50%) elapsed=3s eta=3s
+  eval progress: 55/100 (55%) elapsed=3s eta=2s
+  eval progress: 60/100 (60%) elapsed=3s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=1s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=2 (staged n=100) train_bars=13718 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=40s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=8s
+  eval progress: 25/100 (25%) elapsed=2s eta=7s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=4s
+  eval progress: 45/100 (45%) elapsed=3s eta=3s
+  eval progress: 50/100 (50%) elapsed=3s eta=3s
+  eval progress: 55/100 (55%) elapsed=3s eta=2s
+  eval progress: 60/100 (60%) elapsed=3s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=1s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=3 (staged n=100) train_bars=15162 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=41s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=9s
+  eval progress: 25/100 (25%) elapsed=2s eta=7s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=4s
+  eval progress: 45/100 (45%) elapsed=3s eta=3s
+  eval progress: 50/100 (50%) elapsed=3s eta=3s
+  eval progress: 55/100 (55%) elapsed=3s eta=2s
+  eval progress: 60/100 (60%) elapsed=3s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=2s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=4 (staged n=100) train_bars=16606 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=41s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=9s
+  eval progress: 25/100 (25%) elapsed=2s eta=7s
+  eval progress: 30/100 (30%) elapsed=2s eta=6s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=3s eta=4s
+  eval progress: 45/100 (45%) elapsed=3s eta=3s
+  eval progress: 50/100 (50%) elapsed=3s eta=3s
+  eval progress: 55/100 (55%) elapsed=3s eta=2s
+  eval progress: 60/100 (60%) elapsed=3s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=2s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 100
+Train Trades Range: [Min: 452 | Max: 882 | Median: 634.0 | Mean: 638.4]
+Candidates Passing Filter (>= 15 trades): 100
+Candidates Filtered Out (< 15 trades): 0
+=================================
+
+######## Architecture: d) Donchian ATR + Regime + Partial TP ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=18050, stage_top=100) ===
+  fold=0: train=[0:10830) test=[10830:12274)
+  fold=1: train=[0:12274) test=[12274:13718)
+  fold=2: train=[0:13718) test=[13718:15162)
+  fold=3: train=[0:15162) test=[15162:16606)
+  fold=4: train=[0:16606) test=[16606:18050)
+--- IS grid fold=0 (full) train_bars=10830 ---
+parallel eval: n_params=1296 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 64/1296 (5%) elapsed=5s eta=88s
+  eval progress: 128/1296 (10%) elapsed=5s eta=45s
+  eval progress: 192/1296 (15%) elapsed=5s eta=31s
+  eval progress: 256/1296 (20%) elapsed=6s eta=23s
+  eval progress: 320/1296 (25%) elapsed=6s eta=18s
+  eval progress: 384/1296 (30%) elapsed=8s eta=19s
+  eval progress: 448/1296 (35%) elapsed=8s eta=16s
+  eval progress: 512/1296 (40%) elapsed=9s eta=14s
+  eval progress: 576/1296 (44%) elapsed=9s eta=12s
+  eval progress: 640/1296 (49%) elapsed=9s eta=10s
+  eval progress: 704/1296 (54%) elapsed=12s eta=10s
+  eval progress: 768/1296 (59%) elapsed=12s eta=8s
+  eval progress: 832/1296 (64%) elapsed=12s eta=7s
+  eval progress: 896/1296 (69%) elapsed=13s eta=6s
+  eval progress: 960/1296 (74%) elapsed=13s eta=5s
+  eval progress: 1024/1296 (79%) elapsed=15s eta=4s
+  eval progress: 1088/1296 (84%) elapsed=15s eta=3s
+  eval progress: 1152/1296 (89%) elapsed=16s eta=2s
+  eval progress: 1216/1296 (94%) elapsed=16s eta=1s
+  eval progress: 1280/1296 (99%) elapsed=16s eta=0s
+  eval progress: 1296/1296 (100%) elapsed=16s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 1296
+Train Trades Range: [Min: 47 | Max: 222 | Median: 99.0 | Mean: 104.2]
+Candidates Passing Filter (>= 15 trades): 1296
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 100 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=100) train_bars=12274 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=42s
+  eval progress: 10/100 (10%) elapsed=2s eta=20s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=9s
+  eval progress: 25/100 (25%) elapsed=2s eta=7s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=3s
+  eval progress: 45/100 (45%) elapsed=2s eta=3s
+  eval progress: 50/100 (50%) elapsed=2s eta=2s
+  eval progress: 55/100 (55%) elapsed=2s eta=2s
+  eval progress: 60/100 (60%) elapsed=2s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=1s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=0s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=2 (staged n=100) train_bars=13718 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=40s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=9s
+  eval progress: 25/100 (25%) elapsed=2s eta=6s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=3s
+  eval progress: 45/100 (45%) elapsed=2s eta=3s
+  eval progress: 50/100 (50%) elapsed=2s eta=2s
+  eval progress: 55/100 (55%) elapsed=2s eta=2s
+  eval progress: 60/100 (60%) elapsed=2s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=1s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=3 (staged n=100) train_bars=15162 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=40s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=8s
+  eval progress: 25/100 (25%) elapsed=2s eta=6s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=3s
+  eval progress: 45/100 (45%) elapsed=2s eta=3s
+  eval progress: 50/100 (50%) elapsed=2s eta=2s
+  eval progress: 55/100 (55%) elapsed=2s eta=2s
+  eval progress: 60/100 (60%) elapsed=2s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=1s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+--- IS grid fold=4 (staged n=100) train_bars=16606 ---
+parallel eval: n_params=100 workers=6 (n_jobs=-1, cap=6)
+  eval progress: 5/100 (5%) elapsed=2s eta=40s
+  eval progress: 10/100 (10%) elapsed=2s eta=19s
+  eval progress: 15/100 (15%) elapsed=2s eta=12s
+  eval progress: 20/100 (20%) elapsed=2s eta=8s
+  eval progress: 25/100 (25%) elapsed=2s eta=6s
+  eval progress: 30/100 (30%) elapsed=2s eta=5s
+  eval progress: 35/100 (35%) elapsed=2s eta=4s
+  eval progress: 40/100 (40%) elapsed=2s eta=4s
+  eval progress: 45/100 (45%) elapsed=2s eta=3s
+  eval progress: 50/100 (50%) elapsed=3s eta=3s
+  eval progress: 55/100 (55%) elapsed=3s eta=2s
+  eval progress: 60/100 (60%) elapsed=3s eta=2s
+  eval progress: 65/100 (65%) elapsed=3s eta=2s
+  eval progress: 70/100 (70%) elapsed=3s eta=1s
+  eval progress: 75/100 (75%) elapsed=3s eta=1s
+  eval progress: 80/100 (80%) elapsed=3s eta=1s
+  eval progress: 85/100 (85%) elapsed=3s eta=1s
+  eval progress: 90/100 (90%) elapsed=3s eta=0s
+  eval progress: 95/100 (95%) elapsed=3s eta=0s
+  eval progress: 100/100 (100%) elapsed=3s eta=0s
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 100
+Train Trades Range: [Min: 290 | Max: 636 | Median: 446.0 | Mean: 452.7]
+Candidates Passing Filter (>= 15 trades): 100
+Candidates Filtered Out (< 15 trades): 0
+=================================
+stage_top=100 done in 152.3s; top-10 fps=["(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 14, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(40, 14, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)", "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.3, 'fixed_rr', None)", "(20, 10, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)", "(30, 10, 2.0, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)", "(40, 10, 2.5, 2.5, 'long_only', 20.0, 0.7, 'fixed_rr', None)", "(30, 20, 2.5, 2.5, 'long_only', 30.0, 0.5, 'fixed_rr', None)"]
+
+identical_ordered_top10=True
+identical_set_top10=True
+recommendation: change DEFAULT_STAGE_TOP to 100
+Wrote reports/stage_top_ab_BTC_USDT_4h.json

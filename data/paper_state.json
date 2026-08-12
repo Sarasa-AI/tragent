@@ -1,0 +1,18 @@
+{
+  "cash": 10000.0,
+  "config": {
+    "execution_price": "next_open",
+    "fee_rate": 0.0006,
+    "initial_capital": 10000.0,
+    "position_size_pct": 1.0,
+    "slippage": 0.0002
+  },
+  "entry_fee": null,
+  "entry_reason": null,
+  "pending": null,
+  "position": null,
+  "symbol": "BTC/USDT",
+  "timeframe": "1m",
+  "trades": [],
+  "updated_at": "2026-07-23T17:28:09.047940+00:00"
+}

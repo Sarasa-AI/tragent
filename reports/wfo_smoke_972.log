@@ -1,0 +1,4 @@
+n_params=972 bars=10774
+parallel eval: n_params=972 workers=4 (n_jobs=4, cap=6)
+done n=972 t=876.6s
+EXIT:0

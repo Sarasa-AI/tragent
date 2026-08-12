@@ -1,0 +1,8 @@
+bars=10000
+exit_mode=chandelier
+walk_signals=10.1945s
+array_signals=0.0006s
+e2e_new=0.0780s
+e2e_old_walk_legacy=10.1424s
+speedup=129.96x
+split={'prepare_atr': 0.025675124999906984, 'signals': 0.000455917001090711, 'position_loop': 0.37718533400038723, 'total': 0.4187268749992654}

@@ -1,0 +1,5 @@
+architecture_key,arm,architecture,n_candidates,win_rate,expectancy_r,max_drawdown_pct,total_trades,profit_factor,wfo_efficiency,stability_frac,flag,gate_pass,er_mdd_ratio
+baseline_no_regime_fixed_rr,a,"a) Baseline Donchian ATR (no regime, fixed_rr)",10,0.35714285714285715,0.21888534334616136,8.776799454004557,98,1.3188195798444229,0.6185344318553,0.8,ROBUST,True,0.024939084514035623
+regime_fixed_rr,b,b) Donchian ATR + Regime (fixed_rr),10,0.4838709677419355,0.6815236995318631,6.346976294906059,31,2.3131320286504433,1.2752577273744585,0.8,ROBUST,True,0.1073776973263377
+regime_chandelier,c,c) Donchian ATR + Regime + Chandelier,10,0.4857142857142857,0.813540800074361,10.324889889096777,35,2.3229776619662146,1.7735869815443857,0.8,ROBUST,True,0.07879413812765898
+regime_partial_tp,d,d) Donchian ATR + Regime + Partial TP,10,0.625,0.4144938437842868,4.010811982593177,32,2.6518301024222444,1.8453078609431663,0.8,ROBUST,True,0.10334412223339803

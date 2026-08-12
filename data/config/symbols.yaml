@@ -1,0 +1,37 @@
+symbols:
+  - symbol: BTC/USDT
+    market_type: crypto
+    source: binance_vision
+    binance_symbol: BTCUSDT
+    min_timeframe: 4h
+    anchor: true
+
+  - symbol: ETH/USDT
+    market_type: crypto
+    source: binance_vision
+    binance_symbol: ETHUSDT
+    min_timeframe: 4h
+
+  - symbol: SOL/USDT
+    market_type: crypto
+    source: binance_vision
+    binance_symbol: SOLUSDT
+    min_timeframe: 4h
+
+  - symbol: EURUSD
+    market_type: forex
+    source: dukascopy
+    dukascopy_instrument: INSTRUMENT_FX_MAJORS_EUR_USD
+    min_timeframe: 1h
+
+  - symbol: GBPUSD
+    market_type: forex
+    source: dukascopy
+    dukascopy_instrument: INSTRUMENT_FX_MAJORS_GBP_USD
+    min_timeframe: 1h
+
+  - symbol: XAUUSD
+    market_type: commodity
+    source: dukascopy
+    dukascopy_instrument: INSTRUMENT_METAL_XAU_USD
+    min_timeframe: 1h

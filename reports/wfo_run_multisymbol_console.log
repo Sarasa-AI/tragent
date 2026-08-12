@@ -1,0 +1,22 @@
+ETH/USDT: reusing flat cache /Users/sarasa/Documents/retinopasy/data/parquet/ETHUSDT_4h.parquet (17991 bars)
+SOL/USDT: reusing flat cache /Users/sarasa/Documents/retinopasy/data/parquet/SOLUSDT_4h.parquet (13073 bars)
+XAU/USD: Dukascopy not implemented (DukascopyFetcher is a skeleton for Phase 1. Full implementation for XAUUSD (INSTRUMENT_METAL_XAU_USD) will be added in a later phase. When implementing: use dukascopy_python.fetch(), then convert open-time candles to close-time UTC per schema.TIMESTAMP_SEMANTICS.)
+XAU/USD: OMITTED — real data unavailable
+EUR/USD: Dukascopy not implemented (DukascopyFetcher is a skeleton for Phase 1. Full implementation for EURUSD (INSTRUMENT_FX_MAJORS_EUR_USD) will be added in a later phase. When implementing: use dukascopy_python.fetch(), then convert open-time candles to close-time UTC per schema.TIMESTAMP_SEMANTICS.)
+EUR/USD: OMITTED — real data unavailable
+
+*** NOTE: XAU/USD and EUR/USD OMITTED (real data unavailable). Proceeding with crypto symbols only. ***
+
+
+=== WFO arch-compare: ETH/USDT ===
+CMD: /Users/sarasa/Documents/retinopasy/.venv/bin/python -u -m engine.cli optimize --strategy donchian_atr --symbol ETH/USDT --timeframe 4h --days 3000 --wf-split 0.6 --n-folds 5 --stage-top 200 --top 10 --n-jobs 4 --compare-architectures --report-dir /Users/sarasa/Documents/retinopasy/reports --parquet-dir /Users/sarasa/Documents/retinopasy/data/parquet
+
+######## Architecture: a) Baseline Donchian ATR (no regime, fixed_rr) ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=17956, stage_top=200) ===
+  fold=0: train=[0:10773) test=[10773:12210)
+  fold=1: train=[0:12210) test=[12210:13647)
+  fold=2: train=[0:13647) test=[13647:15084)
+  fold=3: train=[0:15084) test=[15084:16520)
+  fold=4: train=[0:16520) test=[16520:17956)
+--- IS grid fold=0 (full) train_bars=10773 ---
+parallel eval: n_params=972 workers=4 (n_jobs=4, cap=6)

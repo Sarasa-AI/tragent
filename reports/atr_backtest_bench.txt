@@ -1,0 +1,22 @@
+bars=10000
+exit_modes=chandelier,fixed_rr,partial_tp
+
+chandelier:
+  old_median=10.475s
+  new_median=0.079s
+  speedup=133.4x
+
+fixed_rr:
+  old_median=10.543s
+  new_median=0.079s
+  speedup=133.8x
+
+partial_tp:
+  old_median=10.297s
+  new_median=0.078s
+  speedup=132.7x
+
+profile_notes:
+  Old ~9-11s/10k-bar cost was dominated by O(n^2) per-bar generate_signal
+  (walk=10.19s). Vectorized generate_signal_arrays is ~0.001s.
+  After fix, end-to-end Backtester.run ≈ 0.08s (~133x).

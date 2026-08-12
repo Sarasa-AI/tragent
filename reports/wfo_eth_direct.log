@@ -1,0 +1,10 @@
+
+######## Architecture: a) Baseline Donchian ATR (no regime, fixed_rr) ########
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=17958, stage_top=200) ===
+  fold=0: train=[0:10774) test=[10774:12211)
+  fold=1: train=[0:12211) test=[12211:13648)
+  fold=2: train=[0:13648) test=[13648:15085)
+  fold=3: train=[0:15085) test=[15085:16522)
+  fold=4: train=[0:16522) test=[16522:17958)
+--- IS grid fold=0 (full) train_bars=10774 ---
+parallel eval: n_params=972 workers=4 (n_jobs=4, cap=6)

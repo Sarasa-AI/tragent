@@ -1,0 +1,11 @@
+{
+  "consecutive_losses": 0,
+  "cooldown_until": null,
+  "daily_anchor_utc": "2026-07-23",
+  "daily_peak_equity": 10000.0,
+  "halt_reason": null,
+  "initial_equity": 10000.0,
+  "recent_order_timestamps": [],
+  "status": "ACTIVE",
+  "updated_at": "2026-07-23T17:28:09.047658+00:00"
+}

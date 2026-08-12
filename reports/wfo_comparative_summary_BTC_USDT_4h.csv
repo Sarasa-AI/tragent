@@ -1,0 +1,5 @@
+architecture,n_candidates,win_rate,expectancy_r,max_drawdown_pct,total_trades,profit_factor,wfo_efficiency
+"a) Baseline Donchian ATR (no regime, fixed_rr)",10,0.342857,0.149357,6.362719,70,1.215116,0.364915
+b) Donchian ATR + Regime (fixed_rr),10,0.56,0.749693,3.55877,25,2.609865,1.110843
+c) Donchian ATR + Regime + Chandelier,10,0.363636,0.322953,8.727094,33,1.445919,0.893756
+d) Donchian ATR + Regime + Partial TP,10,0.5,0.14268,3.005259,18,1.269501,0.398482

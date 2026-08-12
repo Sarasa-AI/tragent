@@ -1,0 +1,404 @@
+{
+  "header_note": "XAU/USD and EUR/USD OMITTED (real data unavailable); consolidated on BTC+ETH+SOL only.",
+  "omitted": {
+    "XAU/USD": "real data unavailable",
+    "EUR/USD": "real data unavailable"
+  },
+  "gates": {
+    "n_OOS": 30,
+    "E[R]>0": true,
+    "expectancy_r_gt": 0.0,
+    "MDD_pct_max": 25.0,
+    "stability_frac_min": 0.6
+  },
+  "cells": {
+    "BTC": {
+      "a": {
+        "expectancy_r": 0.149357,
+        "win_rate": 0.342857,
+        "n": 70,
+        "max_drawdown_pct": 6.362719,
+        "stability_frac": null,
+        "gate": "PASS",
+        "er_mdd_ratio": 0.02347376962584706,
+        "wfo_efficiency": 0.364915,
+        "leakage_flag": null,
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate (BTC not re-run)"
+      },
+      "b": {
+        "expectancy_r": 0.749693,
+        "win_rate": 0.56,
+        "n": 25,
+        "max_drawdown_pct": 3.55877,
+        "stability_frac": null,
+        "gate": "FAIL",
+        "er_mdd_ratio": 0.2106607058056576,
+        "wfo_efficiency": 1.110843,
+        "leakage_flag": "LEAKAGE_SUSPECT",
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate (BTC not re-run)"
+      },
+      "c": {
+        "expectancy_r": 0.322953,
+        "win_rate": 0.363636,
+        "n": 33,
+        "max_drawdown_pct": 8.727094,
+        "stability_frac": null,
+        "gate": "PASS",
+        "er_mdd_ratio": 0.03700578909772256,
+        "wfo_efficiency": 0.893756,
+        "leakage_flag": null,
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate (BTC not re-run)"
+      },
+      "d": {
+        "expectancy_r": 0.14268,
+        "win_rate": 0.5,
+        "n": 18,
+        "max_drawdown_pct": 3.005259,
+        "stability_frac": null,
+        "gate": "FAIL",
+        "er_mdd_ratio": 0.04747677321655138,
+        "wfo_efficiency": 0.398482,
+        "leakage_flag": null,
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate (BTC not re-run)"
+      }
+    },
+    "ETH": {
+      "a": {
+        "expectancy_r": 0.2188853433461613,
+        "win_rate": 0.3571428571428571,
+        "n": 98,
+        "max_drawdown_pct": 8.776799454004557,
+        "stability_frac": 0.8,
+        "gate": "PASS",
+        "er_mdd_ratio": 0.0249390845140356,
+        "wfo_efficiency": 0.6185344318553,
+        "leakage_flag": null,
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate OOS/IS"
+      },
+      "b": {
+        "expectancy_r": 0.6815236995318631,
+        "win_rate": 0.4838709677419355,
+        "n": 31,
+        "max_drawdown_pct": 6.346976294906059,
+        "stability_frac": 0.8,
+        "gate": "PASS",
+        "er_mdd_ratio": 0.1073776973263377,
+        "wfo_efficiency": 1.2752577273744583,
+        "leakage_flag": "LEAKAGE_SUSPECT",
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate OOS/IS"
+      },
+      "c": {
+        "expectancy_r": 0.813540800074361,
+        "win_rate": 0.4857142857142857,
+        "n": 35,
+        "max_drawdown_pct": 10.324889889096776,
+        "stability_frac": 0.8,
+        "gate": "PASS",
+        "er_mdd_ratio": 0.0787941381276589,
+        "wfo_efficiency": 1.7735869815443857,
+        "leakage_flag": "LEAKAGE_SUSPECT",
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate OOS/IS"
+      },
+      "d": {
+        "expectancy_r": 0.4144938437842868,
+        "win_rate": 0.625,
+        "n": 32,
+        "max_drawdown_pct": 4.010811982593177,
+        "stability_frac": 0.8,
+        "gate": "PASS",
+        "er_mdd_ratio": 0.103344122233398,
+        "wfo_efficiency": 1.8453078609431663,
+        "leakage_flag": "LEAKAGE_SUSPECT",
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate OOS/IS"
+      }
+    },
+    "SOL": {
+      "a": {
+        "expectancy_r": -6.711693160516199e-05,
+        "win_rate": 0.3275862068965517,
+        "n": 58,
+        "max_drawdown_pct": 9.567418427827334,
+        "stability_frac": 0.4,
+        "gate": "FAIL",
+        "er_mdd_ratio": -7.015155876317576e-06,
+        "wfo_efficiency": -0.0001568940211916,
+        "leakage_flag": null,
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate OOS/IS"
+      },
+      "b": {
+        "expectancy_r": 0.346671388877256,
+        "win_rate": 0.3529411764705882,
+        "n": 17,
+        "max_drawdown_pct": 4.453652862760615,
+        "stability_frac": 0.6,
+        "gate": "FAIL",
+        "er_mdd_ratio": 0.0778397867009263,
+        "wfo_efficiency": 0.6716653381597887,
+        "leakage_flag": null,
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate OOS/IS"
+      },
+      "c": {
+        "expectancy_r": 0.4132179920532483,
+        "win_rate": 0.5,
+        "n": 20,
+        "max_drawdown_pct": 9.455166633577006,
+        "stability_frac": 0.8,
+        "gate": "FAIL",
+        "er_mdd_ratio": 0.0437028778092431,
+        "wfo_efficiency": 1.1736956223383908,
+        "leakage_flag": "LEAKAGE_SUSPECT",
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate OOS/IS"
+      },
+      "d": {
+        "expectancy_r": 0.3618837918561455,
+        "win_rate": 0.7619047619047619,
+        "n": 21,
+        "max_drawdown_pct": 3.9691775736806822,
+        "stability_frac": 0.8,
+        "gate": "FAIL",
+        "er_mdd_ratio": 0.0911734950473795,
+        "wfo_efficiency": 1.4953284205831638,
+        "leakage_flag": "LEAKAGE_SUSPECT",
+        "status": "ok",
+        "omitted_reason": null,
+        "fold_note": "aggregate OOS/IS"
+      }
+    },
+    "XAU": {
+      "a": {
+        "expectancy_r": null,
+        "win_rate": null,
+        "n": null,
+        "max_drawdown_pct": null,
+        "stability_frac": null,
+        "gate": "OMITTED",
+        "er_mdd_ratio": null,
+        "wfo_efficiency": null,
+        "leakage_flag": null,
+        "status": "OMITTED",
+        "omitted_reason": "real data unavailable",
+        "fold_note": null
+      },
+      "b": {
+        "expectancy_r": null,
+        "win_rate": null,
+        "n": null,
+        "max_drawdown_pct": null,
+        "stability_frac": null,
+        "gate": "OMITTED",
+        "er_mdd_ratio": null,
+        "wfo_efficiency": null,
+        "leakage_flag": null,
+        "status": "OMITTED",
+        "omitted_reason": "real data unavailable",
+        "fold_note": null
+      },
+      "c": {
+        "expectancy_r": null,
+        "win_rate": null,
+        "n": null,
+        "max_drawdown_pct": null,
+        "stability_frac": null,
+        "gate": "OMITTED",
+        "er_mdd_ratio": null,
+        "wfo_efficiency": null,
+        "leakage_flag": null,
+        "status": "OMITTED",
+        "omitted_reason": "real data unavailable",
+        "fold_note": null
+      },
+      "d": {
+        "expectancy_r": null,
+        "win_rate": null,
+        "n": null,
+        "max_drawdown_pct": null,
+        "stability_frac": null,
+        "gate": "OMITTED",
+        "er_mdd_ratio": null,
+        "wfo_efficiency": null,
+        "leakage_flag": null,
+        "status": "OMITTED",
+        "omitted_reason": "real data unavailable",
+        "fold_note": null
+      }
+    },
+    "EUR": {
+      "a": {
+        "expectancy_r": null,
+        "win_rate": null,
+        "n": null,
+        "max_drawdown_pct": null,
+        "stability_frac": null,
+        "gate": "OMITTED",
+        "er_mdd_ratio": null,
+        "wfo_efficiency": null,
+        "leakage_flag": null,
+        "status": "OMITTED",
+        "omitted_reason": "real data unavailable",
+        "fold_note": null
+      },
+      "b": {
+        "expectancy_r": null,
+        "win_rate": null,
+        "n": null,
+        "max_drawdown_pct": null,
+        "stability_frac": null,
+        "gate": "OMITTED",
+        "er_mdd_ratio": null,
+        "wfo_efficiency": null,
+        "leakage_flag": null,
+        "status": "OMITTED",
+        "omitted_reason": "real data unavailable",
+        "fold_note": null
+      },
+      "c": {
+        "expectancy_r": null,
+        "win_rate": null,
+        "n": null,
+        "max_drawdown_pct": null,
+        "stability_frac": null,
+        "gate": "OMITTED",
+        "er_mdd_ratio": null,
+        "wfo_efficiency": null,
+        "leakage_flag": null,
+        "status": "OMITTED",
+        "omitted_reason": "real data unavailable",
+        "fold_note": null
+      },
+      "d": {
+        "expectancy_r": null,
+        "win_rate": null,
+        "n": null,
+        "max_drawdown_pct": null,
+        "stability_frac": null,
+        "gate": "OMITTED",
+        "er_mdd_ratio": null,
+        "wfo_efficiency": null,
+        "leakage_flag": null,
+        "status": "OMITTED",
+        "omitted_reason": "real data unavailable",
+        "fold_note": null
+      }
+    }
+  },
+  "matrix_er_gate": {
+    "a": {
+      "BTC": "0.1494 | gate=PASS",
+      "ETH": "0.2189 | gate=PASS",
+      "SOL": "-0.0001 | gate=FAIL",
+      "XAU": "OMITTED (real data unavailable)",
+      "EUR": "OMITTED (real data unavailable)"
+    },
+    "b": {
+      "BTC": "0.7497 | gate=FAIL | LEAKAGE_SUSPECT",
+      "ETH": "0.6815 | gate=PASS | LEAKAGE_SUSPECT",
+      "SOL": "0.3467 | gate=FAIL",
+      "XAU": "OMITTED (real data unavailable)",
+      "EUR": "OMITTED (real data unavailable)"
+    },
+    "c": {
+      "BTC": "0.3230 | gate=PASS",
+      "ETH": "0.8135 | gate=PASS | LEAKAGE_SUSPECT",
+      "SOL": "0.4132 | gate=FAIL | LEAKAGE_SUSPECT",
+      "XAU": "OMITTED (real data unavailable)",
+      "EUR": "OMITTED (real data unavailable)"
+    },
+    "d": {
+      "BTC": "0.1427 | gate=FAIL",
+      "ETH": "0.4145 | gate=PASS | LEAKAGE_SUSPECT",
+      "SOL": "0.3619 | gate=FAIL | LEAKAGE_SUSPECT",
+      "XAU": "OMITTED (real data unavailable)",
+      "EUR": "OMITTED (real data unavailable)"
+    }
+  },
+  "matrix_er_mdd": {
+    "a": {
+      "BTC": "0.0235",
+      "ETH": "0.0249",
+      "SOL": "-0.0000",
+      "XAU": "OMITTED (real data unavailable)",
+      "EUR": "OMITTED (real data unavailable)"
+    },
+    "b": {
+      "BTC": "0.2107",
+      "ETH": "0.1074",
+      "SOL": "0.0778",
+      "XAU": "OMITTED (real data unavailable)",
+      "EUR": "OMITTED (real data unavailable)"
+    },
+    "c": {
+      "BTC": "0.0370",
+      "ETH": "0.0788",
+      "SOL": "0.0437",
+      "XAU": "OMITTED (real data unavailable)",
+      "EUR": "OMITTED (real data unavailable)"
+    },
+    "d": {
+      "BTC": "0.0475",
+      "ETH": "0.1033",
+      "SOL": "0.0912",
+      "XAU": "OMITTED (real data unavailable)",
+      "EUR": "OMITTED (real data unavailable)"
+    }
+  },
+  "leakage_suspects": [
+    {
+      "symbol": "BTC",
+      "arm": "b",
+      "wfo_efficiency": 1.110843,
+      "fold": "aggregate (BTC not re-run)"
+    },
+    {
+      "symbol": "ETH",
+      "arm": "b",
+      "wfo_efficiency": 1.2752577273744583,
+      "fold": "aggregate OOS/IS"
+    },
+    {
+      "symbol": "ETH",
+      "arm": "c",
+      "wfo_efficiency": 1.7735869815443857,
+      "fold": "aggregate OOS/IS"
+    },
+    {
+      "symbol": "ETH",
+      "arm": "d",
+      "wfo_efficiency": 1.8453078609431663,
+      "fold": "aggregate OOS/IS"
+    },
+    {
+      "symbol": "SOL",
+      "arm": "c",
+      "wfo_efficiency": 1.1736956223383908,
+      "fold": "aggregate OOS/IS"
+    },
+    {
+      "symbol": "SOL",
+      "arm": "d",
+      "wfo_efficiency": 1.4953284205831638,
+      "fold": "aggregate OOS/IS"
+    }
+  ]
+}

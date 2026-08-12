@@ -1,0 +1,53 @@
+=== WFO Anchored Windows (n_folds=5, wf_split=0.6, bars=19590, stage_top=200) ===
+  fold=0: train=[0:11754) test=[11754:13322)
+  fold=1: train=[0:13322) test=[13322:14889)
+  fold=2: train=[0:14889) test=[14889:16456)
+  fold=3: train=[0:16456) test=[16456:18023)
+  fold=4: train=[0:18023) test=[18023:19590)
+--- IS grid fold=0 (full) train_bars=11754 ---
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 972
+Train Trades Range: [Min: 39 | Max: 215 | Median: 88.0 | Mean: 93.2]
+Candidates Passing Filter (>= 15 trades): 972
+Candidates Filtered Out (< 15 trades): 0
+=================================
+--- Staging: carry 200 params into folds 1..4 ---
+--- IS grid fold=1 (staged n=200) train_bars=13322 ---
+--- IS grid fold=2 (staged n=200) train_bars=14889 ---
+--- IS grid fold=3 (staged n=200) train_bars=16456 ---
+--- IS grid fold=4 (staged n=200) train_bars=18023 ---
+=== WFO In-Sample Diagnostics ===
+Total Grid Candidates: 200
+Train Trades Range: [Min: 272 | Max: 696 | Median: 446.5 | Mean: 458.8]
+Candidates Passing Filter (>= 15 trades): 200
+Candidates Filtered Out (< 15 trades): 0
+=================================
+Walk-Forward Optimization — BTC/USDT 4h (5000d, wf_split=0.6, n_folds=5)
+Anchored expanding IS; OOS aggregated across 5 fold(s)
+Primary objective: maximize IS E_R subject to n_trades >= 15
+OOS robustness: n>=30, E[R]>0, MDD<=25%, stability_frac>=0.6
+
+#   params                                                                     IS_ER  IS_n  stab   nbr  OOS_WR  OOS_ER  OOS_DD  OOS_PF OOS_n     eff   ratio  flag
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1   dc=40 atr=14 sl=2.5 rr=2.5 side=long_only adx=30 vol=0.3 exit=fixed_rr trail=n/a  0.5993   434  0.97  1.00  0.4848  0.6545  5.1104  2.3686    33  1.0922  1.0922  ROBUST
+2   dc=40 atr=10 sl=2.5 rr=2.5 side=long_only adx=30 vol=0.3 exit=fixed_rr trail=n/a  0.7188   396  0.97  1.00  0.4688  0.6346  4.9770  2.3977    32  0.8828  0.8828  ROBUST
+3   dc=30 atr=20 sl=2.5 rr=2.5 side=long_only adx=30 vol=0.5 exit=fixed_rr trail=n/a  0.6618   396  0.97  1.00  0.5143  0.6241  5.7597  2.2595    35  0.9430  0.9430  ROBUST
+4   dc=30 atr=10 sl=2.5 rr=2.5 side=long_only adx=30 vol=0.3 exit=fixed_rr trail=n/a  0.6968   411  0.98  1.00  0.4688  0.5978  4.7625  2.3204    32  0.8580  0.8580  ROBUST
+5   dc=20 atr=10 sl=2.5 rr=2.5 side=long_only adx=30 vol=0.5 exit=fixed_rr trail=n/a  0.7029   359  0.97  1.00  0.5484  0.5781  5.3954  2.3194    31  0.8225  0.8225  ROBUST
+6   dc=40 atr=20 sl=2.5 rr=2.5 side=long_only adx=30 vol=0.5 exit=fixed_rr trail=n/a  0.6464   386  0.97  1.00  0.4857  0.5707  6.6145  2.1017    35  0.8830  0.8830  ROBUST
+7   dc=30 atr=10 sl=2.5 rr=2.5 side=long_only adx=30 vol=0.5 exit=fixed_rr trail=n/a  0.7422   338  0.98  1.00  0.4667  0.5645  5.6912  2.2501    30  0.7605  0.7605  ROBUST
+8   dc=30 atr=14 sl=2.5 rr=2.5 side=long_only adx=30 vol=0.5 exit=fixed_rr trail=n/a  0.6810   385  0.97  1.00  0.4688  0.5381  5.7165  2.0885    32  0.7901  0.7901  ROBUST
+9   dc=20 atr=10 sl=2.5 rr=2.5 side=long_only adx=30 vol=0.3 exit=fixed_rr trail=n/a  0.6567   440  0.98  1.00  0.5588  0.5293  4.6760  2.2455    34  0.8059  0.8059  ROBUST
+10  dc=40 atr=10 sl=2.5 rr=2.5 side=long_only adx=20 vol=0.7 exit=fixed_rr trail=n/a  0.7698   346  0.98  1.00  0.4688  0.5277  3.9193  2.0683    32  0.6856  0.6856  ROBUST
+
+Overfit rule: flag if E_R(test) < 0.5 × E_R(train) (or E_R(train) <= 0).
+
+Exit-mode summary (OOS candidates):
+exit_mode  n_candidates  win_rate  expectancy_r  max_drawdown_pct  total_trades  profit_factor  wfo_efficiency  best_expectancy_r
+ fixed_rr            10  0.493373      0.581941          5.262244           326       2.241959        0.852362           0.654527
+
+=== summarize_exit_modes() ===
+exit_mode  n_candidates  win_rate  expectancy_r  max_drawdown_pct  total_trades  profit_factor  wfo_efficiency  best_expectancy_r
+ fixed_rr            10  0.493373      0.581941          5.262244           326       2.241959        0.852362           0.654527
+wrote reports/wfo_top10.json
+wrote reports/wfo_top10.csv
