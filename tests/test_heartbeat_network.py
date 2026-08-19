@@ -1,8 +1,16 @@
-"""Offline tests for heartbeat network configuration and recovery."""
+"""Offline tests for heartbeat network configuration and recovery.
+
+The former ``test_http_session_can_disable_ssl_verify_for_mitm_proxy`` asserted
+that ``SOCKS5_SSL_VERIFY=0`` produced ``ssl=False`` on the connector. That
+behaviour has been removed, so the test is replaced by its inverse: the flag is
+now a hard configuration error. Full TLS coverage lives in
+``tests/test_tls_security.py``.
+"""
 
 from __future__ import annotations
 
 import asyncio
+import ssl
 from typing import Any
 
 import aiohttp
@@ -10,7 +18,7 @@ import pytest
 from aiohttp_socks import ProxyConnectionError, ProxyConnector
 
 from engine.main import POLL_INTERVAL_S, run_heartbeat
-from engine.proxy import make_proxied_session
+from engine.proxy import InsecureTlsConfigurationError, make_proxied_session
 
 
 @pytest.mark.asyncio
@@ -18,6 +26,7 @@ async def test_http_session_is_direct_when_proxy_is_unset(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.delenv("SOCKS5_PROXY", raising=False)
+    monkeypatch.delenv("SOCKS5_SSL_VERIFY", raising=False)
 
     session = make_proxied_session()
     try:
@@ -43,18 +52,34 @@ async def test_http_session_uses_configured_socks_proxy(
 
 
 @pytest.mark.asyncio
-async def test_http_session_can_disable_ssl_verify_for_mitm_proxy(
+async def test_http_session_always_verifies_tls_through_the_proxy(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    """The proxied session carries a verifying context, never ``ssl=False``."""
     monkeypatch.setenv("SOCKS5_PROXY", "socks5://[::1]:10811")
-    monkeypatch.setenv("SOCKS5_SSL_VERIFY", "0")
+    monkeypatch.delenv("SOCKS5_SSL_VERIFY", raising=False)
 
     session = make_proxied_session()
     try:
         assert isinstance(session.connector, ProxyConnector)
-        assert session.connector._ssl is False  # type: ignore[attr-defined]
+        context = session.connector._ssl  # type: ignore[attr-defined]
+        assert isinstance(context, ssl.SSLContext)
+        assert context.verify_mode is ssl.CERT_REQUIRED
+        assert context.check_hostname is True
     finally:
         await session.close()
+
+
+@pytest.mark.asyncio
+async def test_legacy_ssl_verify_disable_flag_is_rejected(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Replaces the old "can disable verification" test with its inverse."""
+    monkeypatch.setenv("SOCKS5_PROXY", "socks5://[::1]:10811")
+    monkeypatch.setenv("SOCKS5_SSL_VERIFY", "0")
+
+    with pytest.raises(InsecureTlsConfigurationError):
+        make_proxied_session()
 
 
 @pytest.mark.asyncio

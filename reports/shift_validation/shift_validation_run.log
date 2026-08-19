@@ -1,0 +1,24 @@
+# shift-validation run
+window: ETH/USDT 4h bars=17956 [2018-05-18 20:00:00+00:00 .. 2026-07-29 20:00:00+00:00]
+config: wf_split=0.6 n_folds=5 stage_top=200 top=10 n_jobs=6 probe_shift=1
+architectures: ['regime_chandelier', 'regime_partial_tp']
+stored artifact [regime_chandelier]: {'profit_factor': 2.3229776619662146, 'win_rate': 0.4857142857142857, 'expectancy_r': 0.813540800074361, 'max_drawdown_pct': 10.324889889096776, 'total_trades': 35, 'wfo_efficiency': 1.7735869815443857, 'stability_frac': 0.8, 'flag': 'ROBUST', 'source': 'reports/wfo_comparative_summary_ETH_USDT_4h.csv', 'leakage_flag': 'LEAKAGE_SUSPECT', 'source_leakage': 'reports/wfo_arch_compare_multisymbol_summary.json'}
+stored artifact [regime_partial_tp]: {'profit_factor': 2.6518301024222444, 'win_rate': 0.625, 'expectancy_r': 0.4144938437842868, 'max_drawdown_pct': 4.010811982593177, 'total_trades': 32, 'wfo_efficiency': 1.8453078609431663, 'stability_frac': 0.8, 'flag': 'ROBUST', 'source': 'reports/wfo_comparative_summary_ETH_USDT_4h.csv', 'leakage_flag': 'LEAKAGE_SUSPECT', 'source_leakage': 'reports/wfo_arch_compare_multisymbol_summary.json'}
+
+######## c) Donchian ATR + Regime + Chandelier — feature_shift=0 ########
+
+######## c) Donchian ATR + Regime + Chandelier — feature_shift=1 ########
+  verdict[regime_chandelier] = NO_CLEAR_LEAKAGE — metrics held up under a one-bar feature delay (PF 2.8096 → 2.6508, win rate 0.5667 → 0.5484)
+
+######## d) Donchian ATR + Regime + Partial TP — feature_shift=0 ########
+
+######## d) Donchian ATR + Regime + Partial TP — feature_shift=1 ########
+  verdict[regime_partial_tp] = NO_CLEAR_LEAKAGE — metrics held up under a one-bar feature delay (PF 2.4785 → 2.5990, win rate 0.6562 → 0.7188)
+
+total runtime: 221.8s
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_validation/shift_validation_ETH_USDT_4h.json
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_validation/shift_validation_ETH_USDT_4h.csv
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_validation/shift_validation_ETH_USDT_4h.md
+
+VERDICT c (regime_chandelier): NO_CLEAR_LEAKAGE
+VERDICT d (regime_partial_tp): NO_CLEAR_LEAKAGE

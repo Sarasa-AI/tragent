@@ -1,9 +1,26 @@
 """
-Paper-trading heartbeat — main async event loop.
+Paper-trading heartbeat — single-strategy async event loop (LEGACY).
 
 Wires TelegramNotifier + PaperPositionManager + SignalEngine to anonymous
 Binance public market data. Each tick fetches an OHLCV window, evaluates
 entry signals when flat/CLOSED, and manages exits while a position is OPEN.
+
+Timeframe
+---------
+This module used to hardcode ``TIMEFRAME = "15m"`` at import time while
+Architectures C and D were validated by walk-forward optimization on **4h**
+bars. Timeframe is a property of a strategy, not of a process, so ``main()``
+now loads a strategy config (``configs/*.yaml``) and takes the symbol and
+timeframe from it — after ``load_validated_strategy`` has confirmed they match
+the strategy's WFO artifact. A mismatch aborts startup.
+
+``DEFAULT_SYMBOL`` / ``DEFAULT_TIMEFRAME`` below exist only as the fallback for
+``run_heartbeat`` callers that pass neither (tests and ad-hoc probes). They are
+not a trading configuration; ``main()`` never uses them.
+
+For multi-strategy operation use ``scripts/run_portfolio.py``, which runs one
+``engine.orchestration.Engine`` per strategy behind a central portfolio risk
+manager.
 """
 
 from __future__ import annotations
@@ -36,6 +53,7 @@ from engine.position_manager import (
     RiskEngine,
 )
 from engine.strategy import EntrySignal, SignalEngine
+from engine.strategy_config import StrategyConfigError, load_validated_strategy
 
 logging.basicConfig(
     level=logging.INFO,
@@ -43,8 +61,20 @@ logging.basicConfig(
 )
 logger = logging.getLogger("engine.main")
 
-SYMBOL = "ETH/USDT"
-TIMEFRAME = "15m"
+#: Strategy config used when ``STRATEGY_CONFIG`` is not set in the environment.
+DEFAULT_STRATEGY_CONFIG = "configs/eth_arch_d.yaml"
+
+#: Fallbacks for ``run_heartbeat`` callers that pass no symbol/timeframe.
+#: Not a trading configuration — ``main()`` always sources both from the
+#: validated strategy config.
+DEFAULT_SYMBOL = "ETH/USDT"
+DEFAULT_TIMEFRAME = "4h"
+
+# Back-compat aliases. Kept so existing imports resolve; prefer the DEFAULT_*
+# names, and prefer taking both values from a StrategySettings object.
+SYMBOL = DEFAULT_SYMBOL
+TIMEFRAME = DEFAULT_TIMEFRAME
+
 OHLCV_LIMIT = 100
 POLL_INTERVAL_S = 5.0
 BAR_HISTORY_CAP = 20
@@ -138,6 +168,7 @@ def submit_entry(
     *,
     price: Decimal,
     risk: RiskParameters,
+    symbol: str = DEFAULT_SYMBOL,
 ) -> Position | None:
     """
     Construct and open a position from a strategy ``EntrySignal``.
@@ -172,7 +203,7 @@ def submit_entry(
         partial_tp = price - sizing.stop_distance
 
     position = Position(
-        symbol=SYMBOL,
+        symbol=symbol,
         side=signal.direction,
         qty=sizing.qty,
         remaining_qty=sizing.qty,
@@ -443,8 +474,16 @@ async def run_heartbeat(
     risk: RiskParameters,
     signal_engine: SignalEngine,
     session: dict[str, UUID | None],
+    *,
+    symbol: str = DEFAULT_SYMBOL,
+    timeframe: str = DEFAULT_TIMEFRAME,
 ) -> None:
-    """Continuous paper session until cancelled."""
+    """Continuous paper session until cancelled.
+
+    ``symbol`` / ``timeframe`` are passed in by ``main()`` from the validated
+    strategy config. The defaults exist only so ad-hoc callers work; they are
+    not a trading configuration.
+    """
     last_seen_state: PositionState | None = None
     highs: list[Decimal] = []
     lows: list[Decimal] = []
@@ -453,17 +492,17 @@ async def run_heartbeat(
     notifier.send_message("Heartbeat online — paper trading session started.")
     logger.info(
         "Heartbeat started symbol=%s tf=%s poll=%ss",
-        SYMBOL,
-        TIMEFRAME,
+        symbol,
+        timeframe,
         POLL_INTERVAL_S,
     )
 
     while True:
         try:
-            ticker = await exchange.fetch_ticker(SYMBOL)
+            ticker = await exchange.fetch_ticker(symbol)
             ohlcv = await exchange.fetch_ohlcv(
-                SYMBOL,
-                timeframe=TIMEFRAME,
+                symbol,
+                timeframe=timeframe,
                 limit=OHLCV_LIMIT,
             )
         except (
@@ -505,6 +544,7 @@ async def run_heartbeat(
                     signal,
                     price=last,
                     risk=risk,
+                    symbol=symbol,
                 )
                 if position is not None:
                     session["position_id"] = position.position_id
@@ -579,9 +619,41 @@ async def main() -> None:
     except ImportError:
         pass
 
+    # ── Startup validation: the strategy's timeframe must equal the one its
+    #    WFO artifact records. A mismatch raises and the process exits before
+    #    any exchange session or order path is created. ──
+    config_path = os.getenv("STRATEGY_CONFIG", DEFAULT_STRATEGY_CONFIG)
+    try:
+        settings, artifact = load_validated_strategy(config_path)
+    except StrategyConfigError as exc:
+        logger.error("STARTUP VALIDATION FAILED — refusing to start the engine")
+        logger.error("%s", exc)
+        sys.exit(2)
+
+    symbol = settings.symbol
+    timeframe = settings.timeframe
+    logger.info(
+        "strategy=%s architecture=%s symbol=%s timeframe=%s "
+        "(WFO-validated on %s, artifact=%s)",
+        settings.strategy_id,
+        settings.architecture,
+        symbol,
+        timeframe,
+        artifact.timeframe,
+        artifact.source_path,
+    )
+
     token = _require_env("TELEGRAM_BOT_TOKEN")
     chat_id = _require_env("TELEGRAM_CHAT_ID")
-    risk = RiskParameters()
+    risk = RiskParameters(
+        risk_pct=Decimal(str(settings.risk.risk_pct)),
+        atr_multiplier=Decimal(str(settings.exits.atr_mult_sl)),
+        partial_tp_fraction=Decimal(str(settings.exits.partial_tp_fraction)),
+        chandelier_multiplier=Decimal(str(settings.exits.atr_mult_trail or 3)),
+        qty_precision=settings.execution.qty_precision,
+        price_precision=settings.execution.price_precision,
+        adx_threshold=Decimal(str(settings.entry.adx_threshold)),
+    )
 
     notifier = TelegramNotifier(token, chat_id)
     mgr = PaperPositionManager(
@@ -599,6 +671,8 @@ async def main() -> None:
         ),
     )
     signal_engine = SignalEngine(
+        atr_period=settings.indicators.atr_period,
+        adx_period=settings.indicators.adx_period,
         atr_multiplier=risk.atr_multiplier,
         adx_threshold=risk.adx_threshold,
     )
@@ -623,7 +697,16 @@ async def main() -> None:
 
     try:
         await check_connectivity(exchange)
-        await run_heartbeat(mgr, notifier, exchange, risk, signal_engine, session)
+        await run_heartbeat(
+            mgr,
+            notifier,
+            exchange,
+            risk,
+            signal_engine,
+            session,
+            symbol=symbol,
+            timeframe=timeframe,
+        )
     except asyncio.CancelledError:
         logger.info("Cancelled — shutting down")
         raise

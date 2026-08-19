@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from engine.feature_shift import NO_SHIFT, validate_feature_shift
 from engine.regime_filter import compute_regime_mask
 from engine.strategies.base import BaseStrategy, Signal
 
@@ -48,6 +49,7 @@ class DonchianAtrStrategy(BaseStrategy):
         use_regime_filter: bool = True,
         exit_mode: str = "fixed_rr",
         atr_mult_trail: float = 2.0,
+        feature_shift: int = NO_SHIFT,
         **kwargs: object,
     ) -> None:
         super().__init__(**kwargs)
@@ -81,16 +83,34 @@ class DonchianAtrStrategy(BaseStrategy):
         self.use_regime_filter = bool(use_regime_filter)
         self.exit_mode = str(exit_mode)
         self.atr_mult_trail = float(atr_mult_trail)
+        self.feature_shift = validate_feature_shift(feature_shift)
         self._regime_mask: pd.Series | None = None
         self._prepared_len: int = 0
 
     def warmup_bars(self) -> int:
         """Minimum bars so Donchian channel and regime indicators are valid."""
-        donchian_need = self.donchian_period + 1
+        donchian_need = self.donchian_period + 1 + self.feature_shift
         if not self.use_regime_filter:
             return donchian_need
-        regime_need = max(2 * self.adx_period, self.ema_period, self.vol_lookback + 14)
+        regime_need = (
+            max(2 * self.adx_period, self.ema_period, self.vol_lookback + 14)
+            + self.feature_shift
+        )
         return max(donchian_need, regime_need)
+
+    def donchian_channels(self, df: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
+        """Prior-window Donchian upper / lower bands aligned to each bar.
+
+        The base ``.shift(1)`` excludes the current bar's own high/low, so the
+        breakout test on bar ``i`` only ever sees bars ``< i``. ``feature_shift``
+        adds further delay for leakage validation (0 in production).
+        """
+        lag = 1 + self.feature_shift
+        high = df["high"].astype(float)
+        low = df["low"].astype(float)
+        upper = high.rolling(self.donchian_period).max().shift(lag)
+        lower = low.rolling(self.donchian_period).min().shift(lag)
+        return upper, lower
 
     def prepare(self, df: pd.DataFrame, *, regime_mask: pd.Series | None = None) -> None:
         """Precompute/cache regime mask for the full backtest run."""
@@ -103,6 +123,7 @@ class DonchianAtrStrategy(BaseStrategy):
                 ema_period=self.ema_period,
                 vol_lookback=self.vol_lookback,
                 vol_percentile_min=self.vol_percentile_min,
+                feature_shift=self.feature_shift,
             )
         self._prepared_len = len(df)
 
@@ -125,12 +146,8 @@ class DonchianAtrStrategy(BaseStrategy):
         if len(df) < self.warmup_bars():
             return Signal.HOLD
 
-        high = df["high"].astype(float)
-        low = df["low"].astype(float)
         close = df["close"].astype(float)
-
-        upper = high.rolling(self.donchian_period).max().shift(1)
-        lower = low.rolling(self.donchian_period).min().shift(1)
+        upper, lower = self.donchian_channels(df)
 
         close_now = float(close.iloc[-1])
         upper_now = float(upper.iloc[-1])
@@ -167,11 +184,8 @@ class DonchianAtrStrategy(BaseStrategy):
         if n < warmup:
             return buys, sells
 
-        high = df["high"].astype(float)
-        low = df["low"].astype(float)
         close = df["close"].astype(float)
-        upper = high.rolling(self.donchian_period).max().shift(1)
-        lower = low.rolling(self.donchian_period).min().shift(1)
+        upper, lower = self.donchian_channels(df)
 
         close_a = close.to_numpy(dtype=np.float64, copy=False)
         upper_a = upper.to_numpy(dtype=np.float64, copy=False)

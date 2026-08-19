@@ -32,6 +32,7 @@ from engine.backtest.metrics import (
     profit_factor_from_pnls,
     sortino_ratio,
 )
+from engine.feature_shift import NO_SHIFT, shift_feature, validate_feature_shift
 from engine.indicators.atr import atr as atr_indicator
 from engine.strategies.base import BaseStrategy, Signal
 
@@ -89,6 +90,7 @@ class Backtester:
         use_atr_stops: bool = True,
         exit_mode: ExitMode = "fixed_rr",
         atr_mult_trail: float = 2.0,
+        feature_shift: int = NO_SHIFT,
     ) -> None:
         if initial_balance <= 0:
             raise ValueError(f"initial_balance must be > 0, got {initial_balance}")
@@ -121,13 +123,22 @@ class Backtester:
         self.use_atr_stops = bool(use_atr_stops)
         self.exit_mode: ExitMode = exit_mode  # type: ignore[assignment]
         self.atr_mult_trail = float(atr_mult_trail)
+        self.feature_shift = validate_feature_shift(feature_shift)
 
     def _warmup(self) -> int:
-        atr_warm = self.atr_period + 1
+        atr_warm = self.atr_period + 1 + self.feature_shift
         strat_warm = 0
         if hasattr(self.strategy, "warmup_bars"):
             strat_warm = int(self.strategy.warmup_bars())  # type: ignore[attr-defined]
         return max(atr_warm, strat_warm, 2)
+
+    def atr_series(self, data: pd.DataFrame) -> pd.Series:
+        """ATR aligned to each bar, delayed by ``feature_shift`` bars.
+
+        This is the single ATR source for sizing, stop distance, and trail
+        math, so the leakage-validation shift cannot miss one of them.
+        """
+        return shift_feature(atr_indicator(data, self.atr_period), self.feature_shift)
 
     def _prepare(self, df: pd.DataFrame) -> pd.DataFrame:
         if df.empty:
@@ -149,7 +160,7 @@ class Backtester:
         if len(data) <= warmup + 1:
             return self._empty_result()
 
-        atr_vals = atr_indicator(data, self.atr_period)
+        atr_vals = self.atr_series(data)
 
         prepare = getattr(self.strategy, "prepare", None)
         if callable(prepare):

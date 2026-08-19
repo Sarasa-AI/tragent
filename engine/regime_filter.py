@@ -7,6 +7,12 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
+from engine.feature_shift import (
+    NO_SHIFT,
+    shift_bool_feature,
+    shift_feature,
+    validate_feature_shift,
+)
 from engine.indicators.adx import adx
 from engine.indicators.atr import atr
 from engine.indicators.moving_average import ema
@@ -46,14 +52,21 @@ def compute_regime_components(
     adx_period: int = 14,
     ema_period: int = 200,
     vol_lookback: int = 100,
+    *,
+    feature_shift: int = NO_SHIFT,
 ) -> RegimeComponents:
-    """Compute ADX, close>EMA, and ATR percentile rank on the full frame."""
+    """Compute ADX, close>EMA, and ATR percentile rank on the full frame.
+
+    ``feature_shift`` delays every component by that many bars — see
+    ``engine.feature_shift``. The default (0) is the production path.
+    """
     if adx_period < 1:
         raise ValueError(f"adx_period must be >= 1, got {adx_period}")
     if ema_period < 1:
         raise ValueError(f"ema_period must be >= 1, got {ema_period}")
     if vol_lookback < 1:
         raise ValueError(f"vol_lookback must be >= 1, got {vol_lookback}")
+    shift = validate_feature_shift(feature_shift)
 
     close = df["close"].astype(float)
     adx_vals = adx(df, adx_period)
@@ -62,9 +75,9 @@ def compute_regime_components(
     pct_rank = _atr_percentile_rank(atr_vals, vol_lookback)
 
     return RegimeComponents(
-        adx=adx_vals,
-        above_ema=close > ema_vals,
-        atr_pct_rank=pct_rank,
+        adx=shift_feature(adx_vals, shift),
+        above_ema=shift_bool_feature(close > ema_vals, shift),
+        atr_pct_rank=shift_feature(pct_rank, shift),
     )
 
 
@@ -89,17 +102,22 @@ def compute_regime_mask(
     ema_period: int = 200,
     vol_lookback: int = 100,
     vol_percentile_min: float = 0.5,
+    *,
+    feature_shift: int = NO_SHIFT,
 ) -> pd.Series:
     """
     Boolean mask: True only when ADX > threshold, close > EMA, and ATR vol rank is sufficient.
 
     Uses data up to and including each bar only (no lookahead). Warmup / NaN bars are False.
+    ``feature_shift`` delays every regime component by that many extra bars
+    (leakage validation only; 0 is the production path).
     """
     components = compute_regime_components(
         df,
         adx_period=adx_period,
         ema_period=ema_period,
         vol_lookback=vol_lookback,
+        feature_shift=feature_shift,
     )
     return apply_regime_thresholds(
         components,

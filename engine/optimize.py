@@ -26,6 +26,7 @@ from engine.backtest.metrics import (
     max_drawdown_pct,
     profit_factor_from_pnls,
 )
+from engine.feature_shift import NO_SHIFT, validate_feature_shift
 from engine.regime_filter import apply_regime_thresholds, compute_regime_components
 from engine.strategies.donchian_atr import PARAM_GRID as DONCHIAN_PARAM_GRID
 from engine.strategies.donchian_atr import DonchianAtrStrategy
@@ -447,8 +448,16 @@ def run_atr_backtest(
     risk_per_trade_pct: float = 1.0,
     atr_period: int = 14,
     regime_mask: pd.Series | None = None,
+    feature_shift: int = NO_SHIFT,
 ) -> AtrBacktestResult:
-    """Run ATR-risk backtest for one parameter set on ``df``."""
+    """Run ATR-risk backtest for one parameter set on ``df``.
+
+    ``feature_shift`` delays every derived input by that many bars (leakage
+    validation only — see ``engine.feature_shift``). When a ``regime_mask`` is
+    supplied it must already carry the same shift; ``_donchian_regime_mask_cache``
+    handles that for the WFO path.
+    """
+    shift = validate_feature_shift(feature_shift)
     if isinstance(params, DonchianAtrParamSet) or strategy == "donchian_atr":
         if not isinstance(params, DonchianAtrParamSet):
             raise TypeError(
@@ -465,6 +474,7 @@ def run_atr_backtest(
             use_regime_filter=use_regime_filter,
             exit_mode=str(params.exit_mode),
             atr_mult_trail=float(params.atr_mult_trail),
+            feature_shift=shift,
         )
         bt = Backtester(
             strat,
@@ -477,6 +487,7 @@ def run_atr_backtest(
             tp_atr_mult=float(params.atr_mult_sl) * float(params.rr),
             exit_mode=params.exit_mode,  # type: ignore[arg-type]
             atr_mult_trail=float(params.atr_mult_trail),
+            feature_shift=shift,
         )
         return bt.run(df, regime_mask=regime_mask)
 
@@ -498,6 +509,7 @@ def run_atr_backtest(
         atr_period=atr_period,
         sl_atr_mult=float(params.sl_atr_mult),
         tp_atr_mult=float(params.tp_atr_mult),
+        feature_shift=shift,
     )
     return bt.run(df)
 
@@ -538,9 +550,11 @@ def _donchian_param_set_from_combo(combo: Mapping[str, Any]) -> DonchianAtrParam
 def _donchian_regime_mask_cache(
     df: pd.DataFrame,
     grid: Mapping[str, Sequence[Any]],
+    *,
+    feature_shift: int = NO_SHIFT,
 ) -> dict[tuple[float, float], pd.Series]:
     """Precompute regime masks for each unique threshold pair in the grid."""
-    components = compute_regime_components(df)
+    components = compute_regime_components(df, feature_shift=feature_shift)
     adx_vals = grid.get("adx_threshold", [25.0])
     vol_vals = grid.get("vol_percentile_min", [0.5])
     cache: dict[tuple[float, float], pd.Series] = {}
@@ -665,9 +679,11 @@ def evaluate_params_on_train(
     fee_pct: float = 0.00075,
     slippage_pct: float = 0.0005,
     risk_per_trade_pct: float = 1.0,
+    feature_shift: int = NO_SHIFT,
 ) -> list[tuple[AnyParamSet, WindowMetrics]]:
     """Evaluate an explicit parameter list on an in-sample window."""
     active_grid = dict(grid) if grid is not None else _default_grid(strategy)
+    shift = validate_feature_shift(feature_shift)
     kwargs: dict[str, Any] = {
         "strategy": strategy,
         "use_regime_filter": use_regime_filter,
@@ -675,9 +691,12 @@ def evaluate_params_on_train(
         "fee_pct": fee_pct,
         "slippage_pct": slippage_pct,
         "risk_per_trade_pct": risk_per_trade_pct,
+        "feature_shift": shift,
     }
     if strategy == "donchian_atr" and use_regime_filter:
-        kwargs["regime_masks"] = _donchian_regime_mask_cache(df_train, active_grid)
+        kwargs["regime_masks"] = _donchian_regime_mask_cache(
+            df_train, active_grid, feature_shift=shift
+        )
 
     workers = _resolve_workers(n_jobs)
     n_params = len(params_list)
@@ -738,6 +757,7 @@ def evaluate_grid_on_train(
     fee_pct: float = 0.00075,
     slippage_pct: float = 0.0005,
     risk_per_trade_pct: float = 1.0,
+    feature_shift: int = NO_SHIFT,
 ) -> list[tuple[AnyParamSet, WindowMetrics]]:
     """Exhaustive in-sample evaluation over the parameter grid."""
     active_grid = dict(grid) if grid is not None else _default_grid(strategy)
@@ -753,6 +773,7 @@ def evaluate_grid_on_train(
         fee_pct=fee_pct,
         slippage_pct=slippage_pct,
         risk_per_trade_pct=risk_per_trade_pct,
+        feature_shift=feature_shift,
     )
 
 
@@ -922,6 +943,7 @@ def _bt_kwargs(
     fee_pct: float,
     slippage_pct: float,
     risk_per_trade_pct: float,
+    feature_shift: int = NO_SHIFT,
 ) -> dict[str, Any]:
     return {
         "strategy": strategy,
@@ -930,6 +952,7 @@ def _bt_kwargs(
         "fee_pct": fee_pct,
         "slippage_pct": slippage_pct,
         "risk_per_trade_pct": risk_per_trade_pct,
+        "feature_shift": feature_shift,
     }
 
 
@@ -953,6 +976,7 @@ def walk_forward_optimize(
     fee_pct: float = 0.00075,
     slippage_pct: float = 0.0005,
     risk_per_trade_pct: float = 1.0,
+    feature_shift: int = NO_SHIFT,
 ) -> list[WfoCandidate]:
     """
     Anchored multi-fold walk-forward optimize with OOS aggregation.
@@ -964,6 +988,10 @@ def walk_forward_optimize(
     4. Evaluate OOS on each fold for the top IS candidates; aggregate trades.
     5. Optionally filter by ``n_OOS >= min``, ``E[R] > 0``, ``MDD <= max``,
        and OOS ``stability_frac >= 0.6``.
+
+    ``feature_shift`` delays every derived input by that many bars, identically
+    in-sample and out-of-sample. It exists for leakage validation; production
+    runs leave it at 0.
     """
     if strategy not in SUPPORTED_WFO_STRATEGIES:
         raise ValueError(f"unsupported strategy for WFO: {strategy!r}")
@@ -971,6 +999,7 @@ def walk_forward_optimize(
         raise ValueError(f"top must be >= 1, got {top}")
     if stage_top < 1:
         raise ValueError(f"stage_top must be >= 1, got {stage_top}")
+    shift = validate_feature_shift(feature_shift)
 
     active_grid = dict(grid) if grid is not None else _default_grid(strategy)
     windows = iter_anchored_windows(len(df), n_folds=n_folds, train_frac=wf_split)
@@ -981,6 +1010,7 @@ def walk_forward_optimize(
         fee_pct=fee_pct,
         slippage_pct=slippage_pct,
         risk_per_trade_pct=risk_per_trade_pct,
+        feature_shift=shift,
     )
     eval_kwargs = {
         "strategy": strategy,
@@ -991,6 +1021,7 @@ def walk_forward_optimize(
         "fee_pct": fee_pct,
         "slippage_pct": slippage_pct,
         "risk_per_trade_pct": risk_per_trade_pct,
+        "feature_shift": shift,
     }
 
     print(
@@ -1107,7 +1138,9 @@ def walk_forward_optimize(
     for w in windows:
         df_test = df.iloc[w.test_start : w.test_end].reset_index(drop=True)
         if strategy == "donchian_atr" and use_regime_filter:
-            oos_mask_by_fold.append(_donchian_regime_mask_cache(df_test, active_grid))
+            oos_mask_by_fold.append(
+                _donchian_regime_mask_cache(df_test, active_grid, feature_shift=shift)
+            )
         else:
             oos_mask_by_fold.append(None)
 
@@ -1483,19 +1516,36 @@ def compare_architectures(
     fee_pct: float = 0.00075,
     slippage_pct: float = 0.0005,
     risk_per_trade_pct: float = 1.0,
+    feature_shift: int = NO_SHIFT,
+    architectures: Sequence[str] | None = None,
 ) -> tuple[pd.DataFrame, dict[str, list[WfoCandidate]]]:
     """
     Compare baseline vs enhanced Donchian architectures under identical WFO folds.
 
+    ``architectures`` restricts the run to a subset of ``ARCHITECTURE_LABELS``
+    keys (default: all four arms, in canonical a→d order). ``feature_shift``
+    delays every derived input — leakage validation only.
+
     Returns a summary DataFrame and the per-architecture candidate lists.
     """
     base_grid = dict(DONCHIAN_ATR_WFO_GRID)
-    scenarios: list[tuple[str, bool, list[str]]] = [
+    all_scenarios: list[tuple[str, bool, list[str]]] = [
         ("baseline_no_regime_fixed_rr", False, ["fixed_rr"]),
         ("regime_fixed_rr", True, ["fixed_rr"]),
         ("regime_chandelier", True, ["chandelier"]),
         ("regime_partial_tp", True, ["partial_tp"]),
     ]
+    if architectures is None:
+        scenarios = all_scenarios
+    else:
+        wanted = list(architectures)
+        unknown = [a for a in wanted if a not in ARCHITECTURE_LABELS]
+        if unknown:
+            raise ValueError(
+                f"unknown architecture keys: {unknown}; "
+                f"expected any of {sorted(ARCHITECTURE_LABELS)}"
+            )
+        scenarios = [s for s in all_scenarios if s[0] in set(wanted)]
 
     by_arch: dict[str, list[WfoCandidate]] = {}
     summary_rows: list[dict[str, Any]] = []
@@ -1522,6 +1572,7 @@ def compare_architectures(
             fee_pct=fee_pct,
             slippage_pct=slippage_pct,
             risk_per_trade_pct=risk_per_trade_pct,
+            feature_shift=feature_shift,
         )
         for c in cands:
             c.architecture = arch_key
