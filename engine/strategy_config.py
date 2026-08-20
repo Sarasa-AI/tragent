@@ -74,7 +74,7 @@ class ParameterDriftError(WfoContractError):
 # Timeframe handling
 # ---------------------------------------------------------------------------
 
-_TIMEFRAME_RE = re.compile(r"^(\d+)([smhdw])$")
+_TIMEFRAME_RE = re.compile(r"^(\d+)([smhdw])$", re.IGNORECASE)
 
 _UNIT_SECONDS = {
     "s": 1,
@@ -93,7 +93,7 @@ def timeframe_seconds(timeframe: str) -> int:
             f"unparseable timeframe {timeframe!r}; expected forms like "
             f"'15m', '4h', '1d'"
         )
-    count, unit = int(match.group(1)), match.group(2)
+    count, unit = int(match.group(1)), match.group(2).lower()
     if count < 1:
         raise StrategyConfigError(f"timeframe count must be >= 1, got {timeframe!r}")
     return count * _UNIT_SECONDS[unit]

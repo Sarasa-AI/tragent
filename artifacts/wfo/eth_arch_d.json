@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "strategy_id": "Architecture-D-ETH",
+  "architecture": "regime_partial_tp",
+  "arm": "d",
+  "symbol": "ETH/USDT",
+  "timeframe": "4h",
+  "params": {
+    "donchian_period": 10,
+    "atr_period": 10,
+    "atr_mult_sl": 2.0,
+    "rr": 2.0,
+    "side": "long_only",
+    "adx_threshold": 30.0,
+    "vol_percentile_min": 0.5,
+    "exit_mode": "partial_tp",
+    "atr_mult_trail": 3.0
+  },
+  "params_source": "reports/shift_validation/shift_validation_ETH_USDT_4h.json (baseline feature_shift=0 re-run; the original top-10 export pool did not retain this arm)",
+  "oos_metrics": {
+    "profit_factor": 2.6518301024222444,
+    "win_rate": 0.625,
+    "expectancy_r": 0.4144938437842868,
+    "max_drawdown_pct": 4.010811982593177,
+    "total_trades": "32",
+    "wfo_efficiency": 1.8453078609431663,
+    "stability_frac": 0.8,
+    "flag": "ROBUST",
+    "gate_pass": "True"
+  },
+  "is_metrics": {},
+  "wfo_config": {
+    "wf_split": 0.6,
+    "n_folds": 5,
+    "stage_top": 200,
+    "top": 10,
+    "days": 3000,
+    "strategy": "donchian_atr",
+    "runner": "scripts/run_wfo_arch_compare_multisymbol.py",
+    "timeframe": "4h",
+    "symbol": "ETH/USDT"
+  },
+  "leakage_flag": "LEAKAGE_SUSPECT",
+  "shift_validation": {
+    "verdict": "NO_CLEAR_LEAKAGE",
+    "rationale": "metrics held up under a one-bar feature delay (PF 2.4785 \u2192 2.5990, win rate 0.6562 \u2192 0.7188)",
+    "probe_shift": 1,
+    "baseline_profit_factor": 2.4784554037915796,
+    "shifted_profit_factor": 2.5989596502023398,
+    "report": "reports/shift_validation/shift_validation_ETH_USDT_4h.json"
+  },
+  "provenance": {
+    "generated_by": "scripts/build_wfo_metadata.py",
+    "sources": [
+      {
+        "path": "reports/wfo_comparative_summary_ETH_USDT_4h.csv",
+        "sha256": "d1b6bdee33287d19607fc50f1403aeb3cff7adcf569e1e58afbed5e64dcef54d",
+        "access": "read-only"
+      },
+      {
+        "path": "reports/wfo_arch_compare_ETH_USDT_4h.json",
+        "sha256": "ba3531d835cb30a9622bd39f41f0a8fce8318b25e2014d1e3ffa5e49ec610998",
+        "access": "read-only"
+      },
+      {
+        "path": "reports/wfo_arch_compare_multisymbol_summary.json",
+        "sha256": "aa743ff949cf4d2834ee4dc85acb5f38c13f1df296ef9b83b60ab003b896560e",
+        "access": "read-only"
+      },
+      {
+        "path": "reports/shift_validation/shift_validation_ETH_USDT_4h.json",
+        "sha256": "0971068b915a353609a232ac6aca7433b9e7fa121fc6b750c392ce6d507f3f14",
+        "access": "read-only"
+      }
+    ],
+    "note": "Derived read-only from the original WFO reports. The originals are never modified or overwritten."
+  }
+}

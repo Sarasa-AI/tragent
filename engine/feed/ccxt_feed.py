@@ -29,7 +29,7 @@ class CcxtCandleFeed:
         self,
         exchange_id: str = "binance",
         symbol: str = "BTC/USDT",
-        timeframe: str = "1m",
+        timeframe: str = "4h",
         limit: int = 100,
         exchange_config: Optional[dict[str, Any]] = None,
         now_fn: Callable[[], float] = time.time,

@@ -61,7 +61,11 @@ from engine.position_manager import (
     ReconciliationOutcome,
     RiskEngine,
 )
-from engine.strategy_config import StrategySettings, WfoArtifact
+from engine.strategy_config import (
+    StrategySettings,
+    WfoArtifact,
+    validate_against_wfo_artifact,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -130,6 +134,11 @@ class Engine:
         max_consecutive_data_failures: int = 12,
         sleep: Any = None,
     ) -> None:
+        # Keep the WFO contract enforced at the engine boundary as well as in
+        # the config loader. Direct integrations must not bypass startup safety.
+        if artifact is not None:
+            validate_against_wfo_artifact(settings, artifact)
+
         self.settings = settings
         self.artifact = artifact
         self.market_data = market_data
