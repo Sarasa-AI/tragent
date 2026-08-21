@@ -1,0 +1,25 @@
+# Shift Validation Audit - 2026-08-20 20:20:59
+Loading data: ETH/USDT 4h from data/parquet
+Window: 17956 bars [2018-05-18 20:00:00+00:00 .. 2026-07-29 20:00:00+00:00]
+Config: wf_split=0.6 n_folds=1 stage_top=5 top=3
+Architectures: ['regime_chandelier']
+Probe shift: 1
+Null test: disabled
+
+============================================================
+AUDITING ARCHITECTURE: regime_chandelier (c) Donchian ATR + Regime + Chandelier)
+============================================================
+  Running paired WFO for regime_chandelier...
+
+######## c) Donchian ATR + Regime + Chandelier — feature_shift=0 ########
+
+######## c) Donchian ATR + Regime + Chandelier — feature_shift=1 ########
+  Checking rolling windows for off-by-one errors...
+  Checking train/test splits for regime_partial_tp...
+  Checking feature timing (feature_shift=1) for regime_partial_tp...
+  Analyzing WFO efficiency > 1 heuristic...
+
+  FINAL VERDICT for d (d) Donchian ATR + Regime + Partial TP): LEAKAGE_SUSPECT
+    No violations found
+
+Total audit runtime: 6168.8s

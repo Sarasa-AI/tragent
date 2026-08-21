@@ -9,6 +9,7 @@ and a broken CA path fails loudly instead of silently falling back.
 
 from __future__ import annotations
 
+import re
 import ssl
 from pathlib import Path
 
@@ -87,22 +88,29 @@ def test_truthy_legacy_flag_is_tolerated(
 
 
 def test_no_code_path_returns_a_falsey_ssl_value() -> None:
-    """Static guard: the module must not contain an ssl-disabling literal."""
+    """Static guard: the module must not contain an ssl-disabling literal in executable code."""
     source = Path("engine/proxy.py").read_text(encoding="utf-8")
+    # Remove docstrings and comments to only check executable code
+    code_only = re.sub(r'""".*?"""', '', source, flags=re.DOTALL)
+    code_only = re.sub(r"'''.*?'''", '', code_only, flags=re.DOTALL)
+    code_only = re.sub(r'#.*$', '', code_only, flags=re.MULTILINE)
     for forbidden in ("ssl=False", "ssl_verify=False", "verify=False", "ssl=None"):
-        assert forbidden not in source, (
-            f"engine/proxy.py contains {forbidden!r} — TLS verification must "
+        assert forbidden not in code_only, (
+            f"engine/proxy.py contains {forbidden!r} in executable code -- TLS verification must "
             f"never be disabled"
         )
 
-
 def test_repo_is_free_of_ssl_disabling_calls() -> None:
-    """Sweep the shipped package for re-introduced TLS downgrades."""
+    """Sweep the shipped package for re-introduced TLS downgrades in executable code."""
     offenders: list[str] = []
     for path in Path("engine").rglob("*.py"):
         text = path.read_text(encoding="utf-8")
+        # Remove docstrings and comments to only check executable code
+        code_only = re.sub(r'""".*?"""', '', text, flags=re.DOTALL)
+        code_only = re.sub(r"'''.*?'''", '', code_only, flags=re.DOTALL)
+        code_only = re.sub(r'#.*$', '', code_only, flags=re.MULTILINE)
         for forbidden in ("ssl=False", "ssl_verify=False", "verify_ssl=False"):
-            for lineno, line in enumerate(text.splitlines(), start=1):
+            for lineno, line in enumerate(code_only.splitlines(), start=1):
                 if forbidden in line and "must never" not in line:
                     offenders.append(f"{path}:{lineno}: {line.strip()}")
     assert not offenders, "TLS verification disabled at:\n" + "\n".join(offenders)

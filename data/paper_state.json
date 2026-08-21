@@ -11,8 +11,8 @@
   "entry_reason": null,
   "pending": null,
   "position": null,
-  "symbol": "BTC/USDT",
-  "timeframe": "1m",
+  "symbol": "ETH/USDT",
+  "timeframe": "4h",
   "trades": [],
-  "updated_at": "2026-07-23T17:28:09.047940+00:00"
+  "updated_at": "2026-08-20T23:06:51.590638+00:00"
 }

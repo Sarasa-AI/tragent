@@ -194,13 +194,72 @@ class TestCliPaper:
         monkeypatch.setattr("engine.cli.run_paper_trading", fake_run)
 
         state = tmp_path / "state.json"
+        # Create a valid strategy config for testing
+        import yaml
+        config = {
+            "strategy_id": "Architecture-D-ETH",
+            "architecture": "regime_partial_tp",
+            "arm": "d",
+            "symbol": "BTC/USDT",
+            "timeframe": "4h",
+            "wfo_artifact": "artifacts/wfo/eth_arch_d.json",
+            "indicators": {
+                "donchian_period": 10,
+                "atr_period": 10,
+                "adx_period": 14,
+                "ema_period": 200,
+                "vol_lookback": 100,
+            },
+            "entry": {
+                "adx_threshold": 30.0,
+                "vol_percentile_min": 0.5,
+                "side": "long_only",
+            },
+            "exits": {
+                "exit_mode": "partial_tp",
+                "atr_mult_sl": 2.0,
+                "rr": 2.0,
+                "atr_mult_trail": 3.0,
+                "partial_tp_fraction": 0.5,
+            },
+            "risk": {"risk_pct": 0.01, "allocation_pct": 0.6},
+            "execution": {"poll_interval_s": 30.0},
+        }
+        configs_dir = tmp_path / "configs"
+        artifacts_dir = tmp_path / "artifacts" / "wfo"
+        configs_dir.mkdir(parents=True)
+        artifacts_dir.mkdir(parents=True)
+        config_path = configs_dir / "test.yaml"
+        config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+        
+        artifact = {
+            "schema_version": 1,
+            "strategy_id": "Architecture-D-ETH",
+            "architecture": "regime_partial_tp",
+            "arm": "d",
+            "symbol": "BTC/USDT",
+            "timeframe": "4h",
+            "params": {
+                "donchian_period": 10,
+                "atr_period": 10,
+                "atr_mult_sl": 2.0,
+                "rr": 2.0,
+                "side": "long_only",
+                "adx_threshold": 30.0,
+                "vol_percentile_min": 0.5,
+                "exit_mode": "partial_tp",
+                "atr_mult_trail": 3.0,
+            },
+            "oos_metrics": {"profit_factor": 2.32, "win_rate": 0.486},
+        }
+        artifact_path = artifacts_dir / "eth_arch_d.json"
+        artifact_path.write_text(json.dumps(artifact), encoding="utf-8")
+        
         code = main(
             [
                 "paper",
-                "--symbol",
-                "BTC/USDT",
-                "--timeframe",
-                "4h",
+                "--config",
+                str(config_path),
                 "--state-file",
                 str(state),
                 "--parquet-dir",
@@ -323,14 +382,73 @@ class TestCliPaper:
         monkeypatch.delenv("HTTP_PROXY", raising=False)
 
         state = tmp_path / "live_state.json"
+        # Create a valid strategy config for testing
+        import yaml
+        config = {
+            "strategy_id": "Architecture-C-ETH",
+            "architecture": "regime_chandelier",
+            "arm": "c",
+            "symbol": "ETH/USDT",
+            "timeframe": "1h",  # Test with 1h
+            "wfo_artifact": "artifacts/wfo/eth_arch_c.json",
+            "indicators": {
+                "donchian_period": 30,
+                "atr_period": 10,
+                "adx_period": 14,
+                "ema_period": 200,
+                "vol_lookback": 100,
+            },
+            "entry": {
+                "adx_threshold": 25.0,
+                "vol_percentile_min": 0.3,
+                "side": "long_only",
+            },
+            "exits": {
+                "exit_mode": "chandelier",
+                "atr_mult_sl": 1.5,
+                "rr": 1.5,
+                "atr_mult_trail": 3.0,
+                "partial_tp_fraction": 0.5,
+            },
+            "risk": {"risk_pct": 0.01, "allocation_pct": 0.4},
+            "execution": {"poll_interval_s": 30.0},
+        }
+        configs_dir = tmp_path / "configs"
+        artifacts_dir = tmp_path / "artifacts" / "wfo"
+        configs_dir.mkdir(parents=True)
+        artifacts_dir.mkdir(parents=True)
+        config_path = configs_dir / "test.yaml"
+        config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+        
+        artifact = {
+            "schema_version": 1,
+            "strategy_id": "Architecture-C-ETH",
+            "architecture": "regime_chandelier",
+            "arm": "c",
+            "symbol": "ETH/USDT",
+            "timeframe": "1h",
+            "params": {
+                "donchian_period": 30,
+                "atr_period": 10,
+                "atr_mult_sl": 1.5,
+                "rr": 1.5,
+                "side": "long_only",
+                "adx_threshold": 25.0,
+                "vol_percentile_min": 0.3,
+                "exit_mode": "chandelier",
+                "atr_mult_trail": 3.0,
+            },
+            "oos_metrics": {"profit_factor": 2.32, "win_rate": 0.486},
+        }
+        artifact_path = artifacts_dir / "eth_arch_c.json"
+        artifact_path.write_text(json.dumps(artifact), encoding="utf-8")
+        
         code = main(
             [
                 "paper",
                 "--live-feed",
-                "--symbol",
-                "ETH/USDT",
-                "--timeframe",
-                "1h",
+                "--config",
+                str(config_path),
                 "--state-file",
                 str(state),
                 "--parquet-dir",
@@ -389,13 +507,72 @@ class TestCliPaper:
         monkeypatch.delenv("HTTP_PROXY", raising=False)
 
         state = tmp_path / "proxy_state.json"
+        # Create a valid strategy config for testing
+        import yaml
+        config = {
+            "strategy_id": "Architecture-C-ETH",
+            "architecture": "regime_chandelier",
+            "arm": "c",
+            "symbol": "BTC/USDT",
+            "timeframe": "1h",
+            "wfo_artifact": "artifacts/wfo/eth_arch_c.json",
+            "indicators": {
+                "donchian_period": 30,
+                "atr_period": 10,
+                "adx_period": 14,
+                "ema_period": 200,
+                "vol_lookback": 100,
+            },
+            "entry": {
+                "adx_threshold": 25.0,
+                "vol_percentile_min": 0.3,
+                "side": "long_only",
+            },
+            "exits": {
+                "exit_mode": "chandelier",
+                "atr_mult_sl": 1.5,
+                "rr": 1.5,
+                "atr_mult_trail": 3.0,
+                "partial_tp_fraction": 0.5,
+            },
+            "risk": {"risk_pct": 0.01, "allocation_pct": 0.4},
+            "execution": {"poll_interval_s": 30.0},
+        }
+        configs_dir = tmp_path / "configs"
+        artifacts_dir = tmp_path / "artifacts" / "wfo"
+        configs_dir.mkdir(parents=True)
+        artifacts_dir.mkdir(parents=True)
+        config_path = configs_dir / "test.yaml"
+        config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+        
+        artifact = {
+            "schema_version": 1,
+            "strategy_id": "Architecture-C-ETH",
+            "architecture": "regime_chandelier",
+            "arm": "c",
+            "symbol": "BTC/USDT",
+            "timeframe": "1h",
+            "params": {
+                "donchian_period": 30,
+                "atr_period": 10,
+                "atr_mult_sl": 1.5,
+                "rr": 1.5,
+                "side": "long_only",
+                "adx_threshold": 25.0,
+                "vol_percentile_min": 0.3,
+                "exit_mode": "chandelier",
+                "atr_mult_trail": 3.0,
+            },
+            "oos_metrics": {"profit_factor": 2.32, "win_rate": 0.486},
+        }
+        artifact_path = artifacts_dir / "eth_arch_c.json"
+        artifact_path.write_text(json.dumps(artifact), encoding="utf-8")
+        
         common = [
             "paper",
             "--live-feed",
-            "--symbol",
-            "BTC/USDT",
-            "--timeframe",
-            "1h",
+            "--config",
+            str(config_path),
             "--state-file",
             str(state),
             "--parquet-dir",

@@ -23,6 +23,10 @@ from engine.runner.broker import PaperBroker
 from engine.runner.feed import CcxtCandleFeed, normalize_bar, open_time_to_close_time
 from engine.runner.notifier import TelegramNotifier
 from engine.runner.runner import run_paper_trading
+from engine.strategy_config import (
+    StrategyConfigError,
+    load_validated_strategy,
+)
 
 
 class _LivePollNextBarFeed:
@@ -591,7 +595,20 @@ def _cmd_wfo_optimize(args: argparse.Namespace) -> int:
 
 
 def cmd_paper(args: argparse.Namespace) -> int:
-    history = ParquetStore(args.parquet_dir).load(args.symbol, args.timeframe)
+    # Load and validate strategy config against WFO artifact
+    # This ensures timeframe/symbol match the validated WFO parameters
+    config_path = getattr(args, "config", None) or "configs/eth_arch_d.yaml"
+    try:
+        settings, artifact = load_validated_strategy(config_path)
+    except StrategyConfigError as exc:
+        print(f"STARTUP VALIDATION FAILED — refusing to start the engine")
+        print(f"{exc}")
+        return 2
+
+    symbol = settings.symbol
+    timeframe = settings.timeframe
+
+    history = ParquetStore(args.parquet_dir).load(symbol, timeframe)
     notifier = _resolve_telegram_notifier(args)
     broker = PaperBroker(BacktestConfig(), args.state_file, notifier=notifier)
     risk_manager = None
@@ -603,14 +620,15 @@ def cmd_paper(args: argparse.Namespace) -> int:
         )
     risk_label = "on" if risk_manager is not None else "off"
     print(
-        f"starting paper trading {args.symbol} {args.timeframe} "
-        f"(state={args.state_file}, history_bars={len(history)}"
+        f"starting paper trading {symbol} {timeframe} "
+        f"(strategy={settings.strategy_id}, architecture={settings.architecture}, "
+        f"state={args.state_file}, history_bars={len(history)}"
         f"{', risk=on' if risk_manager is not None else ''})"
     )
     if notifier is not None:
         notifier.notify_message(
             "🚀 Retinopasy Live Paper Trading Started | "
-            f"Symbol: {args.symbol} | Timeframe: {args.timeframe} | Risk: {risk_label}"
+            f"Strategy: {settings.strategy_id} | Symbol: {symbol} | Timeframe: {timeframe} | Risk: {risk_label}"
         )
 
     try:
@@ -624,21 +642,21 @@ def cmd_paper(args: argparse.Namespace) -> int:
             )
             live = LiveCcxtCandleFeed(
                 exchange_id=args.exchange,
-                symbol=args.symbol,
-                timeframe=args.timeframe,
+                symbol=symbol,
+                timeframe=timeframe,
                 proxy=proxy,
                 fallback_exchange_id=args.fallback_exchange,
             )
             feed = _LivePollNextBarFeed(
                 live,
-                symbol=args.symbol,
-                timeframe=args.timeframe,
+                symbol=symbol,
+                timeframe=timeframe,
                 poll_interval_sec=args.poll_interval,
             )
             try:
                 run_paper_trading(
-                    args.symbol,
-                    args.timeframe,
+                    symbol,
+                    timeframe,
                     StrategyConfig(),
                     BacktestConfig(),
                     feed=feed,
@@ -653,15 +671,15 @@ def cmd_paper(args: argparse.Namespace) -> int:
                 print("paper trading interrupted (KeyboardInterrupt)")
         else:
             feed = CcxtCandleFeed(
-                args.symbol,
-                args.timeframe,
+                symbol,
+                timeframe,
                 exchange_id=args.exchange,
                 poll_interval_sec=args.poll_interval,
             )
             try:
                 run_paper_trading(
-                    args.symbol,
-                    args.timeframe,
+                    symbol,
+                    timeframe,
                     StrategyConfig(),
                     BacktestConfig(),
                     feed=feed,
@@ -920,7 +938,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_opt.set_defaults(func=cmd_optimize)
 
     p_paper = sub.add_parser("paper", help="Run paper trading loop")
-    add_common(p_paper)
+    p_paper.add_argument(
+        "--config",
+        default="configs/eth_arch_d.yaml",
+        help="Strategy config YAML (validated against its WFO artifact)",
+    )
+    p_paper.add_argument("--parquet-dir", default="data/parquet")
+    # Note: --symbol and --timeframe from add_common are now ignored;
+    # they are sourced from the validated strategy config.
     p_paper.add_argument("--state-file", default="data/paper_state.json")
     p_paper.add_argument(
         "--live-feed",
