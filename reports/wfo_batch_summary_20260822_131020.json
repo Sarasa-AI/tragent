@@ -1,0 +1,49 @@
+{
+  "timestamp": "20260822_131020",
+  "symbols": [
+    "BTC/USDT",
+    "BNB/USDT"
+  ],
+  "timeframe": "4h",
+  "target_architectures": [
+    "regime_chandelier",
+    "regime_partial_tp"
+  ],
+  "results": [
+    {
+      "symbol": "BTC/USDT",
+      "architecture": "",
+      "arm": "",
+      "gate_pass": false,
+      "n_oos_trades": 0,
+      "win_rate": 0.0,
+      "expectancy_r": 0.0,
+      "max_drawdown_pct": 0.0,
+      "profit_factor": 0.0,
+      "wfo_efficiency": 0.0,
+      "stability_frac": 0.0,
+      "leakage_flag": null,
+      "gate_failure_reasons": [
+        "DATA_QUALITY_FAIL"
+      ],
+      "shift_verdict": null,
+      "shift_rationale": null,
+      "fixed_probe_verdict": null,
+      "fixed_probe_rationale": null,
+      "reopt_verdict": null,
+      "reopt_rationale": null,
+      "data_quality": "FAIL",
+      "data_quality_details": "gaps=21 (max 32.0h); volume_anomalies=10"
+    }
+  ],
+  "skipped": [
+    {
+      "symbol": "BTC/USDT",
+      "reason": "data_quality"
+    },
+    {
+      "symbol": "BNB/USDT",
+      "reason": "fetch_failed"
+    }
+  ]
+}

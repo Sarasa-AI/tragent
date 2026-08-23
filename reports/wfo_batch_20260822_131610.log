@@ -1,0 +1,24 @@
+# Batch WFO run 20260822_131610
+Starting batch WFO for symbols: ['BTC/USDT', 'BNB/USDT']
+Timeframe: 4h, Days: 3000
+Target architectures: ['regime_chandelier', 'regime_partial_tp']
+Parquet dir: data/parquet
+Report dir: reports
+N jobs: 4
+Warming Numba compilers...
+Numba warmup complete
+
+============================================================
+PROCESSING BTC/USDT (4h)
+============================================================
+BTC/USDT: reusing flat cache data/parquet/BTCUSDT_4h.parquet (19590 bars)
+BTC/USDT: data quality OK - gaps=21 (max 32.0h); volume_anomalies=10
+
+--- Running WFO for BTC/USDT (4h) ---
+  saved reports/wfo_comparative_summary_BTC_USDT_4h.csv
+
+--- Running Shift Validation for BTC/USDT (4h) ---
+  [shift] 
+######## c) Donchian ATR + Regime + Chandelier — feature_shift=0 ########
+  [shift] 
+######## c) Donchian ATR + Regime + Chandelier — feature_shift=1 ########

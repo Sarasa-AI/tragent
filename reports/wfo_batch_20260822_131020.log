@@ -1,0 +1,29 @@
+# Batch WFO run 20260822_131020
+Starting batch WFO for symbols: ['BTC/USDT', 'BNB/USDT']
+Timeframe: 4h, Days: 3000
+Target architectures: ['regime_chandelier', 'regime_partial_tp']
+Parquet dir: data/parquet
+Report dir: reports
+N jobs: 4
+Warming Numba compilers...
+Numba warmup complete
+
+============================================================
+PROCESSING BTC/USDT (4h)
+============================================================
+BTC/USDT: reusing partitioned cache data/parquet/symbol=BTC_USDT/timeframe=4h/data.parquet (19590 bars)
+  wrote flat cache data/parquet/BTCUSDT_4h.parquet
+BTC/USDT: DATA QUALITY FAIL - gaps=21 (max 32.0h); volume_anomalies=10
+BTC/USDT: SKIPPED - data quality failed: gaps=21 (max 32.0h); volume_anomalies=10
+
+============================================================
+PROCESSING BNB/USDT (4h)
+============================================================
+
+=== Fetching BNB/USDT 4h (3000d) ===
+BNB/USDT: Binance Vision fetch failed: 'Symbol not found in config: BNB/USDT'
+BNB/USDT: CCXT fetch failed: binance GET https://api.binance.com/api/v3/exchangeInfo
+BNB/USDT: SKIPPED - failed to fetch sufficient data
+
+Saved CSV: reports/wfo_batch_summary_20260822_131020.csv
+Saved JSON: reports/wfo_batch_summary_20260822_131020.json

@@ -1,0 +1,15 @@
+# Batch WFO run 20260822_130326
+Starting batch WFO for symbols: ['BTC/USDT', 'BNB/USDT']
+Timeframe: 4h, Days: 3000
+Target architectures: ['regime_chandelier', 'regime_partial_tp']
+Parquet dir: data/parquet
+Report dir: reports
+N jobs: 4
+Warming Numba compilers...
+Numba warmup complete
+
+============================================================
+PROCESSING BTC/USDT (4h)
+============================================================
+
+=== Fetching BTC/USDT 4h (3000d) ===

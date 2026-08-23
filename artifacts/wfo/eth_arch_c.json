@@ -5,6 +5,8 @@
   "arm": "c",
   "symbol": "ETH/USDT",
   "timeframe": "4h",
+  "deployment_status": "QUARANTINED",
+  "deployment_status_reason": "LEAKAGE_SUSPECT on WFO-efficiency heuristic and decisive fixed-parameter feature_shift=1 probe; no causal coding defect found. See reports/eth_arch_c_leakage_investigation.md.",
   "params": {
     "donchian_period": 30,
     "atr_period": 10,
@@ -42,12 +44,12 @@
   },
   "leakage_flag": "LEAKAGE_SUSPECT",
   "shift_validation": {
-    "verdict": "NO_CLEAR_LEAKAGE",
-    "rationale": "metrics held up under a one-bar feature delay (PF 2.8096 \u2192 2.6508, win rate 0.5667 \u2192 0.5484)",
+    "verdict": "LEAKAGE_SUSPECT",
+    "rationale": "decisive fixed-parameter probe showed a 21.1% profit-factor drop (2.7131 -> 2.1393); re-optimization did not clear the fixed-parameter signal",
     "probe_shift": 1,
-    "baseline_profit_factor": 2.8095744522655983,
-    "shifted_profit_factor": 2.650818373114887,
-    "report": "reports/shift_validation/shift_validation_ETH_USDT_4h.json"
+    "baseline_profit_factor": 2.7130776106746155,
+    "shifted_profit_factor": 2.1393,
+    "report": "reports/wfo_batch_summary_20260822_161902.json"
   },
   "provenance": {
     "generated_by": "scripts/build_wfo_metadata.py",

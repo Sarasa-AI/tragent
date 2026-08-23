@@ -9,7 +9,6 @@ parameter mismatch aborts the process instead of reaching an order path.
 
     python3 scripts/run_portfolio.py \
         --config configs/eth_arch_d.yaml \
-        --config configs/eth_arch_c.yaml \
         --equity 10000 \
         --max-total-exposure 0.6
 
@@ -57,7 +56,10 @@ logging.basicConfig(
 )
 logger = logging.getLogger("scripts.run_portfolio")
 
-DEFAULT_CONFIGS = ("configs/eth_arch_d.yaml", "configs/eth_arch_c.yaml")
+# ETH Architecture C is deliberately absent: its artifact is QUARANTINED after
+# the fixed-parameter shift probe.  Explicitly naming its config also fails in
+# load_validated_strategy before any engine is constructed.
+DEFAULT_CONFIGS = ("configs/eth_arch_d.yaml",)
 
 
 def print_contract_table(validated: list) -> None:

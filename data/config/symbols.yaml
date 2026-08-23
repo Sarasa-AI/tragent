@@ -18,6 +18,12 @@ symbols:
     binance_symbol: SOLUSDT
     min_timeframe: 4h
 
+  - symbol: BNB/USDT
+    market_type: crypto
+    source: binance_vision
+    binance_symbol: BNBUSDT
+    min_timeframe: 4h
+
   - symbol: EURUSD
     market_type: forex
     source: dukascopy

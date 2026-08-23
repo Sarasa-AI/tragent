@@ -70,6 +70,10 @@ class ParameterDriftError(WfoContractError):
     """A WFO-critical parameter differs from the validated value."""
 
 
+class QuarantinedStrategyError(WfoContractError):
+    """The WFO artifact explicitly excludes a strategy from deployment."""
+
+
 # ---------------------------------------------------------------------------
 # Timeframe handling
 # ---------------------------------------------------------------------------
@@ -414,6 +418,7 @@ class WfoArtifact:
     leakage_flag: str | None = None
     shift_validation: dict[str, Any] = field(default_factory=dict)
     provenance: dict[str, Any] = field(default_factory=dict)
+    deployment_status: str = "VALIDATED"
     source_path: str = ""
 
     @property
@@ -456,6 +461,7 @@ def load_wfo_artifact(path: str | Path) -> WfoArtifact:
         leakage_flag=payload.get("leakage_flag"),
         shift_validation=dict(payload.get("shift_validation", {}) or {}),
         provenance=dict(payload.get("provenance", {}) or {}),
+        deployment_status=str(payload.get("deployment_status", "VALIDATED")),
         source_path=str(art_path),
     )
 
@@ -523,6 +529,14 @@ def validate_against_wfo_artifact(
             f"parameters are meaningless on {configured_tf!r} bars. "
             f"Refusing to start. Fix the config or re-run WFO on "
             f"{configured_tf!r} and publish a new artifact."
+        )
+
+    if artifact.deployment_status.upper() != "VALIDATED":
+        raise QuarantinedStrategyError(
+            f"STRATEGY QUARANTINED for {settings.strategy_id!r}: WFO artifact "
+            f"status={artifact.deployment_status!r} ({artifact.source_path}). "
+            f"Refusing to start or deploy this strategy until a fresh, clean "
+            f"validation artifact is published. Validation gates are unchanged."
         )
 
     configured_symbol = str(settings.symbol).strip()
@@ -631,6 +645,7 @@ __all__ = [
     "ExitSettings",
     "IndicatorSettings",
     "ParameterDriftError",
+    "QuarantinedStrategyError",
     "StrategyConfigError",
     "StrategyRiskSettings",
     "StrategySettings",

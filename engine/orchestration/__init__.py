@@ -3,7 +3,7 @@
     from engine.orchestration import StrategyOrchestrator, PortfolioRiskConfig
 
     orchestrator = StrategyOrchestrator.from_configs(
-        ["configs/eth_arch_d.yaml", "configs/eth_arch_c.yaml"],
+        ["configs/eth_arch_d.yaml"],
         market_data=CcxtMarketData(exchange),
         total_equity=10_000.0,
         risk_config=PortfolioRiskConfig(max_total_exposure_pct=0.5),

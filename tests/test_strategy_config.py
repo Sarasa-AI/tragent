@@ -19,6 +19,7 @@ from engine.strategy_config import (
     ArchitectureMismatchError,
     ExecutionSettings,
     ParameterDriftError,
+    QuarantinedStrategyError,
     StrategyConfigError,
     StrategyRiskSettings,
     SymbolMismatchError,
@@ -193,6 +194,14 @@ def test_matching_timeframe_passes(tmp_path: Path) -> None:
     assert settings.timeframe == "4h"
     assert artifact.timeframe == "4h"
     assert settings.timeframe == artifact.timeframe
+
+
+def test_quarantined_artifact_cannot_be_loaded_for_runtime(tmp_path: Path) -> None:
+    cfg_path = write_pair(
+        tmp_path, artifact=artifact_payload(deployment_status="QUARANTINED")
+    )
+    with pytest.raises(QuarantinedStrategyError, match="STRATEGY QUARANTINED"):
+        load_validated_strategy(cfg_path, root=tmp_path)
 
 
 def test_mismatch_is_an_exception_not_a_warning(recwarn: Any) -> None:

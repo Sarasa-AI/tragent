@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import re
 import ssl
+import subprocess
+import sys
 from pathlib import Path
 
 import aiohttp
@@ -114,6 +116,16 @@ def test_repo_is_free_of_ssl_disabling_calls() -> None:
                 if forbidden in line and "must never" not in line:
                     offenders.append(f"{path}:{lineno}: {line.strip()}")
     assert not offenders, "TLS verification disabled at:\n" + "\n".join(offenders)
+
+
+def test_static_tls_check_script_passes() -> None:
+    result = subprocess.run(
+        [sys.executable, "scripts/check_tls_verification.py"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
 
 
 # ---------------------------------------------------------------------------

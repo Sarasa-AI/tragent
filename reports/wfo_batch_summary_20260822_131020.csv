@@ -1,0 +1,2 @@
+symbol,architecture,arm,gate_pass,n_oos_trades,win_rate,expectancy_r,max_drawdown_pct,profit_factor,wfo_efficiency,stability_frac,leakage_flag,gate_failure_reasons,shift_verdict,shift_rationale,fixed_probe_verdict,fixed_probe_rationale,reopt_verdict,reopt_rationale,data_quality,data_quality_details
+BTC/USDT,,,False,0,0.0,0.0,0.0,0.0,0.0,0.0,,['DATA_QUALITY_FAIL'],,,,,,,FAIL,gaps=21 (max 32.0h); volume_anomalies=10
