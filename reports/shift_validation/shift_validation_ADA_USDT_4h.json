@@ -1,0 +1,180 @@
+{
+  "regime_chandelier": {
+    "verdict": "NO_CLEAR_LEAKAGE",
+    "rationale": "fixed-parameter probe (decisive) \u2014 metrics held up under a one-bar feature delay (PF 1.3448 \u2192 1.4018, win rate 0.3529 \u2192 0.3922) (re-optimized probe: NO_CLEAR_LEAKAGE \u2014 metrics held up under a one-bar feature delay (PF 1.3448 \u2192 1.4018, win rate 0.3529 \u2192 0.3922))",
+    "fixed_probe": {
+      "verdict": "NO_CLEAR_LEAKAGE",
+      "rationale": "metrics held up under a one-bar feature delay (PF 1.3448 \u2192 1.4018, win rate 0.3529 \u2192 0.3922)"
+    },
+    "reoptimized_verdict": "NO_CLEAR_LEAKAGE",
+    "reoptimized_rationale": "metrics held up under a one-bar feature delay (PF 1.3448 \u2192 1.4018, win rate 0.3529 \u2192 0.3922)",
+    "deltas": [
+      {
+        "metric": "profit_factor",
+        "original": 1.3447899117311102,
+        "shifted": 1.4017686038507078,
+        "absolute": 0.05697869211959761,
+        "percent": 4.236995803028485
+      },
+      {
+        "metric": "win_rate",
+        "original": 0.35294117647058826,
+        "shifted": 0.39215686274509803,
+        "absolute": 0.039215686274509776,
+        "percent": 11.111111111111102
+      },
+      {
+        "metric": "total_return_pct",
+        "original": 10.661690816540158,
+        "shifted": 12.700581046829207,
+        "absolute": 2.0388902302890486,
+        "percent": 19.123516760831112
+      },
+      {
+        "metric": "max_drawdown_pct",
+        "original": 11.696855079732515,
+        "shifted": 11.410078153993364,
+        "absolute": -0.2867769257391508,
+        "percent": -2.4517438557998177
+      },
+      {
+        "metric": "n_trades",
+        "original": 51.0,
+        "shifted": 51.0,
+        "absolute": 0.0,
+        "percent": 0.0
+      },
+      {
+        "metric": "sharpe_ratio",
+        "original": 0.4522586738288709,
+        "shifted": 0.5230097638466192,
+        "absolute": 0.07075109001774832,
+        "percent": 15.643943192678192
+      },
+      {
+        "metric": "expectancy_r",
+        "original": 0.2202902083568198,
+        "shifted": 0.25956377011747195,
+        "absolute": 0.03927356176065214,
+        "percent": 17.828101418397107
+      },
+      {
+        "metric": "wfo_efficiency",
+        "original": 2.914513708347816,
+        "shifted": 4.313563602770104,
+        "absolute": 1.3990498944222884,
+        "percent": 48.002858604339316
+      },
+      {
+        "metric": "stability_frac",
+        "original": 0.6,
+        "shifted": 0.6,
+        "absolute": 0.0,
+        "percent": 0.0
+      },
+      {
+        "metric": "is_profit_factor",
+        "original": 1.1056410145819737,
+        "shifted": 1.0698841178598955,
+        "absolute": -0.03575689672207827,
+        "percent": -3.23404217557879
+      },
+      {
+        "metric": "is_expectancy_r",
+        "original": 0.07558386420549666,
+        "shifted": 0.06017385948610659,
+        "absolute": -0.015410004719390073,
+        "percent": -20.387955658754763
+      }
+    ]
+  },
+  "regime_partial_tp": {
+    "verdict": "NO_CLEAR_LEAKAGE",
+    "rationale": "fixed-parameter probe (decisive) \u2014 metrics held up under a one-bar feature delay (PF 1.2855 \u2192 1.2792, win rate 0.5962 \u2192 0.5965) (re-optimized probe: NO_CLEAR_LEAKAGE \u2014 metrics held up under a one-bar feature delay (PF 1.2855 \u2192 1.3965, win rate 0.5962 \u2192 0.6042))",
+    "fixed_probe": {
+      "verdict": "NO_CLEAR_LEAKAGE",
+      "rationale": "metrics held up under a one-bar feature delay (PF 1.2855 \u2192 1.2792, win rate 0.5962 \u2192 0.5965)"
+    },
+    "reoptimized_verdict": "NO_CLEAR_LEAKAGE",
+    "reoptimized_rationale": "metrics held up under a one-bar feature delay (PF 1.2855 \u2192 1.3965, win rate 0.5962 \u2192 0.6042)",
+    "deltas": [
+      {
+        "metric": "profit_factor",
+        "original": 1.2854958781217127,
+        "shifted": 1.3965132743401136,
+        "absolute": 0.1110173962184009,
+        "percent": 8.636153418135628
+      },
+      {
+        "metric": "win_rate",
+        "original": 0.5961538461538461,
+        "shifted": 0.6041666666666666,
+        "absolute": 0.008012820512820484,
+        "percent": 1.3440860215053716
+      },
+      {
+        "metric": "total_return_pct",
+        "original": 6.0627304391029035,
+        "shifted": 7.780771471439962,
+        "absolute": 1.7180410323370587,
+        "percent": 28.33774401804471
+      },
+      {
+        "metric": "max_drawdown_pct",
+        "original": 6.580477773174776,
+        "shifted": 6.54402901940887,
+        "absolute": -0.03644875376590573,
+        "percent": -0.5538922099925412
+      },
+      {
+        "metric": "n_trades",
+        "original": 52.0,
+        "shifted": 48.0,
+        "absolute": -4.0,
+        "percent": -7.6923076923076925
+      },
+      {
+        "metric": "sharpe_ratio",
+        "original": 0.505779435810716,
+        "shifted": 0.5874954543648265,
+        "absolute": 0.08171601855411048,
+        "percent": 16.15645334079815
+      },
+      {
+        "metric": "expectancy_r",
+        "original": 0.117694066779795,
+        "shifted": 0.1619250762294304,
+        "absolute": 0.044231009449635386,
+        "percent": 37.581341744602454
+      },
+      {
+        "metric": "wfo_efficiency",
+        "original": 0.9280602002108984,
+        "shifted": 1.3746398383931255,
+        "absolute": 0.4465796381822271,
+        "percent": 48.119684270561706
+      },
+      {
+        "metric": "stability_frac",
+        "original": 0.6,
+        "shifted": 0.8,
+        "absolute": 0.20000000000000007,
+        "percent": 33.33333333333335
+      },
+      {
+        "metric": "is_profit_factor",
+        "original": 1.3053251643104316,
+        "shifted": 1.278138501129588,
+        "absolute": -0.027186663180843507,
+        "percent": -2.082750254432235
+      },
+      {
+        "metric": "is_expectancy_r",
+        "original": 0.12681727624247807,
+        "shifted": 0.11779454640184985,
+        "absolute": -0.009022729840628227,
+        "percent": -7.114748169939025
+      }
+    ]
+  }
+}

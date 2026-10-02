@@ -1,0 +1,60 @@
+{
+  "timestamp": "20260823_032749",
+  "symbols": [
+    "ETH/USDT"
+  ],
+  "timeframe": "4h",
+  "target_architectures": [
+    "regime_chandelier",
+    "regime_partial_tp"
+  ],
+  "results": [
+    {
+      "symbol": "ETH/USDT",
+      "architecture": "c) Donchian ATR + Regime + Chandelier",
+      "arm": "c",
+      "gate_pass": "PASS",
+      "n_oos_trades": 30,
+      "win_rate": 0.5666666666666667,
+      "expectancy_r": 0.7334009631893704,
+      "max_drawdown_pct": 7.790009561981714,
+      "profit_factor": 2.7130776106746155,
+      "wfo_efficiency": 1.8562544695353866,
+      "stability_frac": 0.8,
+      "leakage_flag": "LEAKAGE_SUSPECT",
+      "gate_failure_reasons": [],
+      "shift_verdict": "LEAKAGE_SUSPECT",
+      "shift_rationale": "fixed-parameter probe (decisive) \u2014 material but not total degradation: profit factor -21.1% (2.7131 \u2192 2.1393) (re-optimized probe: NO_CLEAR_LEAKAGE \u2014 metrics held up under a one-bar feature delay (PF 2.7131 \u2192 2.8109, win rate 0.5667 \u2192 0.5806))",
+      "fixed_probe_verdict": "LEAKAGE_SUSPECT",
+      "fixed_probe_rationale": "material but not total degradation: profit factor -21.1% (2.7131 \u2192 2.1393)",
+      "reopt_verdict": "NO_CLEAR_LEAKAGE",
+      "reopt_rationale": "metrics held up under a one-bar feature delay (PF 2.7131 \u2192 2.8109, win rate 0.5667 \u2192 0.5806)",
+      "data_quality": "OK",
+      "data_quality_details": "gaps=7 (max 12.0h); volume_anomalies=11"
+    },
+    {
+      "symbol": "ETH/USDT",
+      "architecture": "d) Donchian ATR + Regime + Partial TP",
+      "arm": "d",
+      "gate_pass": "PASS",
+      "n_oos_trades": 32,
+      "win_rate": 0.65625,
+      "expectancy_r": 0.4188403606224707,
+      "max_drawdown_pct": 3.69846407530946,
+      "profit_factor": 2.4784554038352686,
+      "wfo_efficiency": 1.9663171220722349,
+      "stability_frac": 0.8,
+      "leakage_flag": "LEAKAGE_SUSPECT",
+      "gate_failure_reasons": [],
+      "shift_verdict": "NO_CLEAR_LEAKAGE",
+      "shift_rationale": "fixed-parameter probe (decisive) \u2014 metrics held up under a one-bar feature delay (PF 2.4785 \u2192 2.4868, win rate 0.6562 \u2192 0.7188) (re-optimized probe: NO_CLEAR_LEAKAGE \u2014 metrics held up under a one-bar feature delay (PF 2.4785 \u2192 2.9753, win rate 0.6562 \u2192 0.7500))",
+      "fixed_probe_verdict": "NO_CLEAR_LEAKAGE",
+      "fixed_probe_rationale": "metrics held up under a one-bar feature delay (PF 2.4785 \u2192 2.4868, win rate 0.6562 \u2192 0.7188)",
+      "reopt_verdict": "NO_CLEAR_LEAKAGE",
+      "reopt_rationale": "metrics held up under a one-bar feature delay (PF 2.4785 \u2192 2.9753, win rate 0.6562 \u2192 0.7500)",
+      "data_quality": "OK",
+      "data_quality_details": "gaps=7 (max 12.0h); volume_anomalies=11"
+    }
+  ],
+  "skipped": []
+}

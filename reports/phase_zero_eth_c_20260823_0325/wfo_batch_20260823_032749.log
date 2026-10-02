@@ -1,0 +1,41 @@
+# Batch WFO run 20260823_032749
+Starting batch WFO for symbols: ['ETH/USDT']
+Timeframe: 4h, Days: 3000
+Target architectures: ['regime_chandelier', 'regime_partial_tp']
+Parquet dir: data/parquet
+Report dir: reports/phase_zero_eth_c_20260823_0325
+N jobs: 1
+Warming Numba compilers...
+Numba warmup complete
+
+============================================================
+PROCESSING ETH/USDT (4h)
+============================================================
+ETH/USDT: reusing flat cache data/parquet/ETHUSDT_4h.parquet (17991 bars)
+ETH/USDT: data quality OK - gaps=7 (max 12.0h); volume_anomalies=11
+
+--- Running WFO for ETH/USDT (4h) ---
+  saved reports/phase_zero_eth_c_20260823_0325/wfo_comparative_summary_ETH_USDT_4h.csv
+
+--- Running Shift Validation for ETH/USDT (4h) ---
+  [shift] 
+######## c) Donchian ATR + Regime + Chandelier — feature_shift=0 ########
+  [shift] 
+######## c) Donchian ATR + Regime + Chandelier — feature_shift=1 ########
+  [shift] 
+-------- c) Donchian ATR + Regime + Chandelier — fixed-parameter probe (baseline re-run best candidate (no artifact params)) --------
+  [shift]   fixed-param PF 2.7131 → 2.1393 ⇒ LEAKAGE_SUSPECT
+  [shift]   verdict[regime_chandelier] = LEAKAGE_SUSPECT — fixed-parameter probe (decisive) — material but not total degradation: profit factor -21.1% (2.7131 → 2.1393) (re-optimized probe: NO_CLEAR_LEAKAGE — metrics held up under a one-bar feature delay (PF 2.7131 → 2.8109, win rate 0.5667 → 0.5806))
+  [shift] 
+######## d) Donchian ATR + Regime + Partial TP — feature_shift=0 ########
+  [shift] 
+######## d) Donchian ATR + Regime + Partial TP — feature_shift=1 ########
+  [shift] 
+-------- d) Donchian ATR + Regime + Partial TP — fixed-parameter probe (baseline re-run best candidate (no artifact params)) --------
+  [shift]   fixed-param PF 2.4785 → 2.4868 ⇒ NO_CLEAR_LEAKAGE
+  [shift]   verdict[regime_partial_tp] = NO_CLEAR_LEAKAGE — fixed-parameter probe (decisive) — metrics held up under a one-bar feature delay (PF 2.4785 → 2.4868, win rate 0.6562 → 0.7188) (re-optimized probe: NO_CLEAR_LEAKAGE — metrics held up under a one-bar feature delay (PF 2.4785 → 2.9753, win rate 0.6562 → 0.7500))
+  saved reports/phase_zero_eth_c_20260823_0325/shift_validation/shift_validation_ETH_USDT_4h.json
+
+Saved CSV: reports/phase_zero_eth_c_20260823_0325/wfo_batch_summary_20260823_032749.csv
+Saved JSON: reports/phase_zero_eth_c_20260823_0325/wfo_batch_summary_20260823_032749.json
+Saved Markdown: reports/phase_zero_eth_c_20260823_0325/wfo_batch_summary_20260823_032749.md

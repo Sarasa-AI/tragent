@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "strategy_id": "Architecture-B-ETH",
+  "architecture": "regime_fixed_rr",
+  "arm": "b",
+  "symbol": "ETH/USDT",
+  "timeframe": "4h",
+  "deployment_status": "VALIDATED",
+  "deployment_status_reason": "Original WFO top export retained the exact winning parameter row, the ordinary WFO gate passed unchanged, and the exact fixed-parameter feature_shift=1 probe returned NO_CLEAR_LEAKAGE.",
+  "params": {
+    "donchian_period": 40,
+    "atr_period": 10,
+    "atr_mult_sl": 2.0,
+    "rr": 2.5,
+    "side": "long_only",
+    "adx_threshold": 30.0,
+    "vol_percentile_min": 0.5,
+    "exit_mode": "fixed_rr",
+    "atr_mult_trail": 2.0
+  },
+  "params_source": "reports/wfo_arch_compare_ETH_USDT_4h.json rank 7; fixed_rr atr_mult_trail is inactive and was canonicalized to 2.0 in the fixed-parameter probe",
+  "oos_metrics": {
+    "total_trades": 31,
+    "win_rate": 0.4838709677419355,
+    "expectancy_r": 0.6815236995318631,
+    "max_drawdown_pct": 6.346976294906059,
+    "profit_factor": 2.3131320286504433,
+    "wfo_efficiency": 1.2752577273744585,
+    "stability_frac": 0.8,
+    "flag": "ROBUST",
+    "gate_pass": true
+  },
+  "is_metrics": {
+    "total_trades": 361,
+    "win_rate": 0.44598337950138506,
+    "expectancy_r": 0.534420364528985,
+    "max_drawdown_pct": 5.856334545555841,
+    "profit_factor": 2.0097383928640067
+  },
+  "wfo_config": {
+    "wf_split": 0.6,
+    "n_folds": 5,
+    "stage_top": 200,
+    "top": 10,
+    "days": 3000,
+    "strategy": "donchian_atr",
+    "runner": "scripts/run_wfo_arch_compare_multisymbol.py",
+    "timeframe": "4h",
+    "symbol": "ETH/USDT"
+  },
+  "leakage_flag": "LEAKAGE_SUSPECT",
+  "shift_validation": {
+    "verdict": "NO_CLEAR_LEAKAGE",
+    "rationale": "fixed-parameter probe (decisive) - metrics held up under a one-bar feature delay (PF 2.3131 -> 2.0902, win rate 0.4839 -> 0.4667); re-optimized probe also returned NO_CLEAR_LEAKAGE",
+    "probe_shift": 1,
+    "fixed_probe": {
+      "params_source": "validated WFO artifact",
+      "baseline_profit_factor": 2.3131320286504433,
+      "shifted_profit_factor": 2.0901506401925904,
+      "baseline_win_rate": 0.4838709677419355,
+      "shifted_win_rate": 0.4666666666666667,
+      "report": "reports/shift_sweep_20260823_eth_b/shift_validation_ETH_USDT_4h.json"
+    }
+  },
+  "provenance": {
+    "generated_by": "manual metadata consolidation on 2026-08-28 from retained WFO and shift-validation artifacts",
+    "sources": [
+      {
+        "path": "reports/wfo_arch_compare_ETH_USDT_4h.json",
+        "sha256": "ba3531d835cb30a9622bd39f41f0a8fce8318b25e2014d1e3ffa5e49ec610998",
+        "access": "read-only"
+      },
+      {
+        "path": "reports/wfo_arch_compare_multisymbol_summary.json",
+        "sha256": "aa743ff949cf4d2834ee4dc85acb5f38c13f1df296ef9b83b60ab003b896560e",
+        "access": "read-only"
+      },
+      {
+        "path": "reports/shift_sweep_20260823_eth_b/shift_validation_ETH_USDT_4h.json",
+        "sha256": "e81b490687df1a954cc36ee4350d3fd03ba077171291dd8cbe7fb42a3f2af1b7",
+        "access": "read-only"
+      }
+    ],
+    "note": "No WFO threshold, leakage threshold, or shift-probe sensitivity was changed."
+  }
+}

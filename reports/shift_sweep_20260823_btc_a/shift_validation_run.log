@@ -1,0 +1,20 @@
+# shift-validation run
+window: BTC/USDT 4h bars=17950 [2018-05-18 23:59:59.999000+00:00 .. 2026-07-28 23:59:59.999000+00:00]
+config: wf_split=0.6 n_folds=5 stage_top=200 top=10 n_jobs=1 probe_shift=1
+architectures: ['baseline_no_regime_fixed_rr']
+validated params [baseline_no_regime_fixed_rr]: NOT RECORDED in the original export — fixed probe will use the baseline re-run's winner
+
+######## a) Baseline Donchian ATR (no regime, fixed_rr) — feature_shift=0 ########
+
+######## a) Baseline Donchian ATR (no regime, fixed_rr) — feature_shift=1 ########
+
+-------- a) Baseline Donchian ATR (no regime, fixed_rr) — fixed-parameter probe (baseline re-run best candidate (no artifact params)) --------
+  fixed-param PF 1.4184 → 1.2234 ⇒ NO_CLEAR_LEAKAGE
+  verdict[baseline_no_regime_fixed_rr] = NO_CLEAR_LEAKAGE — fixed-parameter probe (decisive) — metrics held up under a one-bar feature delay (PF 1.4184 → 1.2234, win rate 0.3827 → 0.3444) (re-optimized probe: NO_CLEAR_LEAKAGE — metrics held up under a one-bar feature delay (PF 1.4184 → 1.4036, win rate 0.3827 → 0.3737))
+
+total runtime: 262.9s
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_sweep_20260823_btc_a/shift_validation_BTC_USDT_4h.json
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_sweep_20260823_btc_a/shift_validation_BTC_USDT_4h.csv
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_sweep_20260823_btc_a/shift_validation_BTC_USDT_4h.md
+
+VERDICT a (baseline_no_regime_fixed_rr): NO_CLEAR_LEAKAGE

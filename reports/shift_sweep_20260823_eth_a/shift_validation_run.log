@@ -1,0 +1,20 @@
+# shift-validation run
+window: ETH/USDT 4h bars=17956 [2018-05-18 20:00:00+00:00 .. 2026-07-29 20:00:00+00:00]
+config: wf_split=0.6 n_folds=5 stage_top=200 top=10 n_jobs=1 probe_shift=1
+architectures: ['baseline_no_regime_fixed_rr']
+validated params [baseline_no_regime_fixed_rr]: NOT RECORDED in the original export — fixed probe will use the baseline re-run's winner
+
+######## a) Baseline Donchian ATR (no regime, fixed_rr) — feature_shift=0 ########
+
+######## a) Baseline Donchian ATR (no regime, fixed_rr) — feature_shift=1 ########
+
+-------- a) Baseline Donchian ATR (no regime, fixed_rr) — fixed-parameter probe (baseline re-run best candidate (no artifact params)) --------
+  fixed-param PF 1.3188 → 1.4190 ⇒ NO_CLEAR_LEAKAGE
+  verdict[baseline_no_regime_fixed_rr] = NO_CLEAR_LEAKAGE — fixed-parameter probe (decisive) — metrics held up under a one-bar feature delay (PF 1.3188 → 1.4190, win rate 0.3571 → 0.3796) (re-optimized probe: NO_CLEAR_LEAKAGE — metrics held up under a one-bar feature delay (PF 1.3188 → 1.4190, win rate 0.3571 → 0.3796))
+
+total runtime: 264.0s
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_sweep_20260823_eth_a/shift_validation_ETH_USDT_4h.json
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_sweep_20260823_eth_a/shift_validation_ETH_USDT_4h.csv
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_sweep_20260823_eth_a/shift_validation_ETH_USDT_4h.md
+
+VERDICT a (baseline_no_regime_fixed_rr): NO_CLEAR_LEAKAGE

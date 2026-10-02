@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "strategy_id": "Architecture-C-BTC",
+  "architecture": "regime_chandelier",
+  "arm": "c",
+  "symbol": "BTC/USDT",
+  "timeframe": "4h",
+  "deployment_status": "NEEDS_REVIEW",
+  "deployment_status_reason": "The feature_shift=1 probe was clean, but the independent WFO-efficiency heuristic remains LEAKAGE_SUSPECT (1.0743). Not deployable until that ambiguity is resolved.",
+  "params": {
+    "donchian_period": 20,
+    "atr_period": 14,
+    "atr_mult_sl": 1.5,
+    "rr": 1.5,
+    "side": "long_only",
+    "adx_threshold": 20.0,
+    "vol_percentile_min": 0.5,
+    "exit_mode": "chandelier",
+    "atr_mult_trail": 3.0
+  },
+  "oos_metrics": {
+    "total_trades": 55,
+    "win_rate": 0.41818181818181815,
+    "expectancy_r": 0.224536420871469,
+    "max_drawdown_pct": 7.726462378718413,
+    "profit_factor": 1.3467654345930347,
+    "wfo_efficiency": 1.0743336511380361,
+    "stability_frac": 0.6,
+    "flag": "ROBUST",
+    "gate_pass": true
+  },
+  "leakage_flag": "LEAKAGE_SUSPECT",
+  "shift_validation": {
+    "verdict": "NO_CLEAR_LEAKAGE",
+    "probe_shift": 1,
+    "fixed_profit_factor": {
+      "baseline": 1.3467654345930347,
+      "shifted": 1.2079
+    },
+    "report": "reports/shift_validation/shift_validation_BTC_USDT_4h.json"
+  },
+  "provenance": {
+    "generated_by": "fresh compare_architectures extraction on 2026-08-23",
+    "source": "data/parquet BTC/USDT 4h, unchanged WFO defaults"
+  }
+}

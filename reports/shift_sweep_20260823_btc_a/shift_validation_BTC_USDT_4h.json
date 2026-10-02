@@ -1,0 +1,270 @@
+{
+  "methodology": "Paired walk-forward optimization on one frame: baseline feature_shift=0 vs shifted feature_shift=1. Every derived input (ATR, ADX, Donchian bands, EMA-200 direction, ATR volatility percentile, regime mask) is delayed; raw OHLCV is not.",
+  "symbol": "BTC/USDT",
+  "timeframe": "4h",
+  "window": {
+    "start": "2018-05-18 23:59:59.999000+00:00",
+    "end": "2026-07-28 23:59:59.999000+00:00",
+    "bars": 17950,
+    "requested_start": "2018-05-18T20:00:00Z",
+    "requested_end": null,
+    "requested_bars": null
+  },
+  "wfo_config": {
+    "wf_split": 0.6,
+    "n_folds": 5,
+    "stage_top": 200,
+    "top": 10,
+    "initial_balance": 10000.0,
+    "fee_pct": 0.00075,
+    "slippage_pct": 0.0005,
+    "risk_per_trade_pct": 1.0,
+    "probe_shift": 1
+  },
+  "runtime_seconds": 262.9,
+  "results": [
+    {
+      "architecture": "baseline_no_regime_fixed_rr",
+      "arm": "a",
+      "label": "a) Baseline Donchian ATR (no regime, fixed_rr)",
+      "symbol": "BTC/USDT",
+      "timeframe": "4h",
+      "bars": 17950,
+      "baseline": {
+        "feature_shift": 0,
+        "n_trades": 81,
+        "win_rate": 0.38271604938271603,
+        "profit_factor": 1.4183816395971909,
+        "expectancy_r": 0.2682185627806587,
+        "max_drawdown_pct": 6.363274941205576,
+        "total_return_pct": 22.887988163712336,
+        "sharpe_ratio": 0.868559893286274,
+        "wfo_efficiency": 0.7385859564477977,
+        "stability_frac": 0.8,
+        "is_expectancy_r": 0.36315145236533625,
+        "is_n_trades": 854,
+        "is_profit_factor": 1.5962401171628635,
+        "flag": "ROBUST",
+        "params": {
+          "donchian_period": 40,
+          "atr_period": 20,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "side": "long_only",
+          "adx_threshold": 20.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      "shifted": {
+        "feature_shift": 1,
+        "n_trades": 99,
+        "win_rate": 0.37373737373737376,
+        "profit_factor": 1.4035636961784896,
+        "expectancy_r": 0.26642289453380685,
+        "max_drawdown_pct": 12.950107664021736,
+        "total_return_pct": 28.36166825220068,
+        "sharpe_ratio": 0.8728703202605216,
+        "wfo_efficiency": 0.9142950780073377,
+        "stability_frac": 0.8,
+        "is_expectancy_r": 0.2913970565328458,
+        "is_n_trades": 1105,
+        "is_profit_factor": 1.4316652457630492,
+        "flag": "ROBUST",
+        "params": {
+          "donchian_period": 40,
+          "atr_period": 14,
+          "atr_mult_sl": 2.0,
+          "rr": 2.5,
+          "side": "long_only",
+          "adx_threshold": 20.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        }
+      },
+      "deltas": [
+        {
+          "metric": "profit_factor",
+          "original": 1.4183816395971909,
+          "shifted": 1.4035636961784896,
+          "absolute": -0.01481794341870124,
+          "percent": -1.0447077856217468
+        },
+        {
+          "metric": "win_rate",
+          "original": 0.38271604938271603,
+          "shifted": 0.37373737373737376,
+          "absolute": -0.008978675645342271,
+          "percent": -2.3460410557184646
+        },
+        {
+          "metric": "total_return_pct",
+          "original": 22.887988163712336,
+          "shifted": 28.36166825220068,
+          "absolute": 5.473680088488344,
+          "percent": 23.915077416749835
+        },
+        {
+          "metric": "max_drawdown_pct",
+          "original": 6.363274941205576,
+          "shifted": 12.950107664021736,
+          "absolute": 6.58683272281616,
+          "percent": 103.51325038877275
+        },
+        {
+          "metric": "n_trades",
+          "original": 81.0,
+          "shifted": 99.0,
+          "absolute": 18.0,
+          "percent": 22.22222222222222
+        },
+        {
+          "metric": "sharpe_ratio",
+          "original": 0.868559893286274,
+          "shifted": 0.8728703202605216,
+          "absolute": 0.00431042697424755,
+          "percent": 0.49627285436110385
+        },
+        {
+          "metric": "expectancy_r",
+          "original": 0.2682185627806587,
+          "shifted": 0.26642289453380685,
+          "absolute": -0.0017956682468518448,
+          "percent": -0.6694794827904174
+        },
+        {
+          "metric": "wfo_efficiency",
+          "original": 0.7385859564477977,
+          "shifted": 0.9142950780073377,
+          "absolute": 0.17570912155954,
+          "percent": 23.78993535222449
+        },
+        {
+          "metric": "stability_frac",
+          "original": 0.8,
+          "shifted": 0.8,
+          "absolute": 0.0,
+          "percent": 0.0
+        },
+        {
+          "metric": "is_profit_factor",
+          "original": 1.5962401171628635,
+          "shifted": 1.4316652457630492,
+          "absolute": -0.1645748713998143,
+          "percent": -10.310157577816522
+        },
+        {
+          "metric": "is_expectancy_r",
+          "original": 0.36315145236533625,
+          "shifted": 0.2913970565328458,
+          "absolute": -0.07175439583249044,
+          "percent": -19.758807341985886
+        }
+      ],
+      "verdict": "NO_CLEAR_LEAKAGE",
+      "rationale": "fixed-parameter probe (decisive) \u2014 metrics held up under a one-bar feature delay (PF 1.4184 \u2192 1.2234, win rate 0.3827 \u2192 0.3444) (re-optimized probe: NO_CLEAR_LEAKAGE \u2014 metrics held up under a one-bar feature delay (PF 1.4184 \u2192 1.4036, win rate 0.3827 \u2192 0.3737))",
+      "stored_artifact": null,
+      "fixed_param_probe": {
+        "params": {
+          "donchian_period": 40,
+          "atr_period": 20,
+          "atr_mult_sl": 2.5,
+          "rr": 2.5,
+          "side": "long_only",
+          "adx_threshold": 20.0,
+          "vol_percentile_min": 0.3,
+          "exit_mode": "fixed_rr",
+          "atr_mult_trail": 2.0
+        },
+        "params_source": "baseline re-run best candidate (no artifact params)",
+        "baseline": {
+          "n_trades": 81.0,
+          "win_rate": 0.38271604938271603,
+          "expectancy_r": 0.2682185627806587,
+          "profit_factor": 1.4183816395971909,
+          "max_drawdown_pct": 6.363274941205576,
+          "total_return_pct": 22.887988163712336,
+          "sharpe_ratio": 0.868559893286274
+        },
+        "shifted": {
+          "n_trades": 90.0,
+          "win_rate": 0.34444444444444444,
+          "expectancy_r": 0.15242029997757855,
+          "profit_factor": 1.2233812534653115,
+          "max_drawdown_pct": 11.05081242155136,
+          "total_return_pct": 13.34168950079957,
+          "sharpe_ratio": 0.5336412727262809
+        },
+        "deltas": [
+          {
+            "metric": "profit_factor",
+            "original": 1.4183816395971909,
+            "shifted": 1.2233812534653115,
+            "absolute": -0.19500038613187942,
+            "percent": -13.748090125254159
+          },
+          {
+            "metric": "win_rate",
+            "original": 0.38271604938271603,
+            "shifted": 0.34444444444444444,
+            "absolute": -0.038271604938271586,
+            "percent": -9.999999999999995
+          },
+          {
+            "metric": "total_return_pct",
+            "original": 22.887988163712336,
+            "shifted": 13.34168950079957,
+            "absolute": -9.546298662912767,
+            "percent": -41.708771407213085
+          },
+          {
+            "metric": "max_drawdown_pct",
+            "original": 6.363274941205576,
+            "shifted": 11.05081242155136,
+            "absolute": 4.687537480345783,
+            "percent": 73.66548709048378
+          },
+          {
+            "metric": "n_trades",
+            "original": 81.0,
+            "shifted": 90.0,
+            "absolute": 9.0,
+            "percent": 11.11111111111111
+          },
+          {
+            "metric": "sharpe_ratio",
+            "original": 0.868559893286274,
+            "shifted": 0.5336412727262809,
+            "absolute": -0.3349186205599931,
+            "percent": -38.560221712839926
+          },
+          {
+            "metric": "expectancy_r",
+            "original": 0.2682185627806587,
+            "shifted": 0.15242029997757855,
+            "absolute": -0.11579826280308014,
+            "percent": -43.1730979401961
+          }
+        ],
+        "verdict": "NO_CLEAR_LEAKAGE",
+        "rationale": "metrics held up under a one-bar feature delay (PF 1.4184 \u2192 1.2234, win rate 0.3827 \u2192 0.3444)"
+      },
+      "reoptimized_probe": {
+        "verdict": "NO_CLEAR_LEAKAGE",
+        "rationale": "metrics held up under a one-bar feature delay (PF 1.4184 \u2192 1.4036, win rate 0.3827 \u2192 0.3737)"
+      },
+      "selection_spread": {
+        "n_candidates": 10,
+        "best_oos_expectancy_r": 0.2682185627806587,
+        "median_oos_expectancy_r": 0.2682185627806587,
+        "worst_oos_expectancy_r": 0.2577940191967871,
+        "best_minus_median": 0.0
+      }
+    }
+  ],
+  "verdicts": {
+    "baseline_no_regime_fixed_rr": "NO_CLEAR_LEAKAGE"
+  }
+}

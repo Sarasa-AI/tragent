@@ -595,17 +595,14 @@ class TestCliTelegramWiring:
                 str(tmp_path),
                 "--max-bars",
                 "1",
-                "--symbol",
-                "ETH/USDT",
-                "--timeframe",
-                "1h",
             ]
         )
         assert code == 0
         assert len(sent) == 2
         assert sent[0] == (
             "🚀 Retinopasy Live Paper Trading Started | "
-            "Symbol: ETH/USDT | Timeframe: 1h | Risk: on"
+            "Strategy: Architecture-D-ETH | Symbol: ETH/USDT | "
+            "Timeframe: 4h | Risk: on"
         )
         assert sent[1] == "🛑 Retinopasy Paper Trading Stopped safely."
 

@@ -1,0 +1,70 @@
+{
+  "timeframe": "4h",
+  "return_source": "WFO OOS strategy equity-curve returns",
+  "overlap_bars": 7191,
+  "candidates": [
+    {
+      "symbol": "BTC/USDT",
+      "architecture": "regime_partial_tp",
+      "arm": "d",
+      "params": {
+        "donchian_period": 40,
+        "atr_period": 14,
+        "atr_mult_sl": 2.5,
+        "rr": 2.0,
+        "side": "long_only",
+        "adx_threshold": 20.0,
+        "vol_percentile_min": 0.7,
+        "exit_mode": "partial_tp",
+        "atr_mult_trail": 3.0
+      },
+      "metrics": {
+        "n_oos_trades": 33,
+        "win_rate": 0.6363636363636364,
+        "expectancy_r": 0.24889871039136666,
+        "max_drawdown_pct": 2.842122999435037,
+        "profit_factor": 1.672638095961283,
+        "wfo_efficiency": 0.9767086157464354,
+        "stability_frac": 0.8
+      },
+      "source": "reports/wfo_batch_summary_20260822_161902.json"
+    },
+    {
+      "symbol": "ETH/USDT",
+      "architecture": "regime_partial_tp",
+      "arm": "d",
+      "params": {
+        "donchian_period": 10,
+        "atr_period": 10,
+        "atr_mult_sl": 2.0,
+        "rr": 2.0,
+        "side": "long_only",
+        "adx_threshold": 30.0,
+        "vol_percentile_min": 0.5,
+        "exit_mode": "partial_tp",
+        "atr_mult_trail": 3.0
+      },
+      "metrics": {
+        "n_oos_trades": 32,
+        "win_rate": 0.65625,
+        "expectancy_r": 0.4188403606224707,
+        "max_drawdown_pct": 3.69846407530946,
+        "profit_factor": 2.4784554038352686,
+        "wfo_efficiency": 1.9663171220722349,
+        "stability_frac": 0.8
+      },
+      "source": "reports/wfo_batch_summary_20260822_161902.json"
+    }
+  ],
+  "correlations": {
+    "BTC/USDT::regime_partial_tp": {
+      "BTC/USDT::regime_partial_tp": 1.0,
+      "ETH/USDT::regime_partial_tp": 0.2742249017741741
+    },
+    "ETH/USDT::regime_partial_tp": {
+      "BTC/USDT::regime_partial_tp": 0.2742249017741741,
+      "ETH/USDT::regime_partial_tp": 1.0
+    }
+  },
+  "redundant_pairs_gt_0_7": []
+}

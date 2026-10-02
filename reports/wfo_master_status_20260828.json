@@ -1,0 +1,173 @@
+{
+  "generated_at": "2026-08-28",
+  "timeframe": "4h",
+  "gate_thresholds": {
+    "min_oos_trades": 30,
+    "expectancy_r_gt": 0.0,
+    "max_oos_drawdown_pct": 25.0,
+    "min_stability_frac": 0.6,
+    "wfo_efficiency_leakage_threshold": 1.0,
+    "feature_shift_probe": 1
+  },
+  "policy": {
+    "status_rule": "NEEDS_REVIEW can transition only to VALIDATED or QUARANTINED based on retained WFO provenance plus unchanged fixed-parameter shift validation.",
+    "missing_exact_parameters": "If exact historical parameters cannot be proven against the original WFO gate, the architecture is QUARANTINED."
+  },
+  "statuses": [
+    {
+      "strategy_id": "BTC-A",
+      "symbol": "BTC/USDT",
+      "architecture": "baseline_no_regime_fixed_rr",
+      "arm": "a",
+      "prior_status": "NEEDS_REVIEW",
+      "final_status": "QUARANTINED",
+      "reason": "Historical WFO gate row passed, but the exact winning parameter set was not retained. The later shift sweep explicitly used a baseline re-run winner rather than an original artifact, and its baseline metrics do not match the retained historical BTC-A gate row.",
+      "historical_gate": {
+        "source": "reports/wfo_arch_compare_multisymbol_summary.json",
+        "gate": "PASS",
+        "n_oos_trades": 70,
+        "win_rate": 0.342857,
+        "expectancy_r": 0.149357,
+        "max_drawdown_pct": 6.362719,
+        "wfo_efficiency": 0.364915,
+        "leakage_flag": null
+      },
+      "reconstruction_attempt": {
+        "source": "reports/shift_sweep_20260823_btc_a/shift_validation_BTC_USDT_4h.json",
+        "params_source": "baseline re-run best candidate (no artifact params)",
+        "baseline_n_oos_trades": 81,
+        "baseline_win_rate": 0.38271604938271603,
+        "baseline_expectancy_r": 0.2682185627806587,
+        "baseline_max_drawdown_pct": 6.363274941205576,
+        "baseline_profit_factor": 1.4183816395971909,
+        "fixed_probe_verdict": "NO_CLEAR_LEAKAGE"
+      },
+      "evidence": [
+        "reports/wfo_arch_compare_multisymbol_summary.json",
+        "reports/shift_sweep_20260823_btc_a/shift_validation_run.log",
+        "reports/shift_sweep_20260823_btc_a/shift_validation_BTC_USDT_4h.json"
+      ]
+    },
+    {
+      "strategy_id": "BTC-B",
+      "symbol": "BTC/USDT",
+      "architecture": "regime_fixed_rr",
+      "arm": "b",
+      "prior_status": "REJECTED",
+      "final_status": "REJECTED",
+      "reason": "Ordinary WFO gate failed because retained historical OOS trade count was 25, below the unchanged minimum of 30.",
+      "historical_gate": {
+        "source": "reports/wfo_arch_compare_multisymbol_summary.json",
+        "gate": "FAIL",
+        "n_oos_trades": 25,
+        "win_rate": 0.56,
+        "expectancy_r": 0.749693,
+        "max_drawdown_pct": 3.55877,
+        "wfo_efficiency": 1.110843,
+        "leakage_flag": "LEAKAGE_SUSPECT"
+      }
+    },
+    {
+      "strategy_id": "BTC-C",
+      "symbol": "BTC/USDT",
+      "architecture": "regime_chandelier",
+      "arm": "c",
+      "prior_status": "NEEDS_REVIEW",
+      "final_status": "NEEDS_REVIEW",
+      "reason": "Existing artifact remains unresolved: fixed-parameter shift probe is clean, but the WFO-efficiency heuristic remains LEAKAGE_SUSPECT.",
+      "artifact": "artifacts/wfo/btc_arch_c.json"
+    },
+    {
+      "strategy_id": "BTC-D",
+      "symbol": "BTC/USDT",
+      "architecture": "regime_partial_tp",
+      "arm": "d",
+      "prior_status": "VALIDATED",
+      "final_status": "VALIDATED",
+      "reason": "Validated artifact passes the ordinary gate and fixed-parameter shift validation.",
+      "artifact": "artifacts/wfo/btc_arch_d.json"
+    },
+    {
+      "strategy_id": "ETH-A",
+      "symbol": "ETH/USDT",
+      "architecture": "baseline_no_regime_fixed_rr",
+      "arm": "a",
+      "prior_status": "NEEDS_REVIEW",
+      "final_status": "VALIDATED",
+      "reason": "The deterministic baseline re-run recovered a parameter set whose baseline WFO metrics exactly match the retained historical ETH-A gate row, and the fixed-parameter feature_shift=1 probe returned NO_CLEAR_LEAKAGE.",
+      "params": {
+        "donchian_period": 40,
+        "atr_period": 14,
+        "atr_mult_sl": 2.0,
+        "rr": 2.5,
+        "side": "long_only",
+        "adx_threshold": 20.0,
+        "vol_percentile_min": 0.3,
+        "exit_mode": "fixed_rr",
+        "atr_mult_trail": 2.0
+      },
+      "historical_gate": {
+        "source": "reports/wfo_arch_compare_multisymbol_summary.json",
+        "gate": "PASS",
+        "n_oos_trades": 98,
+        "win_rate": 0.3571428571428571,
+        "expectancy_r": 0.2188853433461613,
+        "max_drawdown_pct": 8.776799454004557,
+        "stability_frac": 0.8,
+        "wfo_efficiency": 0.6185344318553,
+        "leakage_flag": null
+      },
+      "reverified_gate": {
+        "source": "reports/shift_sweep_20260823_eth_a/shift_validation_ETH_USDT_4h.json",
+        "n_oos_trades": 98,
+        "win_rate": 0.35714285714285715,
+        "expectancy_r": 0.21888534334616136,
+        "max_drawdown_pct": 8.776799454004557,
+        "profit_factor": 1.3188195798444229,
+        "wfo_efficiency": 0.6185344318553,
+        "stability_frac": 0.8,
+        "fixed_probe_verdict": "NO_CLEAR_LEAKAGE"
+      },
+      "evidence": [
+        "reports/wfo_arch_compare_multisymbol_summary.json",
+        "reports/wfo_run_multisymbol.log",
+        "reports/shift_sweep_20260823_eth_a/shift_validation_ETH_USDT_4h.json"
+      ]
+    },
+    {
+      "strategy_id": "ETH-B",
+      "symbol": "ETH/USDT",
+      "architecture": "regime_fixed_rr",
+      "arm": "b",
+      "prior_status": "VALIDATED",
+      "final_status": "VALIDATED",
+      "reason": "Original WFO top export retained the exact winning row; ordinary gate passed unchanged; exact fixed-parameter feature_shift=1 probe returned NO_CLEAR_LEAKAGE.",
+      "artifact": "artifacts/wfo/eth_arch_b.json"
+    },
+    {
+      "strategy_id": "ETH-C",
+      "symbol": "ETH/USDT",
+      "architecture": "regime_chandelier",
+      "arm": "c",
+      "prior_status": "QUARANTINED",
+      "final_status": "QUARANTINED",
+      "reason": "Decisive fixed-parameter feature_shift=1 probe remains LEAKAGE_SUSPECT.",
+      "artifact": "artifacts/wfo/eth_arch_c.json"
+    },
+    {
+      "strategy_id": "ETH-D",
+      "symbol": "ETH/USDT",
+      "architecture": "regime_partial_tp",
+      "arm": "d",
+      "prior_status": "VALIDATED",
+      "final_status": "VALIDATED",
+      "reason": "Validated artifact passes the ordinary gate and fixed-parameter shift validation.",
+      "artifact": "artifacts/wfo/eth_arch_d.json"
+    }
+  ],
+  "portfolio_report": "reports/portfolio_validation_summary_20260828_152803_eth_b.json",
+  "remaining_blockers": [
+    "BTC-C remains NEEDS_REVIEW pending the separate WFO-efficiency root-cause investigation tracked in reports/backlog.md.",
+    "BTC-A is QUARANTINED because exact original parameters cannot be proven."
+  ]
+}

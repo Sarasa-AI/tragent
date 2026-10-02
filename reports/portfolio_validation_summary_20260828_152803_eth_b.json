@@ -1,0 +1,254 @@
+{
+  "timeframe": "4h",
+  "return_source": "WFO OOS strategy returns under the repository's equal 1.0% risk-per-trade convention",
+  "batch_json": "reports/wfo_batch_summary_20260822_161902.json",
+  "extra_artifacts": [
+    "/Users/sarasa/Documents/retinopasy/artifacts/wfo/eth_arch_b.json"
+  ],
+  "efficiency_flag_policy": "arm_c_only",
+  "overlap_bars": 7191,
+  "overlap_start": "2023-04-17 12:00:00+00:00",
+  "overlap_end": "2026-07-28 20:00:00+00:00",
+  "candidates": [
+    {
+      "symbol": "BTC/USDT",
+      "architecture": "regime_partial_tp",
+      "arm": "d",
+      "params": {
+        "donchian_period": 40,
+        "atr_period": 14,
+        "atr_mult_sl": 2.5,
+        "rr": 2.0,
+        "side": "long_only",
+        "adx_threshold": 20.0,
+        "vol_percentile_min": 0.7,
+        "exit_mode": "partial_tp",
+        "atr_mult_trail": 3.0
+      },
+      "metrics": {
+        "n_oos_trades": 33,
+        "win_rate": 0.6363636363636364,
+        "expectancy_r": 0.24889871039136666,
+        "max_drawdown_pct": 2.842122999435037,
+        "profit_factor": 1.672638095961283,
+        "wfo_efficiency": 0.9767086157464354,
+        "stability_frac": 0.8,
+        "leakage_flag": null
+      },
+      "source": "reports/wfo_batch_summary_20260822_161902.json (artifact:btc_arch_d.json)",
+      "trade_count_recomputed": 33
+    },
+    {
+      "symbol": "ETH/USDT",
+      "architecture": "regime_partial_tp",
+      "arm": "d",
+      "params": {
+        "donchian_period": 10,
+        "atr_period": 10,
+        "atr_mult_sl": 2.0,
+        "rr": 2.0,
+        "side": "long_only",
+        "adx_threshold": 30.0,
+        "vol_percentile_min": 0.5,
+        "exit_mode": "partial_tp",
+        "atr_mult_trail": 3.0
+      },
+      "metrics": {
+        "n_oos_trades": 32,
+        "win_rate": 0.65625,
+        "expectancy_r": 0.4188403606224707,
+        "max_drawdown_pct": 3.69846407530946,
+        "profit_factor": 2.4784554038352686,
+        "wfo_efficiency": 1.9663171220722349,
+        "stability_frac": 0.8,
+        "leakage_flag": "LEAKAGE_SUSPECT"
+      },
+      "source": "reports/wfo_batch_summary_20260822_161902.json (artifact:eth_arch_d.json)",
+      "trade_count_recomputed": 32
+    },
+    {
+      "symbol": "ETH/USDT",
+      "architecture": "regime_fixed_rr",
+      "arm": "b",
+      "params": {
+        "donchian_period": 40,
+        "atr_period": 10,
+        "atr_mult_sl": 2.0,
+        "rr": 2.5,
+        "side": "long_only",
+        "adx_threshold": 30.0,
+        "vol_percentile_min": 0.5,
+        "exit_mode": "fixed_rr",
+        "atr_mult_trail": 2.0
+      },
+      "metrics": {
+        "n_oos_trades": 31,
+        "win_rate": 0.4838709677419355,
+        "expectancy_r": 0.6815236995318631,
+        "max_drawdown_pct": 6.346976294906059,
+        "profit_factor": 2.3131320286504433,
+        "wfo_efficiency": 1.2752577273744585,
+        "stability_frac": 0.8,
+        "leakage_flag": "LEAKAGE_SUSPECT"
+      },
+      "source": "artifact:/Users/sarasa/Documents/retinopasy/artifacts/wfo/eth_arch_b.json",
+      "trade_count_recomputed": 31
+    }
+  ],
+  "excluded": [
+    {
+      "symbol": "BTC/USDT",
+      "architecture": "regime_chandelier",
+      "arm": "c",
+      "reason": "WFO-efficiency heuristic flagged LEAKAGE_SUSPECT (policy=arm_c_only)",
+      "gate_pass": "PASS",
+      "leakage_flag": "LEAKAGE_SUSPECT",
+      "fixed_probe_verdict": "NO_CLEAR_LEAKAGE",
+      "batch_status": null
+    },
+    {
+      "symbol": "ETH/USDT",
+      "architecture": "regime_chandelier",
+      "arm": "c",
+      "reason": "fixed-parameter shift probe not clean: LEAKAGE_SUSPECT",
+      "gate_pass": "PASS",
+      "leakage_flag": "LEAKAGE_SUSPECT",
+      "fixed_probe_verdict": "LEAKAGE_SUSPECT",
+      "batch_status": null
+    }
+  ],
+  "correlations": {
+    "BTC/USDT::regime_partial_tp": {
+      "BTC/USDT::regime_partial_tp": 1.0,
+      "ETH/USDT::regime_partial_tp": 0.27457117431870476,
+      "ETH/USDT::regime_fixed_rr": 0.26211507301760767
+    },
+    "ETH/USDT::regime_partial_tp": {
+      "BTC/USDT::regime_partial_tp": 0.27457117431870476,
+      "ETH/USDT::regime_partial_tp": 1.0,
+      "ETH/USDT::regime_fixed_rr": 0.7499076610714329
+    },
+    "ETH/USDT::regime_fixed_rr": {
+      "BTC/USDT::regime_partial_tp": 0.26211507301760767,
+      "ETH/USDT::regime_partial_tp": 0.7499076610714329,
+      "ETH/USDT::regime_fixed_rr": 1.0
+    }
+  },
+  "pnl_series_correlations": {
+    "BTC/USDT::regime_partial_tp": {
+      "BTC/USDT::regime_partial_tp": 1.0,
+      "ETH/USDT::regime_partial_tp": 0.27457117431870476,
+      "ETH/USDT::regime_fixed_rr": 0.26211507301760767
+    },
+    "ETH/USDT::regime_partial_tp": {
+      "BTC/USDT::regime_partial_tp": 0.27457117431870476,
+      "ETH/USDT::regime_partial_tp": 1.0,
+      "ETH/USDT::regime_fixed_rr": 0.7499076610714329
+    },
+    "ETH/USDT::regime_fixed_rr": {
+      "BTC/USDT::regime_partial_tp": 0.26211507301760767,
+      "ETH/USDT::regime_partial_tp": 0.7499076610714329,
+      "ETH/USDT::regime_fixed_rr": 1.0
+    }
+  },
+  "trade_level_return_correlations": {
+    "BTC/USDT::regime_partial_tp": {
+      "BTC/USDT::regime_partial_tp": 1.0,
+      "ETH/USDT::regime_partial_tp": 0.5652106843016388,
+      "ETH/USDT::regime_fixed_rr": 0.9432627119657817
+    },
+    "ETH/USDT::regime_partial_tp": {
+      "BTC/USDT::regime_partial_tp": 0.5652106843016388,
+      "ETH/USDT::regime_partial_tp": 1.0,
+      "ETH/USDT::regime_fixed_rr": 0.5126823189642529
+    },
+    "ETH/USDT::regime_fixed_rr": {
+      "BTC/USDT::regime_partial_tp": 0.9432627119657817,
+      "ETH/USDT::regime_partial_tp": 0.5126823189642529,
+      "ETH/USDT::regime_fixed_rr": 1.0
+    }
+  },
+  "eth_b_comparisons": {
+    "pnl_series": [
+      {
+        "left": "ETH/USDT::regime_fixed_rr",
+        "right": "BTC/USDT::regime_partial_tp",
+        "correlation": 0.26211507301760767,
+        "flag_gt_0_7": false
+      },
+      {
+        "left": "ETH/USDT::regime_fixed_rr",
+        "right": "ETH/USDT::regime_partial_tp",
+        "correlation": 0.7499076610714329,
+        "flag_gt_0_7": true
+      }
+    ],
+    "trade_level_returns": [
+      {
+        "left": "ETH/USDT::regime_fixed_rr",
+        "right": "BTC/USDT::regime_partial_tp",
+        "correlation": 0.9432627119657817,
+        "flag_gt_0_7": true
+      },
+      {
+        "left": "ETH/USDT::regime_fixed_rr",
+        "right": "ETH/USDT::regime_partial_tp",
+        "correlation": 0.5126823189642529,
+        "flag_gt_0_7": false
+      }
+    ]
+  },
+  "portfolio_metrics": {
+    "all_candidates": {
+      "strategies": 3,
+      "bars": 7191,
+      "total_return_pct": 50.33139961536948,
+      "max_drawdown_pct": 9.239646995438623,
+      "annualized_sharpe": 1.29458495394199,
+      "profit_factor": 1.2321731746640088,
+      "mean_bar_return": 5.896376442485883e-05,
+      "return_source": "sum of strategy OOS bar PnL returns with 1.0% risk per trade for every strategy"
+    },
+    "btc_d_eth_d": {
+      "strategies": 2,
+      "bars": 7191,
+      "total_return_pct": 22.90957728889884,
+      "max_drawdown_pct": 3.951451670324768,
+      "annualized_sharpe": 1.1752824721692106,
+      "profit_factor": 1.210046093129985,
+      "mean_bar_return": 2.9369424665512573e-05,
+      "return_source": "sum of strategy OOS bar PnL returns with 1.0% risk per trade for every strategy"
+    },
+    "btc_d_eth_b_eth_d": {
+      "strategies": 3,
+      "bars": 7191,
+      "total_return_pct": 50.33139961536948,
+      "max_drawdown_pct": 9.239646995438623,
+      "annualized_sharpe": 1.29458495394199,
+      "profit_factor": 1.2321731746640088,
+      "mean_bar_return": 5.896376442485883e-05,
+      "return_source": "sum of strategy OOS bar PnL returns with 1.0% risk per trade for every strategy"
+    }
+  },
+  "redundant_pairs_gt_0_7": [
+    {
+      "left": "ETH/USDT::regime_partial_tp",
+      "right": "ETH/USDT::regime_fixed_rr",
+      "correlation": 0.7499076610714329
+    }
+  ],
+  "pnl_series_pairs_gt_0_7": [
+    {
+      "left": "ETH/USDT::regime_partial_tp",
+      "right": "ETH/USDT::regime_fixed_rr",
+      "correlation": 0.7499076610714329
+    }
+  ],
+  "trade_level_return_pairs_gt_0_7": [
+    {
+      "left": "BTC/USDT::regime_partial_tp",
+      "right": "ETH/USDT::regime_fixed_rr",
+      "correlation": 0.9432627119657817
+    }
+  ]
+}

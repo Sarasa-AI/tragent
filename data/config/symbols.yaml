@@ -24,6 +24,45 @@ symbols:
     binance_symbol: BNBUSDT
     min_timeframe: 4h
 
+  # --- Phase One diversification candidates (4h WFO screening) -------------
+  # Data-source registrations only. Presence here grants no validated status:
+  # every pair must earn its own WFO gate + shift-probe outcome.
+  - symbol: XRP/USDT
+    market_type: crypto
+    source: binance_vision
+    binance_symbol: XRPUSDT
+    min_timeframe: 4h
+
+  - symbol: ADA/USDT
+    market_type: crypto
+    source: binance_vision
+    binance_symbol: ADAUSDT
+    min_timeframe: 4h
+
+  - symbol: LINK/USDT
+    market_type: crypto
+    source: binance_vision
+    binance_symbol: LINKUSDT
+    min_timeframe: 4h
+
+  - symbol: LTC/USDT
+    market_type: crypto
+    source: binance_vision
+    binance_symbol: LTCUSDT
+    min_timeframe: 4h
+
+  - symbol: DOGE/USDT
+    market_type: crypto
+    source: binance_vision
+    binance_symbol: DOGEUSDT
+    min_timeframe: 4h
+
+  - symbol: AVAX/USDT
+    market_type: crypto
+    source: binance_vision
+    binance_symbol: AVAXUSDT
+    min_timeframe: 4h
+
   - symbol: EURUSD
     market_type: forex
     source: dukascopy

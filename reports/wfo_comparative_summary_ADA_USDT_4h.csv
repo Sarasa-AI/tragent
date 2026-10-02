@@ -1,0 +1,3 @@
+architecture_key,arm,architecture,n_candidates,win_rate,expectancy_r,max_drawdown_pct,total_trades,profit_factor,wfo_efficiency,stability_frac,flag,gate_pass,er_mdd_ratio
+regime_chandelier,c,c) Donchian ATR + Regime + Chandelier,5,0.35294117647058826,0.2202902083568198,11.696855079732515,51,1.3447899117311102,2.914513708347816,0.6,ROBUST,True,0.018833285259601373
+regime_partial_tp,d,d) Donchian ATR + Regime + Partial TP,2,0.5961538461538461,0.117694066779795,6.580477773174776,52,1.2854958781217127,0.9280602002108984,0.6,ROBUST,True,0.017885337636056337

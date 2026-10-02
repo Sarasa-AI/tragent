@@ -150,11 +150,16 @@ def grid_search(
     if workers == 1 or len(configs) == 1:
         results = [_run_one(df, cfg, backtest_config) for cfg in configs]
     else:
-        with ProcessPoolExecutor(max_workers=workers) as pool:
-            futures = [
-                pool.submit(_run_one, df, cfg, backtest_config) for cfg in configs
-            ]
-            results = [f.result() for f in futures]
+        try:
+            with ProcessPoolExecutor(max_workers=workers) as pool:
+                futures = [
+                    pool.submit(_run_one, df, cfg, backtest_config) for cfg in configs
+                ]
+                results = [f.result() for f in futures]
+        except (OSError, PermissionError, NotImplementedError):
+            # Restricted containers may disallow POSIX semaphores. Preserve
+            # deterministic correctness by falling back to the sequential path.
+            results = [_run_one(df, cfg, backtest_config) for cfg in configs]
 
     ranked = list(zip(configs, results, fingerprints, strict=True))
     ranked.sort(key=lambda item: _sort_key(item, metric))

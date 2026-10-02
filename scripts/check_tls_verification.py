@@ -10,7 +10,14 @@ import tokenize
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCAN_ROOTS = (ROOT / "engine", ROOT / "data", ROOT / "scripts")
+SCAN_ROOTS = (
+    ROOT / "engine",
+    ROOT / "data",
+    ROOT / "scripts",
+    # The 15m track is isolated from the 4h engine, but it downloads over HTTPS,
+    # so it is in scope for this scan like any other network-touching code.
+    ROOT / "architectures_15m",
+)
 FORBIDDEN = (
     re.compile(r"\bssl_verify\s*=\s*False\b"),
     re.compile(r"\bverify\s*=\s*False\b"),

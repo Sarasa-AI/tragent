@@ -74,6 +74,15 @@ class QuarantinedStrategyError(WfoContractError):
     """The WFO artifact explicitly excludes a strategy from deployment."""
 
 
+class IncompleteParamRecordError(StrategyConfigError):
+    """A WFO artifact was about to be published without a complete parameter
+    record — every setting needed to reproduce the validated backtest exactly.
+
+    This is a *publication* failure, not a live-config mismatch: the artifact
+    writer refuses to emit a record that cannot reproduce its own winner.
+    """
+
+
 # ---------------------------------------------------------------------------
 # Timeframe handling
 # ---------------------------------------------------------------------------
@@ -124,6 +133,31 @@ WFO_CRITICAL_PARAMS: tuple[str, ...] = (
 
 _VALID_SIDES = frozenset({"long_only", "long_short"})
 _VALID_EXIT_MODES = frozenset({"fixed_rr", "chandelier", "partial_tp"})
+
+#: The rest of the backtest's parameter surface — settings that are not searched
+#: by the WFO grid but still decide which candidate wins and how its metrics come
+#: out. ``WFO_CRITICAL_PARAMS`` is the subset the live engine re-checks at
+#: startup; a *published* artifact must persist this superset.
+#:
+#: Before this existed, artifacts carried only the nine critical fields, so the
+#: partial-TP exit size, the regime lookbacks (adx/ema/vol), the cost model and
+#: the feature-shift setting were all implicit in "whatever code was checked out
+#: at the time" — a documented winner nobody could reproduce from the artifact.
+WFO_REPRODUCTION_EXTRA_PARAMS: tuple[str, ...] = (
+    "partial_tp_fraction",
+    "use_regime_filter",
+    "adx_period",
+    "ema_period",
+    "vol_lookback",
+    "initial_balance",
+    "fee_pct",
+    "slippage_pct",
+    "risk_per_trade_pct",
+    "feature_shift",
+)
+
+#: Complete parameter record required inside a published WFO artifact.
+WFO_REPRODUCTION_PARAMS: tuple[str, ...] = WFO_CRITICAL_PARAMS + WFO_REPRODUCTION_EXTRA_PARAMS
 
 
 @dataclass(frozen=True)
@@ -466,6 +500,40 @@ def load_wfo_artifact(path: str | Path) -> WfoArtifact:
     )
 
 
+
+def missing_reproduction_params(params: Mapping[str, Any]) -> list[str]:
+    """Field names a published parameter record still has to carry, in order."""
+    return [name for name in WFO_REPRODUCTION_PARAMS if name not in params]
+
+
+def assert_reproduction_params_complete(
+    params: Mapping[str, Any],
+    *,
+    where: str = "<params>",
+) -> None:
+    """Raise unless ``params`` reproduces the validated backtest exactly.
+
+    Used by the artifact writers so an incomplete record fails at publication
+    time rather than being discovered by whoever later tries to re-derive the
+    result. A missing field is not defaulted here on purpose: substituting a
+    default would silently publish a guess about which backtest was run.
+    """
+    if not isinstance(params, Mapping):
+        raise IncompleteParamRecordError(
+            f"{where}: parameter record must be an object, got "
+            f"{type(params).__name__}"
+        )
+    missing = missing_reproduction_params(params)
+    if missing:
+        raise IncompleteParamRecordError(
+            f"{where}: incomplete WFO parameter record — missing "
+            f"{len(missing)} field(s) {missing}. A published artifact must "
+            f"record every setting needed to reproduce its winning backtest "
+            f"(strategy params, exit logic, regime settings, cost model, "
+            f"feature shift), not just the summary metrics."
+        )
+
+
 def resolve_artifact_path(
     settings: StrategySettings,
     *,
@@ -639,10 +707,13 @@ def sha256_of(path: str | Path) -> str:
 
 __all__ = [
     "WFO_CRITICAL_PARAMS",
+    "WFO_REPRODUCTION_EXTRA_PARAMS",
+    "WFO_REPRODUCTION_PARAMS",
     "ArchitectureMismatchError",
     "EntrySettings",
     "ExecutionSettings",
     "ExitSettings",
+    "IncompleteParamRecordError",
     "IndicatorSettings",
     "ParameterDriftError",
     "QuarantinedStrategyError",
@@ -653,10 +724,12 @@ __all__ = [
     "TimeframeMismatchError",
     "WfoArtifact",
     "WfoContractError",
+    "assert_reproduction_params_complete",
     "load_strategy_config",
     "load_validated_strategies",
     "load_validated_strategy",
     "load_wfo_artifact",
+    "missing_reproduction_params",
     "resolve_artifact_path",
     "sha256_of",
     "strategy_settings_from_mapping",

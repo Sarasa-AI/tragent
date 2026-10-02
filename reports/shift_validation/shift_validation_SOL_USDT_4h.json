@@ -1,0 +1,180 @@
+{
+  "regime_chandelier": {
+    "verdict": "LEAKAGE_CONFIRMED",
+    "rationale": "fixed-parameter probe (decisive) \u2014 OOS expectancy fell from 0.0729R to -0.1244R (<= 0.0) under a one-bar feature delay (re-optimized probe: NO_CLEAR_LEAKAGE \u2014 metrics held up under a one-bar feature delay (PF 1.1150 \u2192 1.0483, win rate 0.3438 \u2192 0.4444))",
+    "fixed_probe": {
+      "verdict": "LEAKAGE_CONFIRMED",
+      "rationale": "OOS expectancy fell from 0.0729R to -0.1244R (<= 0.0) under a one-bar feature delay"
+    },
+    "reoptimized_verdict": "NO_CLEAR_LEAKAGE",
+    "reoptimized_rationale": "metrics held up under a one-bar feature delay (PF 1.1150 \u2192 1.0483, win rate 0.3438 \u2192 0.4444)",
+    "deltas": [
+      {
+        "metric": "profit_factor",
+        "original": 1.1149726759197676,
+        "shifted": 1.0483409380195148,
+        "absolute": -0.06663173790025279,
+        "percent": -5.976087068258123
+      },
+      {
+        "metric": "win_rate",
+        "original": 0.34375,
+        "shifted": 0.4444444444444444,
+        "absolute": 0.10069444444444442,
+        "percent": 29.292929292929287
+      },
+      {
+        "metric": "total_return_pct",
+        "original": 1.93244908367729,
+        "shifted": 0.37649524538707624,
+        "absolute": -1.5559538382902138,
+        "percent": -80.51719713770481
+      },
+      {
+        "metric": "max_drawdown_pct",
+        "original": 11.11282851770865,
+        "shifted": 7.434773995184929,
+        "absolute": -3.6780545225237207,
+        "percent": -33.09737495420381
+      },
+      {
+        "metric": "n_trades",
+        "original": 32.0,
+        "shifted": 18.0,
+        "absolute": -14.0,
+        "percent": -43.75
+      },
+      {
+        "metric": "sharpe_ratio",
+        "original": 0.15076942567848708,
+        "shifted": 0.0561643679378088,
+        "absolute": -0.09460505774067829,
+        "percent": -62.74817146443322
+      },
+      {
+        "metric": "expectancy_r",
+        "original": 0.07292106359851462,
+        "shifted": 0.031122079092032004,
+        "absolute": -0.04179898450648262,
+        "percent": -57.32086511603494
+      },
+      {
+        "metric": "wfo_efficiency",
+        "original": 0.5971913065448581,
+        "shifted": 0.2816239753549481,
+        "absolute": -0.31556733118991,
+        "percent": -52.84191643975416
+      },
+      {
+        "metric": "stability_frac",
+        "original": 0.6,
+        "shifted": 0.8,
+        "absolute": 0.20000000000000007,
+        "percent": 33.33333333333335
+      },
+      {
+        "metric": "is_profit_factor",
+        "original": 1.1803681521627014,
+        "shifted": 1.1401119847163952,
+        "absolute": -0.040256167446306224,
+        "percent": -3.4104755683680406
+      },
+      {
+        "metric": "is_expectancy_r",
+        "original": 0.12210670650986302,
+        "shifted": 0.11050933803773959,
+        "absolute": -0.011597368472123434,
+        "percent": -9.497732600941678
+      }
+    ]
+  },
+  "regime_partial_tp": {
+    "verdict": "LEAKAGE_SUSPECT",
+    "rationale": "fixed-parameter probe (decisive) \u2014 material but not total degradation: profit factor -48.8% (2.4780 \u2192 1.2689); win rate -16.7% (0.7500 \u2192 0.6250) (re-optimized probe: LEAKAGE_SUSPECT \u2014 material but not total degradation: profit factor -48.8% (2.4780 \u2192 1.2689); win rate -16.7% (0.7500 \u2192 0.6250))",
+    "fixed_probe": {
+      "verdict": "LEAKAGE_SUSPECT",
+      "rationale": "material but not total degradation: profit factor -48.8% (2.4780 \u2192 1.2689); win rate -16.7% (0.7500 \u2192 0.6250)"
+    },
+    "reoptimized_verdict": "LEAKAGE_SUSPECT",
+    "reoptimized_rationale": "material but not total degradation: profit factor -48.8% (2.4780 \u2192 1.2689); win rate -16.7% (0.7500 \u2192 0.6250)",
+    "deltas": [
+      {
+        "metric": "profit_factor",
+        "original": 2.4779710788876095,
+        "shifted": 1.2689062787695957,
+        "absolute": -1.2090648001180138,
+        "percent": -48.792530728840354
+      },
+      {
+        "metric": "win_rate",
+        "original": 0.75,
+        "shifted": 0.625,
+        "absolute": -0.125,
+        "percent": -16.666666666666664
+      },
+      {
+        "metric": "total_return_pct",
+        "original": 7.757778649971914,
+        "shifted": 2.4206645867492105,
+        "absolute": -5.337114063222703,
+        "percent": -68.79693664941092
+      },
+      {
+        "metric": "max_drawdown_pct",
+        "original": 3.9114078977648736,
+        "shifted": 5.141222632956232,
+        "absolute": 1.2298147351913586,
+        "percent": 31.441740859963012
+      },
+      {
+        "metric": "n_trades",
+        "original": 20.0,
+        "shifted": 24.0,
+        "absolute": 4.0,
+        "percent": 20.0
+      },
+      {
+        "metric": "sharpe_ratio",
+        "original": 0.9295680652712754,
+        "shifted": 0.3039886888929426,
+        "absolute": -0.6255793763783328,
+        "percent": -67.2978558268103
+      },
+      {
+        "metric": "expectancy_r",
+        "original": 0.378620042409722,
+        "shifted": 0.10376080590902474,
+        "absolute": -0.27485923650069727,
+        "percent": -72.59500441428284
+      },
+      {
+        "metric": "wfo_efficiency",
+        "original": 1.2844012802833797,
+        "shifted": 0.7488817584970257,
+        "absolute": -0.5355195217863541,
+        "percent": -41.69409747615648
+      },
+      {
+        "metric": "stability_frac",
+        "original": 0.8,
+        "shifted": 0.8,
+        "absolute": 0.0,
+        "percent": 0.0
+      },
+      {
+        "metric": "is_profit_factor",
+        "original": 1.899431123854979,
+        "shifted": 1.3532084225926098,
+        "absolute": -0.5462227012623693,
+        "percent": -28.75717336640174
+      },
+      {
+        "metric": "is_expectancy_r",
+        "original": 0.2947832957050513,
+        "shifted": 0.13855432413959226,
+        "absolute": -0.15622897156545903,
+        "percent": -52.99790518719747
+      }
+    ]
+  }
+}

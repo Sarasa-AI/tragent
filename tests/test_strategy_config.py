@@ -29,6 +29,7 @@ from engine.strategy_config import (
     load_validated_strategies,
     load_validated_strategy,
     load_wfo_artifact,
+    resolve_artifact_path,
     strategy_settings_from_mapping,
     timeframe_seconds,
     validate_against_wfo_artifact,
@@ -523,7 +524,13 @@ SHIPPED_CONFIGS = sorted((REPO_ROOT / "configs").glob("*.yaml"))
     "config_path", SHIPPED_CONFIGS, ids=lambda p: Path(p).stem
 )
 def test_shipped_configs_satisfy_their_wfo_contract(config_path: Path) -> None:
-    """Every config in configs/ must load and validate against its artifact."""
+    """Deployable configs validate; quarantined configs fail explicitly."""
+    settings = load_strategy_config(config_path)
+    artifact = load_wfo_artifact(resolve_artifact_path(settings, root=REPO_ROOT))
+    if artifact.deployment_status.upper() != "VALIDATED":
+        with pytest.raises(QuarantinedStrategyError):
+            load_validated_strategy(config_path, root=REPO_ROOT)
+        return
     settings, artifact = load_validated_strategy(config_path, root=REPO_ROOT)
     assert settings.timeframe == artifact.timeframe
     assert settings.symbol == artifact.symbol

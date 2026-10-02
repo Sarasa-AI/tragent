@@ -1,0 +1,180 @@
+{
+  "regime_chandelier": {
+    "verdict": "NO_CLEAR_LEAKAGE",
+    "rationale": "fixed-parameter probe (decisive) \u2014 metrics held up under a one-bar feature delay (PF 1.2827 \u2192 1.4445, win rate 0.4615 \u2192 0.4603) (re-optimized probe: NO_CLEAR_LEAKAGE \u2014 metrics held up under a one-bar feature delay (PF 1.2827 \u2192 1.3852, win rate 0.4615 \u2192 0.5102))",
+    "fixed_probe": {
+      "verdict": "NO_CLEAR_LEAKAGE",
+      "rationale": "metrics held up under a one-bar feature delay (PF 1.2827 \u2192 1.4445, win rate 0.4615 \u2192 0.4603)"
+    },
+    "reoptimized_verdict": "NO_CLEAR_LEAKAGE",
+    "reoptimized_rationale": "metrics held up under a one-bar feature delay (PF 1.2827 \u2192 1.3852, win rate 0.4615 \u2192 0.5102)",
+    "deltas": [
+      {
+        "metric": "profit_factor",
+        "original": 1.2827187518189358,
+        "shifted": 1.385174146525778,
+        "absolute": 0.10245539470684228,
+        "percent": 7.987362355275253
+      },
+      {
+        "metric": "win_rate",
+        "original": 0.46153846153846156,
+        "shifted": 0.5102040816326531,
+        "absolute": 0.04866562009419151,
+        "percent": 10.544217687074827
+      },
+      {
+        "metric": "total_return_pct",
+        "original": 3.9592708627300466,
+        "shifted": 6.510368629343266,
+        "absolute": 2.5510977666132195,
+        "percent": 64.43352463271871
+      },
+      {
+        "metric": "max_drawdown_pct",
+        "original": 5.199733743801116,
+        "shifted": 6.782800517460618,
+        "absolute": 1.5830667736595023,
+        "percent": 30.445150687701307
+      },
+      {
+        "metric": "n_trades",
+        "original": 52.0,
+        "shifted": 49.0,
+        "absolute": -3.0,
+        "percent": -5.769230769230769
+      },
+      {
+        "metric": "sharpe_ratio",
+        "original": 0.42309488483235524,
+        "shifted": 0.5390941005972208,
+        "absolute": 0.1159992157648656,
+        "percent": 27.416832470292917
+      },
+      {
+        "metric": "expectancy_r",
+        "original": 0.07789647357997305,
+        "shifted": 0.13501469270634248,
+        "absolute": 0.05711821912636943,
+        "percent": 73.32580860381124
+      },
+      {
+        "metric": "wfo_efficiency",
+        "original": 0.15161743124547472,
+        "shifted": 0.18692948945086774,
+        "absolute": 0.035312058205393015,
+        "percent": 23.290236429491653
+      },
+      {
+        "metric": "stability_frac",
+        "original": 0.4,
+        "shifted": 0.8,
+        "absolute": 0.4,
+        "percent": 100.0
+      },
+      {
+        "metric": "is_profit_factor",
+        "original": 2.404316644931941,
+        "shifted": 2.1971699170522463,
+        "absolute": -0.20714672787969457,
+        "percent": -8.61561759414423
+      },
+      {
+        "metric": "is_expectancy_r",
+        "original": 0.5137699071939527,
+        "shifted": 0.722276046989523,
+        "absolute": 0.2085061397955703,
+        "percent": 40.58356413561945
+      }
+    ]
+  },
+  "regime_partial_tp": {
+    "verdict": "NO_CLEAR_LEAKAGE",
+    "rationale": "fixed-parameter probe (decisive) \u2014 metrics held up under a one-bar feature delay (PF 1.4833 \u2192 1.3709, win rate 0.6122 \u2192 0.6000) (re-optimized probe: NO_CLEAR_LEAKAGE \u2014 metrics held up under a one-bar feature delay (PF 1.4833 \u2192 1.5011, win rate 0.6122 \u2192 0.6444))",
+    "fixed_probe": {
+      "verdict": "NO_CLEAR_LEAKAGE",
+      "rationale": "metrics held up under a one-bar feature delay (PF 1.4833 \u2192 1.3709, win rate 0.6122 \u2192 0.6000)"
+    },
+    "reoptimized_verdict": "NO_CLEAR_LEAKAGE",
+    "reoptimized_rationale": "metrics held up under a one-bar feature delay (PF 1.4833 \u2192 1.5011, win rate 0.6122 \u2192 0.6444)",
+    "deltas": [
+      {
+        "metric": "profit_factor",
+        "original": 1.4832659173852358,
+        "shifted": 1.5011343346502541,
+        "absolute": 0.01786841726501831,
+        "percent": 1.2046671507505218
+      },
+      {
+        "metric": "win_rate",
+        "original": 0.6122448979591837,
+        "shifted": 0.6444444444444445,
+        "absolute": 0.0321995464852608,
+        "percent": 5.259259259259263
+      },
+      {
+        "metric": "total_return_pct",
+        "original": 8.938255521095794,
+        "shifted": 8.55096077340245,
+        "absolute": -0.3872947476933444,
+        "percent": -4.333001521149885
+      },
+      {
+        "metric": "max_drawdown_pct",
+        "original": 4.380169580306193,
+        "shifted": 3.661175022098506,
+        "absolute": -0.7189945582076867,
+        "percent": -16.414765342428268
+      },
+      {
+        "metric": "n_trades",
+        "original": 49.0,
+        "shifted": 45.0,
+        "absolute": -4.0,
+        "percent": -8.16326530612245
+      },
+      {
+        "metric": "sharpe_ratio",
+        "original": 0.7934285771516967,
+        "shifted": 0.7917402353416583,
+        "absolute": -0.0016883418100384073,
+        "percent": -0.21279064791179195
+      },
+      {
+        "metric": "expectancy_r",
+        "original": 0.17923866500864194,
+        "shifted": 0.1866305743562371,
+        "absolute": 0.007391909347595149,
+        "percent": 4.12405958683008
+      },
+      {
+        "metric": "wfo_efficiency",
+        "original": 1.0777807380407882,
+        "shifted": 0.9785771015538565,
+        "absolute": -0.09920363648693176,
+        "percent": -9.204435836111355
+      },
+      {
+        "metric": "stability_frac",
+        "original": 0.8,
+        "shifted": 1.0,
+        "absolute": 0.19999999999999996,
+        "percent": 24.999999999999993
+      },
+      {
+        "metric": "is_profit_factor",
+        "original": 1.3186877344604604,
+        "shifted": 1.3651778447682912,
+        "absolute": 0.04649011030783079,
+        "percent": 3.5254828791481985
+      },
+      {
+        "metric": "is_expectancy_r",
+        "original": 0.16630345921236783,
+        "shifted": 0.19071626963260369,
+        "absolute": 0.024412810420235853,
+        "percent": 14.679676860516135
+      }
+    ]
+  }
+}

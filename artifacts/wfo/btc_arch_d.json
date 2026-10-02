@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "strategy_id": "Architecture-D-BTC",
+  "architecture": "regime_partial_tp",
+  "arm": "d",
+  "symbol": "BTC/USDT",
+  "timeframe": "4h",
+  "deployment_status": "VALIDATED",
+  "params": {
+    "donchian_period": 40,
+    "atr_period": 14,
+    "atr_mult_sl": 2.5,
+    "rr": 2.0,
+    "side": "long_only",
+    "adx_threshold": 20.0,
+    "vol_percentile_min": 0.7,
+    "exit_mode": "partial_tp",
+    "atr_mult_trail": 3.0
+  },
+  "oos_metrics": {
+    "total_trades": 33,
+    "win_rate": 0.6363636363636364,
+    "expectancy_r": 0.24889871039136666,
+    "max_drawdown_pct": 2.842122999435037,
+    "profit_factor": 1.672638095961283,
+    "wfo_efficiency": 0.9767086157464354,
+    "stability_frac": 0.8,
+    "flag": "ROBUST",
+    "gate_pass": true
+  },
+  "shift_validation": {
+    "verdict": "NO_CLEAR_LEAKAGE",
+    "probe_shift": 1,
+    "fixed_profit_factor": {
+      "baseline": 1.672638095961283,
+      "shifted": 1.5621
+    },
+    "report": "reports/shift_validation/shift_validation_BTC_USDT_4h.json"
+  },
+  "provenance": {
+    "generated_by": "fresh compare_architectures extraction on 2026-08-23",
+    "source": "data/parquet BTC/USDT 4h, unchanged WFO defaults",
+    "note": "Exact parameter set was regenerated because the prior cross-architecture top export retained only BTC Architecture C."
+  }
+}

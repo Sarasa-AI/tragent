@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "strategy_id": "Architecture-C-ETH",
+  "architecture": "regime_chandelier",
+  "arm": "c",
+  "symbol": "ETH/USDT",
+  "timeframe": "4h",
+  "params": {
+    "donchian_period": 30,
+    "atr_period": 10,
+    "atr_mult_sl": 1.5,
+    "rr": 1.5,
+    "side": "long_only",
+    "adx_threshold": 25.0,
+    "vol_percentile_min": 0.3,
+    "exit_mode": "chandelier",
+    "atr_mult_trail": 3.0
+  },
+  "params_source": "reports/wfo_arch_compare_ETH_USDT_4h.json",
+  "oos_metrics": {
+    "profit_factor": 2.7130776106746155,
+    "win_rate": 0.5666666666666667,
+    "expectancy_r": 0.7334009631893704,
+    "max_drawdown_pct": 7.790009561981714,
+    "total_trades": "30",
+    "wfo_efficiency": 1.8562544695353864,
+    "stability_frac": 0.8,
+    "flag": "ROBUST",
+    "gate_pass": "True"
+  },
+  "is_metrics": {},
+  "wfo_config": {
+    "wf_split": 0.6,
+    "n_folds": 5,
+    "stage_top": 200,
+    "top": 10,
+    "days": 3000,
+    "strategy": "donchian_atr",
+    "runner": "scripts/run_wfo_arch_compare_multisymbol.py",
+    "timeframe": "4h",
+    "symbol": "ETH/USDT"
+  },
+  "leakage_flag": "LEAKAGE_SUSPECT",
+  "shift_validation": {},
+  "provenance": {
+    "generated_by": "scripts/build_wfo_metadata.py",
+    "sources": [
+      {
+        "path": "reports/wfo_comparative_summary_ETH_USDT_4h.csv",
+        "sha256": "950d965f7e8bda77ac7c7f20a0187ce45eb9946e753162749d2f04aff6d7cce3",
+        "access": "read-only"
+      },
+      {
+        "path": "reports/wfo_arch_compare_ETH_USDT_4h.json",
+        "sha256": "ba3531d835cb30a9622bd39f41f0a8fce8318b25e2014d1e3ffa5e49ec610998",
+        "access": "read-only"
+      },
+      {
+        "path": "reports/wfo_arch_compare_multisymbol_summary.json",
+        "sha256": "aa743ff949cf4d2834ee4dc85acb5f38c13f1df296ef9b83b60ab003b896560e",
+        "access": "read-only"
+      },
+      {
+        "path": "reports/shift_validation/shift_validation_ETH_USDT_4h.json",
+        "sha256": "665238f51c8d34311c43fc6584e4a41e80c81cb6202c231082704de98632d72d",
+        "access": "read-only"
+      }
+    ],
+    "note": "Derived read-only from the original WFO reports. The originals are never modified or overwritten."
+  }
+}

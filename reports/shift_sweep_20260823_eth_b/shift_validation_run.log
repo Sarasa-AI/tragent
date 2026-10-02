@@ -1,0 +1,20 @@
+# shift-validation run
+window: ETH/USDT 4h bars=17956 [2018-05-18 20:00:00+00:00 .. 2026-07-29 20:00:00+00:00]
+config: wf_split=0.6 n_folds=5 stage_top=200 top=10 n_jobs=1 probe_shift=1
+architectures: ['regime_fixed_rr']
+validated params [regime_fixed_rr] (fixed probe): DonchianAtrParamSet(donchian_period=40, atr_period=10, atr_mult_sl=2.0, rr=2.5, side='long_only', adx_threshold=30.0, vol_percentile_min=0.5, exit_mode='fixed_rr', atr_mult_trail=2.0)
+
+######## b) Donchian ATR + Regime (fixed_rr) — feature_shift=0 ########
+
+######## b) Donchian ATR + Regime (fixed_rr) — feature_shift=1 ########
+
+-------- b) Donchian ATR + Regime (fixed_rr) — fixed-parameter probe (validated WFO artifact) --------
+  fixed-param PF 2.3131 → 2.0902 ⇒ NO_CLEAR_LEAKAGE
+  verdict[regime_fixed_rr] = NO_CLEAR_LEAKAGE — fixed-parameter probe (decisive) — metrics held up under a one-bar feature delay (PF 2.3131 → 2.0902, win rate 0.4839 → 0.4667) (re-optimized probe: NO_CLEAR_LEAKAGE — metrics held up under a one-bar feature delay (PF 2.3131 → 2.5853, win rate 0.4839 → 0.5135))
+
+total runtime: 258.3s
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_sweep_20260823_eth_b/shift_validation_ETH_USDT_4h.json
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_sweep_20260823_eth_b/shift_validation_ETH_USDT_4h.csv
+wrote /Users/sarasa/Documents/retinopasy/reports/shift_sweep_20260823_eth_b/shift_validation_ETH_USDT_4h.md
+
+VERDICT b (regime_fixed_rr): NO_CLEAR_LEAKAGE

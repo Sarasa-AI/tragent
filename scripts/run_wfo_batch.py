@@ -51,13 +51,23 @@ from engine.optimize import (  # noqa: E402
     walk_forward_optimize,
 )
 from engine.validation import run_shift_validation  # noqa: E402
+from engine.validation.leakage import NO_CLEAR_LEAKAGE  # noqa: E402
 
 # Default symbols to run (can be overridden via CLI)
-DEFAULT_SYMBOLS = ["BTC/USDT", "BNB/USDT", "ETH/USDT"]
+# Current 4h validation universe. Additional liquid Binance pairs must be
+# supplied explicitly with --symbols and earn their own WFO/shift result.
+DEFAULT_SYMBOLS = ["BTC/USDT", "ETH/USDT"]
 TIMEFRAME = "4h"
 DAYS = 3000
 MIN_BARS = 10000
 LEAKAGE_EFF_THRESHOLD = 1.0
+
+# Portfolio-expansion status labels. These *classify* the outcome of the
+# unchanged gate + shift machinery; they do not participate in any pass/fail
+# decision and cannot make a failing combination pass.
+STATUS_VALIDATED = "VALIDATED"
+STATUS_REJECTED = "REJECTED"
+STATUS_NEEDS_REVIEW = "NEEDS_REVIEW"
 
 # Architectures to run (C & D only per task)
 TARGET_ARCHITECTURES = ("regime_chandelier", "regime_partial_tp")
@@ -92,7 +102,10 @@ class SymbolResult:
     reopt_rationale: str | None = None
     data_quality: str = "OK"
     data_quality_details: str = ""
-    
+    params: dict[str, Any] | None = None
+    status: str = ""
+    status_reasons: list[str] = field(default_factory=list)
+
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
@@ -170,6 +183,46 @@ def _leakage_flag(wfo_eff: float | None) -> str | None:
     if wfo_eff > LEAKAGE_EFF_THRESHOLD:
         return "LEAKAGE_SUSPECT"
     return None
+
+
+def classify_status(
+    *,
+    gate_pass: str,
+    leakage_flag: str | None,
+    fixed_probe_verdict: str | None,
+    shift_verdict: str | None,
+) -> tuple[str, list[str]]:
+    """Label an already-decided outcome as VALIDATED / REJECTED / NEEDS_REVIEW.
+
+    This is pure classification over signals the unchanged gate and shift
+    machinery already produced. It cannot promote a failing combination, and it
+    deliberately errs toward ``NEEDS_REVIEW``: a combination is validated only
+    when the ordinary gate passes *and* both independent leakage signals — the
+    WFO-efficiency heuristic and the fixed-parameter shift probe — are clean.
+
+    Quarantine-first policy: a gate pass that is flagged by *either* leakage
+    signal is never reported as validated, and missing shift evidence is
+    treated as unproven rather than clean.
+    """
+    reasons: list[str] = []
+
+    if gate_pass != "PASS":
+        return STATUS_REJECTED, ["ordinary WFO gate did not pass"]
+
+    if leakage_flag:
+        reasons.append(f"WFO-efficiency heuristic flagged {leakage_flag}")
+    if fixed_probe_verdict is None:
+        reasons.append("fixed-parameter shift probe produced no verdict")
+    elif fixed_probe_verdict != NO_CLEAR_LEAKAGE:
+        reasons.append(f"fixed-parameter shift probe returned {fixed_probe_verdict}")
+    if shift_verdict is None:
+        reasons.append("combined shift verdict missing")
+    elif shift_verdict != NO_CLEAR_LEAKAGE:
+        reasons.append(f"combined shift verdict returned {shift_verdict}")
+
+    if reasons:
+        return STATUS_NEEDS_REVIEW, reasons
+    return STATUS_VALIDATED, []
 
 
 def load_cached_data(
@@ -455,6 +508,8 @@ def process_symbol(
                 gate_failure_reasons=["DATA_QUALITY_FAIL"],
                 data_quality=quality_status,
                 data_quality_details=quality_details,
+                status=STATUS_REJECTED,
+                status_reasons=[f"data quality failed: {quality_details}"],
             )
         ]
     
@@ -462,9 +517,17 @@ def process_symbol(
     by_arch = run_wfo_for_symbol(df, symbol, timeframe, report_dir, log_path, n_jobs)
     
     # Step 4: Run shift validation
-    shift_results = run_shift_validation_for_symbol(
-        df, symbol, timeframe, report_dir, log_path, n_jobs
-    )
+    # A shift-probe failure must never silently upgrade a combination: on error
+    # the evidence is simply absent, and classify_status treats absent shift
+    # evidence as NEEDS_REVIEW rather than clean.
+    try:
+        shift_results = run_shift_validation_for_symbol(
+            df, symbol, timeframe, report_dir, log_path, n_jobs
+        )
+    except Exception as exc:  # noqa: BLE001 - degrade to "unproven", never to "clean"
+        _log(log_path, f"{symbol}: shift validation FAILED ({type(exc).__name__}: {exc})")
+        _log(log_path, f"{symbol}: combinations will be reported without shift evidence")
+        shift_results = {}
     
     # Step 5: Build results per architecture
     results = []
@@ -474,6 +537,8 @@ def process_symbol(
         label = ARCHITECTURE_LABELS[arch_key]
         
         if not cands:
+            no_cand_shift = shift_results.get(arch_key, {})
+            no_cand_fixed = no_cand_shift.get("fixed_probe") or {}
             results.append(SymbolResult(
                 symbol=symbol,
                 architecture=label,
@@ -488,14 +553,16 @@ def process_symbol(
                 stability_frac=0.0,
                 leakage_flag=None,
                 gate_failure_reasons=["NO_CANDIDATES"],
-                shift_verdict=shift_results.get(arch_key, {}).get("verdict"),
-                shift_rationale=shift_results.get(arch_key, {}).get("rationale"),
-                fixed_probe_verdict=shift_results.get(arch_key, {}).get("fixed_probe", {}).get("verdict"),
-                fixed_probe_rationale=shift_results.get(arch_key, {}).get("fixed_probe", {}).get("rationale"),
-                reopt_verdict=shift_results.get(arch_key, {}).get("reoptimized_verdict"),
-                reopt_rationale=shift_results.get(arch_key, {}).get("reoptimized_rationale"),
+                shift_verdict=no_cand_shift.get("verdict"),
+                shift_rationale=no_cand_shift.get("rationale"),
+                fixed_probe_verdict=no_cand_fixed.get("verdict"),
+                fixed_probe_rationale=no_cand_fixed.get("rationale"),
+                reopt_verdict=no_cand_shift.get("reoptimized_verdict"),
+                reopt_rationale=no_cand_shift.get("reoptimized_rationale"),
                 data_quality=quality_status,
                 data_quality_details=quality_details,
+                status=STATUS_REJECTED,
+                status_reasons=["WFO produced no surviving candidates"],
             ))
             continue
         
@@ -511,9 +578,16 @@ def process_symbol(
             stability_frac=best.stability_frac,
         )
         leakage = _leakage_flag(best.wfo_efficiency)
-        
+
         shift_info = shift_results.get(arch_key, {})
-        
+        fixed_probe = shift_info.get("fixed_probe") or {}
+        status, status_reasons = classify_status(
+            gate_pass=gate_pass,
+            leakage_flag=leakage,
+            fixed_probe_verdict=fixed_probe.get("verdict"),
+            shift_verdict=shift_info.get("verdict"),
+        )
+
         results.append(SymbolResult(
             symbol=symbol,
             architecture=label,
@@ -530,12 +604,15 @@ def process_symbol(
             gate_failure_reasons=gate_reasons,
             shift_verdict=shift_info.get("verdict"),
             shift_rationale=shift_info.get("rationale"),
-            fixed_probe_verdict=shift_info.get("fixed_probe", {}).get("verdict"),
-            fixed_probe_rationale=shift_info.get("fixed_probe", {}).get("rationale"),
+            fixed_probe_verdict=fixed_probe.get("verdict"),
+            fixed_probe_rationale=fixed_probe.get("rationale"),
             reopt_verdict=shift_info.get("reoptimized_verdict"),
             reopt_rationale=shift_info.get("reoptimized_rationale"),
             data_quality=quality_status,
             data_quality_details=quality_details,
+            params=asdict(best.params),
+            status=status,
+            status_reasons=status_reasons,
         ))
     
     return results
@@ -592,6 +669,13 @@ def main():
         help="Custom log file path (default: reports/wfo_batch_<timestamp>.log)",
     )
     args = parser.parse_args()
+
+    if args.timeframe != TIMEFRAME:
+        parser.error(
+            f"this validated batch pipeline is locked to {TIMEFRAME}; got "
+            f"{args.timeframe!r}. A new timeframe requires a separate WFO "
+            "architecture and is out of scope."
+        )
     
     parquet_dir = Path(args.parquet_dir)
     report_dir = Path(args.report_dir)
@@ -672,11 +756,23 @@ def main():
     
     # Save JSON
     json_path = report_dir / f"wfo_batch_summary_{timestamp}.json"
+    status_counts: dict[str, int] = {}
+    for r in all_results:
+        status_counts[r.status or "UNCLASSIFIED"] = (
+            status_counts.get(r.status or "UNCLASSIFIED", 0) + 1
+        )
     json_path.write_text(json.dumps({
         "timestamp": timestamp,
         "symbols": args.symbols,
         "timeframe": args.timeframe,
         "target_architectures": list(TARGET_ARCHITECTURES),
+        "gate_thresholds": {
+            "min_oos_trades": GATE_MIN_OOS_TRADES,
+            "max_oos_drawdown_pct": GATE_MAX_OOS_DD,
+            "min_stability_frac": GATE_MIN_STABILITY,
+            "wfo_efficiency_leakage_threshold": LEAKAGE_EFF_THRESHOLD,
+        },
+        "status_counts": status_counts,
         "results": [r.to_dict() for r in all_results],
         "skipped": [{"symbol": s, "reason": r} for s, r in skipped],
     }, indent=2, default=str) + "\n")
